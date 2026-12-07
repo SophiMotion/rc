@@ -5,7 +5,7 @@
       "name": "Cybertruck_Body_Front",
       "role": "shell",
       "size_mm": [
-        194.85000020000095,
+        194.85000020000098,
         206.00000020000834,
         126.00000020001173
       ],
@@ -16,9 +16,9 @@
       "name": "Cybertruck_Body_Rear",
       "role": "shell",
       "size_mm": [
-        194.85000020001175,
-        206.0000002000003,
-        119.1700002
+        194.85000020001178,
+        206.00000020000707,
+        119.17000019999999
       ],
       "step": "STEP/Cybertruck_Body_Rear.step",
       "stl": "STL/Cybertruck_Body_Rear.stl"
@@ -27,9 +27,9 @@
       "name": "Cybertruck_Front_Bumper",
       "role": "insert",
       "size_mm": [
-        25.500000200000017,
+        25.50000020003887,
         190.0963857421686,
-        40.00000020000004
+        40.00000020000002
       ],
       "step": "STEP/Cybertruck_Front_Bumper.step",
       "stl": "STL/Cybertruck_Front_Bumper.stl"
@@ -38,9 +38,9 @@
       "name": "Cybertruck_Front_Light_Bar",
       "role": "insert",
       "size_mm": [
-        16.700000200000034,
-        187.531201393306,
-        3.0000002000008266
+        16.700000000045662,
+        169.84858823529873,
+        3.0
       ],
       "step": "STEP/Cybertruck_Front_Light_Bar.step",
       "stl": "STL/Cybertruck_Front_Light_Bar.stl"
@@ -49,9 +49,9 @@
       "name": "Cybertruck_Front_Light_Retainer",
       "role": "insert",
       "size_mm": [
-        18.500000200000784,
-        179.703614657826,
-        11.000000200001558
+        18.500000200045747,
+        170.54705905126445,
+        11.00000020000082
       ],
       "step": "STEP/Cybertruck_Front_Light_Retainer.step",
       "stl": "STL/Cybertruck_Front_Light_Retainer.stl"
@@ -60,9 +60,9 @@
       "name": "Cybertruck_Front_Lower_Lamp_L",
       "role": "insert",
       "size_mm": [
-        13.239775252819982,
-        41.00000020000157,
-        12.200000200000005
+        23.47395251761,
+        41.00000000000415,
+        12.20000000000001
       ],
       "step": "STEP/Cybertruck_Front_Lower_Lamp_L.step",
       "stl": "STL/Cybertruck_Front_Lower_Lamp_L.stl"
@@ -71,9 +71,9 @@
       "name": "Cybertruck_Front_Lower_Lamp_R",
       "role": "insert",
       "size_mm": [
-        13.239775252819982,
-        41.00000020000156,
-        12.200000200000005
+        23.473952517652776,
+        41.0,
+        12.20000000000001
       ],
       "step": "STEP/Cybertruck_Front_Lower_Lamp_R.step",
       "stl": "STL/Cybertruck_Front_Lower_Lamp_R.stl"
@@ -82,9 +82,9 @@
       "name": "Cybertruck_Rear_Bumper",
       "role": "insert",
       "size_mm": [
-        7.0,
-        188.00000000000097,
-        28.500000000000863
+        47.6000002001,
+        197.65647078823466,
+        32.00000020006618
       ],
       "step": "STEP/Cybertruck_Rear_Bumper.step",
       "stl": "STL/Cybertruck_Rear_Bumper.stl"
@@ -93,23 +93,12 @@
       "name": "Cybertruck_Rear_Light_Bar",
       "role": "insert",
       "size_mm": [
-        5.000000099999994,
-        160.0000002,
-        11.000000199999995
+        12.0811767558003,
+        160.0000002000002,
+        11.000000200014888
       ],
       "step": "STEP/Cybertruck_Rear_Light_Bar.step",
       "stl": "STL/Cybertruck_Rear_Light_Bar.stl"
-    },
-    {
-      "name": "Cybertruck_Rear_Window",
-      "role": "insert",
-      "size_mm": [
-        54.52600000000089,
-        135.552064058528,
-        15.609998792106978
-      ],
-      "step": "STEP/Cybertruck_Rear_Window.step",
-      "stl": "STL/Cybertruck_Rear_Window.stl"
     },
     {
       "name": "Cybertruck_Side_Window_L",
