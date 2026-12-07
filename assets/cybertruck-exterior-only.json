@@ -5,9 +5,9 @@
       "name": "Cybertruck_Body_Front",
       "role": "shell",
       "size_mm": [
-        194.85000020000098,
-        206.00000020000834,
-        126.00000020001173
+        194.8500002000012,
+        206.0000002000009,
+        126.00000019999999
       ],
       "step": "STEP/Cybertruck_Body_Front.step",
       "stl": "STL/Cybertruck_Body_Front.stl"
@@ -16,9 +16,9 @@
       "name": "Cybertruck_Body_Rear",
       "role": "shell",
       "size_mm": [
-        194.85000020001178,
-        206.00000020000707,
-        119.17000019999999
+        194.85000020000183,
+        206.00000020000027,
+        115.04134635384568
       ],
       "step": "STEP/Cybertruck_Body_Rear.step",
       "stl": "STL/Cybertruck_Body_Rear.stl"
@@ -104,9 +104,9 @@
       "name": "Cybertruck_Side_Window_L",
       "role": "insert",
       "size_mm": [
-        168.86994461201732,
-        28.46996551917634,
-        47.459781017336056
+        168.77286279015823,
+        28.139083459573385,
+        47.49242281806815
       ],
       "step": "STEP/Cybertruck_Side_Window_L.step",
       "stl": "STL/Cybertruck_Side_Window_L.stl"
@@ -115,9 +115,9 @@
       "name": "Cybertruck_Side_Window_R",
       "role": "insert",
       "size_mm": [
-        168.8699446053335,
-        28.469965519160127,
-        47.4597810182063
+        168.77286278946997,
+        28.139083218595047,
+        47.49242281884146
       ],
       "step": "STEP/Cybertruck_Side_Window_R.step",
       "stl": "STL/Cybertruck_Side_Window_R.stl"
