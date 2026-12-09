@@ -29,3 +29,9 @@ This is the canonical SophiRC website repository. Future verified website update
 ## Cybertruck downloads
 
 Includes the current blueprint-based exterior and the CAD-validated 411 x 206 x 129 mm STEP preset. Other dimension combinations are live previews only. The four pole holes and wheel-opening alignment are preserved in the CAD preset. Physical print fit and dynamic wheel travel still require prototype testing.
+
+## Download choices
+
+All six designs offer **Shell** and **Shell + chassis** ZIP packages from the Downloads page and the header selector. Shell packages contain the current exterior parts. Combined packages include those same files and an assembled STEP with the matching original mechanics, wheels and body posts. Original has 128 internal components; the redesigned cars retain the 127-component chassis used in their previews, excluding the previously removed antenna.
+
+The combined STEP files preserve original chassis geometry records and are re-imported to check component counts, volumes and assembly positions. Download metadata is in `assets/design-downloads.json`. These packages use base dimensions, not arbitrary live editor dimensions.

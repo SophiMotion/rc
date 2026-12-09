@@ -8,7 +8,7 @@ const models={
  cybertruck:{src:'sophikart-cybertruck.glb?v=cyber-31',chassisSrc:'sophikart-cybertruck-chassis.glb?v=cyber-31',fullSrc:'sophikart-cybertruck-full.glb?v=cyber-31',prefix:'cybertruck',step:'Cybertruck_Exterior_Only.zip?v=cyber-31',count:12,title:'Cybertruck',edition:'CYBERTRUCK INSPIRED',heading:'Sharp lines.<br><em>Cyber</em><br>character.',description:'Cybertruck-inspired wedge body, angular wheel arches, forward roof apex, one uninterrupted rear-roof slope, and framed trapezoidal side windows, a blueprint-shaped front with a straight centre and softened tapered corners, a continuous matching front light bar and a one-piece black lower bumper with an integrated open-slot grille. Sloping rear deck, angled tailgate and a separate black bumper with a rising lower edge. Two body sections around the unchanged original chassis.'},
  original:{src:'sophikart-original.glb?v=modular-release-r1',prefix:'original',step:'MEV_Original_Styled_00.step',count:15,title:'Original',edition:'ORIGINAL',heading:'Small scale.<br><em>Original</em><br>character.',description:'Original MEV2018 body panels, wheels and trim. All 143 components stay unchanged in shape and position.'},
  track:{src:'sophikart.glb?v=exterior-only-20261029-r29',chassisSrc:'sophikart-chassis.glb?v=exterior-only-20261029-r29',fullSrc:'sophikart-track-full.glb?v=exterior-only-20261029-r29',prefix:'track',step:'Track_Exterior_Only.zip?v=exterior-only-20261029-r29',count:12,title:'Track',edition:'TRACK',heading:'Small scale.<br><em>Track</em><br>attitude.',description:'Two body halves, reinforced window frames, an integrated rear spoiler and separate lights and windows.'},
- formula:{src:'sophikart-formula.glb?v=exterior-only-20261029-r29',chassisSrc:'sophikart-formula-chassis.glb?v=exterior-only-20261029-r29',fullSrc:'sophikart-formula-full.glb?v=exterior-only-20261029-r29',prefix:'formula',step:'Formula_Exterior_Only.zip?v=exterior-only-20261029-r29',count:6,title:'Formula',edition:'FORMULA',heading:'Small scale.<br><em>Formula</em><br>attitude.',description:'Tapered nose, sculpted sidepods, an enclosed rear fairing and wing stays.'},
+ formula:{src:'sophikart-formula.glb?v=exterior-only-20261029-r29',chassisSrc:'sophikart-formula-chassis.glb?v=exterior-only-20261029-r29',fullSrc:'sophikart-formula-full.glb?v=exterior-only-20261029-r29',prefix:'formula',step:'Formula_Exterior_Only.zip?v=exterior-only-20261029-r29',count:3,title:'Formula',edition:'FORMULA',heading:'Small scale.<br><em>Formula</em><br>attitude.',description:'Tapered nose, sculpted sidepods, an enclosed rear fairing and wing stays.'},
  rally:{src:'sophikart-rally.glb?v=raid-42',chassisSrc:'sophikart-rally-chassis.glb?v=exterior-only-20261029-r29',fullSrc:'sophikart-rally-full.glb?v=raid-42',prefix:'rally',step:'Rally_Exterior_Only.zip?v=rally-current-42',count:20,title:'Rally',edition:'RALLY',heading:'Small scale.<br><em>Rally</em><br>spirit.',description:'Rally raid preview: taller cabin, rounded edges, two shell sections and a recessed grille. Download the current Rally exterior kit.'},
  retro:{src:'sophikart-retro.glb?v=exterior-only-20261029-r29',chassisSrc:'sophikart-retro-chassis.glb?v=exterior-only-20261029-r29',fullSrc:'sophikart-retro-full.glb?v=exterior-only-20261029-r29',prefix:'retro',step:'Retro_Exterior_Only.zip?v=exterior-only-20261029-r29',count:7,title:'Retro GT',edition:'RETRO GT',heading:'Small scale.<br><em>Retro GT</em><br>character.',description:'Curved coupe bodywork, round headlights and a compact ducktail.'}
 };
@@ -61,10 +61,10 @@ function viewerSource(){
 function loadViewer(){
  stopMotion();motionReady=false;paintReady=false;paintMaterial=null;syncMotion();syncBodywork();syncPreviewMode();syncPaint();
  failed=false;car.hidden=false;fallback.hidden=true;
- status.hidden=false;status.textContent=activeModel==='original'?(bodyworkHidden?'Loading internal assembly…':'Loading 3D model…'):previewMode==='full'?'Loading full car preview…':previewMode==='shell'?'Loading shell preview…':'Loading inside-only preview…';
+ status.hidden=false;status.textContent=activeModel==='original'?(bodyworkHidden?'Loading internal assembly…':'Loading 3D model…'):previewMode==='full'?'Loading full car preview…':previewMode==='shell'?'Loading shell preview…':'Loading chassis preview…';
  document.querySelector('.progress-track').hidden=false;
  document.querySelector('#load-progress').style.width='0%';
- car.alt=`SophiRC ${models[activeModel].title}: ${activeModel==='original'?(bodyworkHidden?'bodywork hidden; original chassis and wheels':'original CAD assembly'):previewMode==='full'?'revised exterior shell with unchanged original chassis and internal parts':previewMode==='shell'?'revised exterior shell only':'original chassis and internal parts with bodywork hidden'}`;
+ car.alt=`SophiRC ${models[activeModel].title}: ${activeModel==='original'?(bodyworkHidden?'bodywork hidden; original chassis and wheels':'original CAD assembly'):previewMode==='full'?'revised exterior shell with unchanged original chassis and internal parts':previewMode==='shell'?'revised exterior shell':'original chassis and internal parts with bodywork hidden'}`;
  car.setAttribute('src',viewerSource());
 }
 bodyworkToggle.addEventListener('click',()=>{bodyworkHidden=!bodyworkHidden;loadViewer();});
@@ -89,7 +89,7 @@ function stopMotion(){cancelAnimationFrame(motionFrame);motionFrame=0;syncMotion
 function applyExplosion(value){
  exploded=Math.max(0,Math.min(1,value));
  if(motionReady){car.pause();car.currentTime=Math.min((car.duration||3)-.00001,exploded*(car.duration||3));}
- if(!failed)document.querySelector('#orbit-hint').textContent=activeModel==='original'&&bodyworkHidden?'Bodywork hidden · Drag to inspect chassis':exploded>0?(activeModel==='original'?'Exterior + wheels separate · Chassis fixed':previewMode==='full'?'Shell + original internals separate':previewMode==='shell'?'Shell, lamps and separate inserts':'Inside only · Drag to inspect chassis'):'Drag to orbit · Scroll to zoom';
+ if(!failed)document.querySelector('#orbit-hint').textContent=activeModel==='original'&&bodyworkHidden?'Bodywork hidden · Drag to inspect chassis':exploded>0?(activeModel==='original'?'Exterior + wheels separate · Chassis fixed':previewMode==='full'?'Shell + original internals separate':previewMode==='shell'?'Shell, lamps and separate inserts':'Chassis · Drag to inspect chassis'):'Drag to orbit · Scroll to zoom';
  // Animation progress must not reapply a preset over a user's camera drag.
  syncMotion();
 }
@@ -113,10 +113,8 @@ document.querySelector('#pause-motion').addEventListener('click',stopMotion);
 explodeRange.addEventListener('input',()=>{const amount=Number(explodeRange.value)/100;stopMotion();applyExplosion(amount);});
 function updateContext(name){
  const lab=document.querySelector('#design-lab-link');lab.hidden=!['cybertruck','track','rally'].includes(name);lab.href='./design-lab.html?car='+name;
- document.querySelector('.header-download').href=`./assets/${models[name].step}`;
- document.querySelector('.header-download').setAttribute('aria-label',`Download ${models[name].title} ${name==='original'?'STEP':'exterior-only files'}`);
- document.querySelector('.header-download span').textContent=name==='original'?'Download STEP':'Download exterior';
- document.querySelector('footer > span:last-child').textContent=name==='original'?'Original geometry · Refined finish':'Exterior-only CAD · Mounting left to you';
+ window.setDownloadModel?.(name);
+ document.querySelector('footer > span:last-child').textContent=name==='original'?'Original geometry · Refined finish':'Shell and chassis CAD';
 }
 function setCamera(name){
  if(name==='reset')car.fieldOfView='30deg';
@@ -137,15 +135,13 @@ function selectModel(name){
  document.querySelector('#model-description').textContent=model.description;
  document.querySelector('#model-edition').textContent=model.edition;
  syncPaint();
- document.querySelector('.header-download').href=`./assets/${model.step}`;
- document.querySelector('.header-download span').textContent=name==='original'?'Download STEP':'Download exterior';
  document.querySelector('#assembly-link').hidden=name==='original';
  document.querySelectorAll('[data-model]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.model===name)));
  const specs=document.querySelectorAll('.specifications div');
  specs[1].querySelector('dt').textContent=name==='original'?'Original exterior components':'Printed exterior parts';
  specs[1].querySelector('dd').textContent=model.count;
- specs[2].querySelector('dt').textContent=name==='original'?'Original components':'Chassis & mounts';
- specs[2].querySelector('dd').textContent=name==='original'?143:'Omitted';
+ specs[2].querySelector('dt').textContent=name==='original'?'Original components':'Chassis components';
+ specs[2].querySelector('dd').textContent=name==='original'?143:127;
  document.querySelector('#model').setAttribute('aria-label',`${model.title} CAD model`);
  if(changed){
   if(name!=='original')bodyworkHidden=false;
@@ -168,11 +164,11 @@ function navigate(){
  if(['original','formula','rally','retro','cybertruck'].includes(route))selectModel(route);
  else if(route==='model')selectModel('track');
  views.forEach(view=>view.hidden=view.id!==name);
- navLinks.forEach(link=>{const active=link.hash==='#'+name;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
+ navLinks.forEach(link=>{const active=link.hash==='#'+name||(name==='assembly'&&link.hash==='#files');link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
  document.title=`SophiRC — ${name==='model'?models[activeModel].title:name==='concept'?'Appearance Concepts':name==='assembly'?'Assembly':'Design Files'}`;
  document.querySelector('.specifications').classList.toggle('is-study',name==='concept');
  if(name==='assembly')selectAssembly(activeModel==='original'?'track':activeModel);
- if(name==='concept')updateContext(document.querySelector('[data-concept][aria-pressed="true"]').dataset.concept);
+ if(name==='concept'){const selected=document.querySelector('[data-concept][aria-pressed="true"]').dataset.concept;updateContext(selected);loadConceptPreview(selected);}
 }
 window.addEventListener('hashchange',navigate);
 document.querySelectorAll('[data-model]').forEach(button=>button.addEventListener('click',()=>{const route=button.dataset.model==='track'?'#model':'#'+button.dataset.model;if(location.hash===route)navigate();else location.hash=route;}));
@@ -182,6 +178,20 @@ document.querySelectorAll('[data-concept]').forEach(button=>button.addEventListe
  document.querySelector('#concept').setAttribute('aria-labelledby',selected==='track'?'concept-title':selected+'-title');
  document.querySelectorAll('[data-concept]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
  updateContext(selected);
+ loadConceptPreview(selected);
+}));
+
+function loadConceptPreview(selected){
+ document.querySelectorAll('.concept-study model-viewer').forEach(viewer=>{
+  if(viewer.closest('.concept-study').id===selected+'-study'){
+   if(!viewer.hasAttribute('src'))viewer.setAttribute('src',viewer.dataset.conceptSrc);
+  }else viewer.removeAttribute('src');
+ });
+}
+document.querySelectorAll('[data-concept-camera]').forEach(button=>button.addEventListener('click',()=>{
+ const study=button.closest('.concept-study'),viewer=study.querySelector('model-viewer');
+ viewer.cameraOrbit={front:'90deg 85deg 125%',side:'0deg 85deg 125%',rear:'270deg 85deg 125%'}[button.dataset.conceptCamera];
+ study.querySelectorAll('[data-concept-camera]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
 }));
 document.querySelectorAll('[data-camera]').forEach(button=>button.addEventListener('click',()=>setCamera(button.dataset.camera)));
 document.querySelector('#explore').addEventListener('click',()=>{setCamera('front');car.focus();if(innerWidth<761)document.querySelector('.viewer-panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});});

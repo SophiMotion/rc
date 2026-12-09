@@ -1,5 +1,5 @@
 .language-control{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;font-size:13px;color:inherit}
-.language-control select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:7px 24px 7px 9px;max-width:130px;cursor:pointer}
+.language-control select{font:inherit;font-weight:600;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:7px 24px 7px 9px;max-width:130px;cursor:pointer}
 .language-control select option{background:#fff;color:#17191d}
 .language-control select:focus-visible{outline:2px solid #3685ff;outline-offset:3px}
 aside>.language-control{display:flex;justify-content:flex-end;margin-bottom:18px}

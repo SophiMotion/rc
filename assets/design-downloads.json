@@ -1,0 +1,98 @@
+{
+  "original": {
+    "name": "Original",
+    "shell": "Original_Shell.zip",
+    "full": "Original_Shell_Chassis.zip",
+    "shell_parts": 15,
+    "chassis_parts": 128,
+    "full_bytes": 3333756,
+    "shell_sha256": "4ec40a267dd430e0bfa54db2a5fbd2472a7abc6c0bbad56c2d66fb3e520cb276",
+    "verification": {
+      "components": 143,
+      "solid_count": 163,
+      "bounds_and_volumes_match": true,
+      "bounds_tolerance_mm": 0.01,
+      "chassis_step_geometry_preserved": true
+    }
+  },
+  "track": {
+    "name": "Track",
+    "shell": "Track_Exterior_Only.zip",
+    "full": "Track_Shell_Chassis.zip",
+    "shell_parts": 12,
+    "chassis_parts": 127,
+    "full_bytes": 27445826,
+    "shell_sha256": "e1fad1586908c691882f4df8cf24f1f8dd2e7cff122644912c268784bf9ebcba",
+    "verification": {
+      "components": 139,
+      "bounds_and_volumes_match": true,
+      "bounds_tolerance_mm": 0.01,
+      "chassis_step_geometry_preserved": true,
+      "solid_count": 159
+    }
+  },
+  "formula": {
+    "name": "Formula",
+    "shell": "Formula_Exterior_Only.zip",
+    "full": "Formula_Shell_Chassis.zip",
+    "shell_parts": 3,
+    "chassis_parts": 127,
+    "full_bytes": 17685400,
+    "shell_sha256": "1fcabedcdb12516618fa2cd932eec2f841762778f00a2ef962803d74347c6779",
+    "verification": {
+      "components": 130,
+      "bounds_and_volumes_match": true,
+      "bounds_tolerance_mm": 0.01,
+      "chassis_step_geometry_preserved": true,
+      "solid_count": 150
+    }
+  },
+  "rally": {
+    "name": "Rally",
+    "shell": "Rally_Exterior_Only.zip",
+    "full": "Rally_Shell_Chassis.zip",
+    "shell_parts": 20,
+    "chassis_parts": 127,
+    "full_bytes": 23932358,
+    "shell_sha256": "500d025a201a7a42373e7d0a97a6f49c7558ebbde757351e2e1b21fc1ea6cdca",
+    "verification": {
+      "components": 147,
+      "bounds_and_volumes_match": true,
+      "bounds_tolerance_mm": 0.01,
+      "chassis_step_geometry_preserved": true,
+      "solid_count": 167
+    }
+  },
+  "retro": {
+    "name": "Retro GT",
+    "shell": "Retro_Exterior_Only.zip",
+    "full": "Retro_Shell_Chassis.zip",
+    "shell_parts": 7,
+    "chassis_parts": 127,
+    "full_bytes": 19332974,
+    "shell_sha256": "c5508a0ec6d3b7a659a886b508f9e5477da4b626c3e4d7ebd71f7636f061f68e",
+    "verification": {
+      "components": 134,
+      "bounds_and_volumes_match": true,
+      "bounds_tolerance_mm": 0.01,
+      "chassis_step_geometry_preserved": true,
+      "solid_count": 154
+    }
+  },
+  "cybertruck": {
+    "name": "Cybertruck",
+    "shell": "Cybertruck_Exterior_Only.zip",
+    "full": "Cybertruck_Shell_Chassis.zip",
+    "shell_parts": 12,
+    "chassis_parts": 127,
+    "full_bytes": 17283082,
+    "shell_sha256": "c9738dfd4ff39223376de5a8ba7629c0910d1cf213d16ab604cb9072c17e32ac",
+    "verification": {
+      "components": 139,
+      "bounds_and_volumes_match": true,
+      "bounds_tolerance_mm": 0.01,
+      "chassis_step_geometry_preserved": true,
+      "solid_count": 159
+    }
+  }
+}

@@ -1,4 +1,29 @@
 window.SophiRCTranslations = `
+Design overview|设计概览|デザイン概要|디자인 개요
+Body sections|车身分段|ボディ分割数|차체 분할 수
+Exterior parts|外壳零件|外装部品|외장 부품
+View 3D model|查看 3D 模型|3D モデルを見る|3D 모델 보기
+Original chassis retained. Check physical fit and suspension travel before final assembly.|保留原始底盘。最终装配前请检查实物适配与悬挂行程。|元のシャーシを保持。最終組み立て前に実物の適合とサスペンション可動域を確認してください。|기존 섀시를 유지합니다. 최종 조립 전에 실물 장착과 서스펜션 작동 범위를 확인하세요.
+Current CAD model. Drag to orbit and use the view buttons to inspect each side.|当前 CAD 模型。拖动旋转，并使用视角按钮查看各面。|現行 CAD モデル。ドラッグで回転し、視点ボタンで各面を確認できます。|현재 CAD 모델입니다. 드래그하여 회전하고 시점 버튼으로 각 면을 확인하세요.
+Blueprint-inspired wedge body, continuous rear roof, framed side windows and matching front and rear light bars.|蓝图风格楔形车身、连续后车顶、带框侧窗及匹配的前后灯带。|図面をもとにしたくさび形ボディ、連続した後部ルーフ、枠付き側窓と前後ライトバー。|도면 기반 쐐기형 차체, 연속된 후방 루프, 프레임 측면 창문 및 전후 라이트 바.
+Chassis components|底盘零件|シャーシ部品|섀시 부품
+Shell and chassis CAD|外壳与底盘 CAD|外装とシャーシの CAD|외장 및 섀시 CAD
+Chassis · Drag to inspect chassis|底盘 · 拖动查看底盘|シャーシ · ドラッグして確認|섀시 · 드래그하여 확인
+Loading chassis preview…|正在加载底盘预览…|シャーシを読み込み中…|섀시 불러오는 중…
+Downloads|下载|ダウンロード|다운로드
+Shell|外壳|外装|외장
+Chassis|底盘|シャーシ|섀시
+Shell + chassis|外壳 + 底盘|外装 + シャーシ|외장 + 섀시
+Download contents|下载内容|ダウンロード内容|다운로드 내용
+Download ZIP|下载 ZIP|ZIP をダウンロード|ZIP 다운로드
+Download shell|下载外壳|外装をダウンロード|외장 다운로드
+Download shell + chassis|下载外壳与底盘|外装とシャーシをダウンロード|외장 및 섀시 다운로드
+Download your design|下载您的设计|デザインをダウンロード|디자인 다운로드
+Choose a shell package or a complete shell + chassis package for any of the six designs.|六款设计均可选择外壳包或完整的外壳与底盘包。|6 種のデザインから外装パッケージ、または外装とシャーシのパッケージを選べます。|6개 디자인 모두 외장 패키지 또는 외장과 섀시 패키지를 선택할 수 있습니다.
+Shell packages contain the current body panels and exterior inserts, including lamps and windows where supplied. Shell + chassis packages include the same shell files plus the matching original mechanical assembly. Parts keep their assembly positions.|外壳包包含当前车身面板与外部嵌件，包括设计所提供的灯具和车窗。外壳与底盘包在相同外壳文件基础上加入匹配的原始机械总成。零件保留装配位置。|外装パッケージには現行のボディパネルと外装部品、設計に含まれるライトや窓を収録。外装＋シャーシには同じ外装と対応する元の機械アセンブリが入ります。部品は組み立て位置を保持します。|외장 패키지에는 현재 차체 패널과 외장 부품 및 해당 디자인의 조명과 창문이 포함됩니다. 외장 + 섀시에는 동일한 외장과 대응하는 기존 기계 조립체가 포함됩니다. 부품은 조립 위치를 유지합니다.
+ZIP packages with STEP CAD files. Shell includes its exterior pieces; the combined package adds the matching chassis, wheels and an assembled STEP.|含 STEP CAD 文件的 ZIP 包。外壳包提供外部零件；组合包增加匹配的底盘、车轮及装配 STEP。|STEP CAD 入りの ZIP。外装パッケージは外装部品、複合パッケージは対応するシャーシ、ホイール、組み立て済み STEP も含みます。|STEP CAD 파일이 담긴 ZIP. 외장에는 외장 부품이, 통합 패키지에는 섀시, 바퀴 및 조립 STEP이 추가됩니다.
+These downloads use the base dimensions. For the Cybertruck 411 x 206 x 129 mm STEP preset, use Adjust dimensions. Other custom dimensions remain previews.|这些下载使用基础尺寸。Cybertruck 411 x 206 x 129 mm STEP 预设请在“调整尺寸”中获取。其他自定义尺寸仍供预览。|これらは基本寸法です。Cybertruck の 411 x 206 x 129 mm STEP は「寸法を調整」から取得できます。他の任意寸法はプレビューです。|이 다운로드는 기본 치수를 사용합니다. Cybertruck 411 x 206 x 129 mm STEP은 치수 조정에서 받으세요. 다른 사용자 치수는 미리보기입니다.
+Physical fit and suspension travel still require testing. Existing guides inside shell packages describe those shell parts; chassis geometry is supplied as a reference, not as newly designed mounting hardware.|实物适配和悬挂行程仍需测试。外壳包中的现有指南用于说明外壳零件；底盘几何作为参考提供，并非新设计的安装硬件。|実物の適合とサスペンション可動域は試験が必要です。外装内の既存ガイドは外装部品向けです。シャーシ形状は参照用で、新設計の取り付け金具ではありません。|실물 장착과 서스펜션 작동 범위 테스트가 필요합니다. 외장 패키지의 기존 가이드는 외장 부품용입니다. 섀시 형상은 참고용이며 새로 설계된 장착 하드웨어가 아닙니다.
 SophiMotion home|SophiMotion 首页|SophiMotion ホーム|SophiMotion 홈
 Design lab|设计工具|設計ツール|설계 도구
 CYBERTRUCK INSPIRED|CYBERTRUCK 风格|CYBERTRUCK から着想|CYBERTRUCK 스타일
