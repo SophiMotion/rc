@@ -9,8 +9,7 @@
   <link rel="stylesheet" href="./brand-tokens.css"><link rel="stylesheet" href="./style.css?v=exterior-only-20261029-r29"><link rel="stylesheet" href="./brand.css?v=theme-icons-20261021-r1">
   <script type="module" src="./assets/model-viewer.min.js"></script>
   <script src="./assembly.js?v=downloads-1" defer></script>
-  <script src="./app.js?v=downloads-1" defer></script>
-<script src="./downloads.js?v=download-location-2" defer></script>
+  <script src="./app.js?v=simple-model-4" defer></script>
   <script src="./brand.js?v=theme-icons-20261021-r1" defer></script>
 <link rel="stylesheet" href="./i18n.css?v=downloads-1">
 <link rel="stylesheet" href="./downloads.css?v=download-spacing-3">
@@ -50,8 +49,6 @@
      <small>Choose a body color. Your choice carries across cars. Screen shades are approximate; choose matching filament. Track has wider internal window glue ledges with hollow centers. Black window inserts remain separate. Other designs retain their current window finish.</small>
     </div>
     <button class="button dark" id="explore">Explore the model<svg><use href="#arrow"/></svg></button>
-    <div class="model-downloads"><span class="download-label">Downloads</span><div class="download-options"><a id="model-shell-download" href="./assets/Track_Exterior_Only.zip?v=downloads-1" download>Shell <svg><use href="#download"/></svg></a><a id="model-full-download" href="./assets/Track_Shell_Chassis.zip?v=downloads-1" download>Shell + chassis <svg><use href="#download"/></svg></a></div></div>
-    <a href="#assembly" id="assembly-link" class="text-link assembly-link">Parts &amp; assembly <svg><use href="#arrow"/></svg></a>
     <a href="./design-lab.html?car=cybertruck" id="design-lab-link" class="text-link assembly-link" hidden>Adjust dimensions</a>
     <span class="project-id" id="model-edition">TRACK / BLUE FINISH</span>
    </div>
@@ -114,7 +111,7 @@
   <section id="assembly" class="view secondary-view" hidden aria-labelledby="assembly-heading">
    <div class="section-heading"><div><h1 id="assembly-heading">Exterior parts.<br><em>Ready for your mounting design.</em></h1><p>Explore and download the printed outer shell sections and visible lamp pieces.<br>Chassis, posts, clamps, retainers and fasteners are omitted.</p></div><span class="prototype-tag">EXTERIOR ONLY</span></div>
    <div class="concept-selector" role="group" aria-label="Exterior design"><button data-assembly="track" aria-pressed="true">Track</button><button data-assembly="formula" aria-pressed="false">Formula</button><button data-assembly="rally" aria-pressed="false">Rally</button><button data-assembly="retro" aria-pressed="false">Retro GT</button><button data-assembly="cybertruck" aria-pressed="false">Cybertruck</button></div>
-   <div class="assembly-overview"><div><h2 id="assembly-name">Track</h2><p id="assembly-description">Exterior shell modules and visible lamp pieces only.</p><div class="assembly-actions"><a id="assembly-kit" class="button orange" download>Shell <svg><use href="#download"/></svg></a><a id="assembly-full-kit" class="button dark" download>Shell + chassis</a><a href="#files" class="text-link">All designs</a></div></div><dl><div><dt>Exterior print pieces</dt><dd id="assembly-part-count">7</dd></div><div><dt>Largest part span</dt><dd id="assembly-span">—</dd></div></dl></div>
+   <div class="assembly-overview"><div><h2 id="assembly-name">Track</h2><p id="assembly-description">Exterior shell modules and visible lamp pieces only.</p><div class="assembly-actions"><a id="assembly-kit" class="button orange" download>Shell <svg><use href="#download"/></svg></a><a id="assembly-full-kit" class="button orange" download>Shell + chassis <svg><use href="#download"/></svg></a><a href="#files" class="text-link">All designs</a></div></div><dl><div><dt>Exterior print pieces</dt><dd id="assembly-part-count">7</dd></div><div><dt>Largest part span</dt><dd id="assembly-span">—</dd></div></dl></div>
    <h2 class="assembly-subtitle">Shell and lamp pieces</h2><details class="part-schedule" open><summary>Exterior part sizes and files</summary><div class="table-scroll"><table><thead><tr><th>Part</th><th>X × Y × Z, mm</th><th>Files</th></tr></thead><tbody id="assembly-parts"></tbody></table></div></details>
    <p class="assembly-limits"><strong>Mounting left to you.</strong> Shell clearance openings are retained where they were part of the supplied fit geometry; adapt or close them to suit your own mounting design.</p>
   </section>

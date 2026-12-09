@@ -135,7 +135,6 @@ function selectModel(name){
  document.querySelector('#model-description').textContent=model.description;
  document.querySelector('#model-edition').textContent=model.edition;
  syncPaint();
- document.querySelector('#assembly-link').hidden=name==='original';
  document.querySelectorAll('[data-model]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.model===name)));
  const specs=document.querySelectorAll('.specifications div');
  specs[1].querySelector('dt').textContent=name==='original'?'Original exterior components':'Printed exterior parts';
