@@ -14,6 +14,16 @@ Open http://localhost:8980/. No build step is required; this is a static HTML, C
 
 The repository root can be served by GitHub Pages or any static web host. All website paths are relative, so the site supports the `/rc/` subdirectory.
 
+## Languages
+
+The website and live dimension editor support English, Simplified Chinese, Japanese and Korean. Use the language selector in the header (or the editor sidebar). The selection is remembered on this browser across pages and reloads. CAD filenames, model names and downloadable document contents remain unchanged.
+
+UI translations live in `i18n.js` and `i18n-copy.js`; responsive language controls use `i18n.css`. Update all three translations when adding English interface copy.
+
+## Current website
+
+This is the canonical SophiRC website repository. Future verified website updates should replace the previous site files here while preserving Git history. The site includes the current CAD and model assets, rather than a separate older design snapshot.
+
 ## Cybertruck downloads
 
 Includes the current blueprint-based exterior and the CAD-validated 411 x 206 x 129 mm STEP preset. Other dimension combinations are live previews only. The four pole holes and wheel-opening alignment are preserved in the CAD preset. Physical print fit and dynamic wheel travel still require prototype testing.
