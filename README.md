@@ -12,7 +12,9 @@ Open http://localhost:8980/. No build step is required; this is a static HTML, C
 
 ## Hosting
 
-The repository root can be served by GitHub Pages or any static web host. All website paths are relative, so the site supports the `/rc/` subdirectory.
+Public website: **https://sophimotion.github.io/rc/**
+
+GitHub Pages publishes the repository root from `main` with HTTPS. Updates pushed to `main` automatically trigger a new deployment. All website paths are relative and support the `/rc/` subdirectory.
 
 ## Languages
 
