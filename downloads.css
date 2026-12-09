@@ -38,3 +38,20 @@
 .concept-views button[aria-pressed=true]{background:var(--accent);color:white}
 @media(max-width:760px){.consistent-concept{grid-template-columns:1fr;gap:20px}.concept-copy h1{font-size:38px}.concept-render model-viewer{height:340px}}
 @media(min-width:601px) and (max-width:900px){.download-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.part-schedule{border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden}
+.part-schedule summary{padding:22px 24px;font-weight:600;font-size:19px;background:var(--canvas)}
+.part-schedule .table-scroll{padding:0 24px 12px}
+.assembly-view .part-schedule table{margin:0;width:100%;table-layout:fixed}
+.assembly-view .part-schedule thead th{padding:18px 12px;font-size:12px;color:var(--muted);text-align:left}
+.assembly-view .part-schedule thead th:first-child{width:38%}
+.assembly-view .part-schedule thead th:nth-child(2){width:32%}
+.assembly-view .part-schedule tbody th{font-size:15px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink);white-space:normal}
+.assembly-view .part-schedule tbody td,.assembly-view .part-schedule tbody th{padding:16px 12px;text-align:left}
+.part-schedule tbody tr:last-child>*{border-bottom:0}
+.part-schedule tbody tr:hover{background:var(--canvas)}
+.part-dimensions{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:normal!important}
+.part-files{display:flex;gap:8px;flex-wrap:wrap}
+.part-file{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;font-size:13px;font-weight:600;background:var(--paper)}
+.part-file svg{width:16px;height:16px}
+.part-file:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:600px){.part-schedule summary{padding:18px;font-size:17px}.part-schedule .table-scroll{padding:0 18px}.part-schedule thead{display:none}.part-schedule tbody,.part-schedule tr,.part-schedule th,.part-schedule td{display:block;width:100%}.assembly-view .part-schedule tbody th{padding:18px 0 6px;border:0}.assembly-view .part-schedule tbody td{padding:0 0 12px;border:0}.part-schedule tbody tr{border-bottom:1px solid var(--line)}.part-schedule tbody tr:last-child{border:0}.part-files{padding-bottom:6px}}
