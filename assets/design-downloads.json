@@ -5,14 +5,15 @@
     "full": "Original_Shell_Chassis.zip",
     "shell_parts": 15,
     "chassis_parts": 128,
-    "full_bytes": 3333756,
-    "shell_sha256": "4ec40a267dd430e0bfa54db2a5fbd2472a7abc6c0bbad56c2d66fb3e520cb276",
+    "full_bytes": 2105796,
+    "shell_sha256": "caf44f9d03bdc04500d5288444dd00314ca29a31b55f37a034fbc2bde2432798",
     "verification": {
       "components": 143,
       "solid_count": 163,
       "bounds_and_volumes_match": true,
       "bounds_tolerance_mm": 0.01,
-      "chassis_step_geometry_preserved": true
+      "chassis_step_geometry_preserved": true,
+      "unused_step_relationships_removed": true
     }
   },
   "track": {
@@ -21,14 +22,15 @@
     "full": "Track_Shell_Chassis.zip",
     "shell_parts": 12,
     "chassis_parts": 127,
-    "full_bytes": 27445826,
-    "shell_sha256": "e1fad1586908c691882f4df8cf24f1f8dd2e7cff122644912c268784bf9ebcba",
+    "full_bytes": 16460145,
+    "shell_sha256": "93b2a7d9b2cc1a0760533029e4e66c32dc5497632992a5d6c1008ff6c40687a6",
     "verification": {
       "components": 139,
       "bounds_and_volumes_match": true,
       "bounds_tolerance_mm": 0.01,
       "chassis_step_geometry_preserved": true,
-      "solid_count": 159
+      "solid_count": 159,
+      "unused_step_relationships_removed": true
     }
   },
   "formula": {
@@ -37,14 +39,15 @@
     "full": "Formula_Shell_Chassis.zip",
     "shell_parts": 3,
     "chassis_parts": 127,
-    "full_bytes": 17685400,
-    "shell_sha256": "1fcabedcdb12516618fa2cd932eec2f841762778f00a2ef962803d74347c6779",
+    "full_bytes": 6733423,
+    "shell_sha256": "8b65484ab46a13c362f9b9837af50706f46df490257ac9cb1613f0f650074b74",
     "verification": {
       "components": 130,
       "bounds_and_volumes_match": true,
       "bounds_tolerance_mm": 0.01,
       "chassis_step_geometry_preserved": true,
-      "solid_count": 150
+      "solid_count": 150,
+      "unused_step_relationships_removed": true
     }
   },
   "rally": {
@@ -53,14 +56,15 @@
     "full": "Rally_Shell_Chassis.zip",
     "shell_parts": 20,
     "chassis_parts": 127,
-    "full_bytes": 23932358,
-    "shell_sha256": "500d025a201a7a42373e7d0a97a6f49c7558ebbde757351e2e1b21fc1ea6cdca",
+    "full_bytes": 12967383,
+    "shell_sha256": "b91d7470a32d43d7b3e4b80e90f6c69600676d2bdd88e7b7adc475695e7168db",
     "verification": {
       "components": 147,
       "bounds_and_volumes_match": true,
       "bounds_tolerance_mm": 0.01,
       "chassis_step_geometry_preserved": true,
-      "solid_count": 167
+      "solid_count": 167,
+      "unused_step_relationships_removed": true
     }
   },
   "retro": {
@@ -69,14 +73,15 @@
     "full": "Retro_Shell_Chassis.zip",
     "shell_parts": 7,
     "chassis_parts": 127,
-    "full_bytes": 19332974,
-    "shell_sha256": "c5508a0ec6d3b7a659a886b508f9e5477da4b626c3e4d7ebd71f7636f061f68e",
+    "full_bytes": 8376890,
+    "shell_sha256": "957239eabdd88771164b200ee0a109c736f3fc7e9d46a5e8165cb9881eb7c1fe",
     "verification": {
       "components": 134,
       "bounds_and_volumes_match": true,
       "bounds_tolerance_mm": 0.01,
       "chassis_step_geometry_preserved": true,
-      "solid_count": 154
+      "solid_count": 154,
+      "unused_step_relationships_removed": true
     }
   },
   "cybertruck": {
@@ -85,14 +90,15 @@
     "full": "Cybertruck_Shell_Chassis.zip",
     "shell_parts": 12,
     "chassis_parts": 127,
-    "full_bytes": 17316686,
-    "shell_sha256": "f5b31ae40297036dbe5158a1618e7da714fe850a270aa261d535392adaf89c7e",
+    "full_bytes": 6375876,
+    "shell_sha256": "fd60c638620d9b660d4e128537eeb415f62abd37884e46643d77e22ca1dc005a",
     "verification": {
       "components": 139,
       "solid_count": 159,
       "bounds_and_volumes_match": true,
       "bounds_tolerance_mm": 0.01,
-      "chassis_step_geometry_preserved": true
+      "chassis_step_geometry_preserved": true,
+      "unused_step_relationships_removed": true
     }
   }
 }

@@ -7,7 +7,7 @@ document.querySelector('#car-choice').value=key;
 document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
-const downloads={cybertruck:'Cybertruck_Exterior_Only.zip?v=lamp-corners-32',track:'Track_Exterior_Only.zip?v=exterior-only-20261029-r29',rally:'Rally_Exterior_Only.zip?v=rally-current-42'};
+const downloads={cybertruck:'Cybertruck_Exterior_Only.zip?v=step-import-1',track:'Track_Exterior_Only.zip?v=step-import-1',rally:'Rally_Exterior_Only.zip?v=step-import-1'};
 document.querySelector('#base-download').href='./assets/'+downloads[key];
 let original,binary,measure,values,timer,currentUrl,anchors,preset;const retired=[];
 const axes=['Length','Width','Height'];let controls=[];

@@ -35,3 +35,7 @@ Includes the current blueprint-based exterior and the CAD-validated 411 x 206 x 
 All six designs offer **Shell** and **Shell + chassis** ZIP packages from the dedicated Downloads page. Shell packages contain the current exterior parts. Combined packages include those same files and an assembled STEP with the matching original mechanics, wheels and body posts. Original has 128 internal components; the redesigned cars retain the 127-component chassis used in their previews, excluding the previously removed antenna.
 
 The combined STEP files preserve original chassis geometry records and are re-imported to check component counts, volumes and assembly positions. Download metadata is in `assets/design-downloads.json`. These packages use base dimensions, not arbitrary live editor dimensions.
+
+## STEP import compatibility
+
+Download packages and individual STEP files have been cleaned of obsolete assembly relationships and unused geometry. Intended component geometry and placements are preserved. Complete assemblies are checked through both assembly-aware and ordinary STEP imports. Open the single STEP in the ASSEMBLY folder for the full car; the SHELL and CHASSIS folders contain alternative component downloads.
