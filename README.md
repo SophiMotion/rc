@@ -39,3 +39,7 @@ The combined STEP files preserve original chassis geometry records and are re-im
 ## STEP import compatibility
 
 Download packages and individual STEP files have been cleaned of obsolete assembly relationships and unused geometry. Intended component geometry and placements are preserved. Complete assemblies are checked through both assembly-aware and ordinary STEP imports. Open the single STEP in the ASSEMBLY folder for the full car; the SHELL and CHASSIS folders contain alternative component downloads.
+
+## Download folder layout
+
+All designs use SHELL folders grouped by part type: Body, Bumpers, Headlights, Taillights, Windows, Mirrors and other categories when separate parts exist. Each part's STEP and STL versions sit together. SHELL/Assembly contains an exterior assembly when supplied. Full-car STEP files remain in ASSEMBLY and the separate mechanics in CHASSIS. Notes and manifests are in DOCUMENTATION. Original includes its 15 individually separated shell components, at unchanged assembly positions.
