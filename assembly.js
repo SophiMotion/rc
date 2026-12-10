@@ -9,7 +9,7 @@ async function selectAssembly(name){
  document.querySelector('#assembly-description').textContent=name==='track'?'Two body halves, four headlight pieces, two rear-light inserts and four window inserts. Exterior only; no mounting blocks.':'Exterior shell modules and visible lamp pieces only. Chassis and mounting parts are omitted.';
  document.querySelector('#assembly-part-count').textContent=manifest.parts.length;
  document.querySelector('#assembly-span').textContent=Math.max(...manifest.parts.flatMap(p=>p.size_mm)).toFixed(1)+' mm';
- document.querySelector('#assembly-kit').href=`./assets/${name[0].toUpperCase()+name.slice(1)}_Exterior_Only.zip?v=cyber-31`;
+ document.querySelector('#assembly-kit').href=`./assets/${name[0].toUpperCase()+name.slice(1)}_Exterior_Only.zip?v=cyber-32`;
  document.querySelector('#assembly-full-kit').href=`./assets/${name[0].toUpperCase()+name.slice(1)}_Shell_Chassis.zip?v=downloads-1`;
  document.querySelector('#assembly-parts').innerHTML=manifest.parts.map(p=>`<tr><th scope="row">${p.name.replace(/^[^_]+_/, '').replaceAll('_',' ')}</th><td class="part-dimensions">${p.size_mm.map(n=>n.toFixed(1)).join(' &times; ')}</td><td><div class="part-files">${['step','stl'].map(format=>`<a class="part-file" href="./assets/parts/${name}/${encodeURIComponent(p[format].split('/').pop())}" download title="${p[format]}" aria-label="${p.name.replaceAll('_',' ')} ${format.toUpperCase()}">${format.toUpperCase()} <svg aria-hidden="true"><use href="#download"/></svg></a>`).join('')}</div></td></tr>`).join('');
 }

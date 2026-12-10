@@ -85,14 +85,14 @@
     "full": "Cybertruck_Shell_Chassis.zip",
     "shell_parts": 12,
     "chassis_parts": 127,
-    "full_bytes": 17283082,
-    "shell_sha256": "c9738dfd4ff39223376de5a8ba7629c0910d1cf213d16ab604cb9072c17e32ac",
+    "full_bytes": 17316686,
+    "shell_sha256": "f5b31ae40297036dbe5158a1618e7da714fe850a270aa261d535392adaf89c7e",
     "verification": {
       "components": 139,
+      "solid_count": 159,
       "bounds_and_volumes_match": true,
       "bounds_tolerance_mm": 0.01,
-      "chassis_step_geometry_preserved": true,
-      "solid_count": 159
+      "chassis_step_geometry_preserved": true
     }
   }
 }

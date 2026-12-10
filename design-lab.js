@@ -1,5 +1,5 @@
-import {anchoredPreview} from './design-lab-anchors.mjs?v=window-proportion-31';
-import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=window-proportion-31';
+import {anchoredPreview} from './design-lab-anchors.mjs?v=lamp-corners-32';
+import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=lamp-corners-32';
 const requested=new URLSearchParams(location.search).get('car'),key=designs[requested]?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
@@ -7,7 +7,7 @@ document.querySelector('#car-choice').value=key;
 document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
-const downloads={cybertruck:'Cybertruck_Exterior_Only.zip?v=cyber-31',track:'Track_Exterior_Only.zip?v=exterior-only-20261029-r29',rally:'Rally_Exterior_Only.zip?v=rally-current-42'};
+const downloads={cybertruck:'Cybertruck_Exterior_Only.zip?v=lamp-corners-32',track:'Track_Exterior_Only.zip?v=exterior-only-20261029-r29',rally:'Rally_Exterior_Only.zip?v=rally-current-42'};
 document.querySelector('#base-download').href='./assets/'+downloads[key];
 let original,binary,measure,values,timer,currentUrl,anchors,preset;const retired=[];
 const axes=['Length','Width','Height'];let controls=[];
@@ -31,7 +31,7 @@ viewer.addEventListener('load',()=>{retired.splice(0).forEach(u=>URL.revokeObjec
 viewer.addEventListener('error',()=>{status.textContent='The preview could not load. Reload to retry.';status.classList.add('error');});
 document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>viewer.cameraOrbit=button.dataset.view);
 try{
- if(key==='cybertruck'){const pr=await fetch('./assets/cybertruck-adjusted-411-206-129-full.glb?v=window-proportion-31');if(pr.ok){preset=readGlb(await pr.arrayBuffer());preset.measure=measureExterior(preset.document,'Cybertruck_');}}
+ if(key==='cybertruck'){const pr=await fetch('./assets/cybertruck-adjusted-411-206-129-full.glb?v=lamp-corners-32');if(pr.ok){preset=readGlb(await pr.arrayBuffer());preset.measure=measureExterior(preset.document,'Cybertruck_');}}
  const response=await fetch('./assets/'+design.file);if(!response.ok)throw Error('Model download failed');
  const parsed=readGlb(await response.arrayBuffer());original=parsed.document;binary=parsed.binary;
  measure=measureExterior(original,design.prefix);values=[...measure.base];
