@@ -44,9 +44,9 @@
     {
       "name": "Kart_Front_Bumper",
       "size_mm": [
-        32.0,
+        35.91,
         118.0,
-        21.0
+        19.8
       ],
       "step": "Kart_Front_Bumper.step",
       "stl": "Kart_Front_Bumper.stl"
