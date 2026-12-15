@@ -1,5 +1,5 @@
 window.SophiRCTranslations = `
-The SophiKart shell has two body halves, four white fenders, a white bumper and hood stripe, a two-piece blue SophiMotion emblem on a white front panel and a black cockpit tray.|SophiKart 外壳包含前后两段车身、四个白色挡泥板、白色保险杠和引擎盖饰条、白色前标底板和两片式蓝色 SophiMotion 标志和黑色驾驶舱托盘。|SophiKart の外装は前後のボディ、白いフェンダー4枚、白いバンパーとボンネットのストライプ、フロントの白い台座と青い SophiMotion エンブレム2点、黒いコックピットトレイで構成されています。|SophiKart 외장은 앞뒤 차체, 흰색 펜더 4개, 흰색 범퍼와 보닛 스트라이프, 전면의 흰색 받침판과 두 조각으로 된 파란색 SophiMotion 엠블럼, 검은색 운전석 트레이로 구성됩니다.
+The white front badge prints in one piece. The body color shows through the SophiMotion cutout. Glue the flat back just above the bumper.|白色前标一体打印，透过镂空的 SophiMotion 标志可看到车身颜色。将平整的背面粘在保险杠上方。|白いフロントエンブレムは一体で印刷できます。SophiMotion の切り抜きからボディカラーが見えます。平らな裏面をバンパーのすぐ上に接着します。|흰색 전면 배지는 한 번에 출력합니다. SophiMotion 모양으로 뚫린 부분에는 차체 색상이 보입니다. 평평한 뒷면을 범퍼 바로 위에 붙이세요.
 Design overview|设计概览|デザイン概要|디자인 개요
 Body sections|车身分段|ボディ分割数|차체 분할 수
 Exterior parts|外壳零件|外装部品|외장 부품

@@ -82,34 +82,14 @@
       "stl": "Kart_Hood_Stripe.stl"
     },
     {
-      "name": "Kart_Logo_Backing",
+      "name": "Kart_Logo_Badge",
       "size_mm": [
         1.6,
-        39.0,
-        24.0
+        41.0,
+        25.0
       ],
-      "step": "Kart_Logo_Backing.step",
-      "stl": "Kart_Logo_Backing.stl"
-    },
-    {
-      "name": "Kart_Logo_Upper",
-      "size_mm": [
-        1.4,
-        26.65,
-        14.11
-      ],
-      "step": "Kart_Logo_Upper.step",
-      "stl": "Kart_Logo_Upper.stl"
-    },
-    {
-      "name": "Kart_Logo_Lower",
-      "size_mm": [
-        1.4,
-        27.04,
-        12.43
-      ],
-      "step": "Kart_Logo_Lower.step",
-      "stl": "Kart_Logo_Lower.stl"
+      "step": "Kart_Logo_Badge.step",
+      "stl": "Kart_Logo_Badge.stl"
     },
     {
       "name": "Kart_Cockpit",
