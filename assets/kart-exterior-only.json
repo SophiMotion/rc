@@ -24,9 +24,9 @@
     {
       "name": "Kart_Front_Fender_L",
       "size_mm": [
-        99.66,
-        41.02,
-        42.17
+        110.4,
+        42.93,
+        46.47
       ],
       "step": "Kart_Front_Fender_L.step",
       "stl": "Kart_Front_Fender_L.stl"
@@ -34,9 +34,9 @@
     {
       "name": "Kart_Front_Fender_R",
       "size_mm": [
-        99.66,
-        41.02,
-        42.17
+        110.4,
+        42.93,
+        46.47
       ],
       "step": "Kart_Front_Fender_R.step",
       "stl": "Kart_Front_Fender_R.stl"
@@ -44,12 +44,92 @@
     {
       "name": "Kart_Front_Bumper",
       "size_mm": [
-        35.91,
-        118.0,
+        30.03,
+        117.97,
         19.8
       ],
       "step": "Kart_Front_Bumper.step",
       "stl": "Kart_Front_Bumper.stl"
+    },
+    {
+      "name": "Kart_Front_Lamp_Housing_L",
+      "size_mm": [
+        22.8,
+        23.0,
+        23.0
+      ],
+      "step": "Kart_Front_Lamp_Housing_L.step",
+      "stl": "Kart_Front_Lamp_Housing_L.stl"
+    },
+    {
+      "name": "Kart_Front_Lamp_Lens_L",
+      "size_mm": [
+        4.0,
+        18.36,
+        18.36
+      ],
+      "step": "Kart_Front_Lamp_Lens_L.step",
+      "stl": "Kart_Front_Lamp_Lens_L.stl"
+    },
+    {
+      "name": "Kart_Front_Lamp_Housing_R",
+      "size_mm": [
+        22.8,
+        23.0,
+        23.0
+      ],
+      "step": "Kart_Front_Lamp_Housing_R.step",
+      "stl": "Kart_Front_Lamp_Housing_R.stl"
+    },
+    {
+      "name": "Kart_Front_Lamp_Lens_R",
+      "size_mm": [
+        4.0,
+        18.36,
+        18.36
+      ],
+      "step": "Kart_Front_Lamp_Lens_R.step",
+      "stl": "Kart_Front_Lamp_Lens_R.stl"
+    },
+    {
+      "name": "Kart_Rear_Lamp_Housing_L",
+      "size_mm": [
+        18.0,
+        18.0,
+        18.0
+      ],
+      "step": "Kart_Rear_Lamp_Housing_L.step",
+      "stl": "Kart_Rear_Lamp_Housing_L.stl"
+    },
+    {
+      "name": "Kart_Rear_Lamp_Lens_L",
+      "size_mm": [
+        4.0,
+        13.36,
+        13.36
+      ],
+      "step": "Kart_Rear_Lamp_Lens_L.step",
+      "stl": "Kart_Rear_Lamp_Lens_L.stl"
+    },
+    {
+      "name": "Kart_Rear_Lamp_Housing_R",
+      "size_mm": [
+        18.0,
+        18.0,
+        18.0
+      ],
+      "step": "Kart_Rear_Lamp_Housing_R.step",
+      "stl": "Kart_Rear_Lamp_Housing_R.stl"
+    },
+    {
+      "name": "Kart_Rear_Lamp_Lens_R",
+      "size_mm": [
+        4.0,
+        13.36,
+        13.36
+      ],
+      "step": "Kart_Rear_Lamp_Lens_R.step",
+      "stl": "Kart_Rear_Lamp_Lens_R.stl"
     },
     {
       "name": "Kart_Body_Front",

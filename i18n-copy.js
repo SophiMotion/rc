@@ -1,5 +1,5 @@
 window.SophiRCTranslations = `
-Behind the low windshield, the cockpit floor sits 36 mm below the body and curves up into a sloping dashboard.|低矮的挡风玻璃后方，驾驶舱底部低于车身表面 36 毫米，并向前平滑过渡至倾斜的仪表台。|低いウインドスクリーンの後ろに、ボディ上面から36 mm低いフロアを設け、傾斜したダッシュボードへ滑らかにつなげました。|낮은 앞유리 뒤의 운전석 바닥은 차체 윗면보다 36 mm 낮고 앞쪽의 경사진 대시보드로 부드럽게 이어집니다.
+Round headlights and red taillights frame the curved body. The front arches leave room for steering, and the cockpit sits 36 mm below the rim.|圆形前灯和红色尾灯点缀弧形车身，前轮拱为转向留出空间，驾驶舱底部低于边缘 36 毫米。|丸いヘッドライトと赤いテールライトがボディの曲線を引き立てます。前輪の操舵スペースを確保し、コックピットの床を縁から36 mm下げました。|둥근 헤드라이트와 빨간 후미등이 차체의 곡선을 살립니다. 앞바퀴가 회전할 공간을 확보하고 운전석 바닥을 가장자리보다 36 mm 낮췄습니다.
 Join the body halves, then glue the cockpit tray from underneath with the shallow end toward the windshield. Use the full-size SVG in the Clear folder to cut the 1 mm windshield insert.|先拼合前后车身，再从内侧粘贴驾驶舱托盘，浅端朝向挡风玻璃。使用 Clear 文件夹中的等比例 SVG 模板裁切 1 毫米挡风玻璃透明片。|前後のボディを接合し、トレイの浅い側を前に向けて裏側から接着します。Clear フォルダの原寸 SVG で厚さ 1 mm の透明板を切ります。|앞뒤 차체를 연결한 뒤 트레이의 얕은 쪽이 앞유리를 향하도록 아래에서 접착하세요. Clear 폴더의 실물 크기 SVG로 1 mm 앞유리 패널을 자르세요.
 Design overview|设计概览|デザイン概要|디자인 개요
 Body sections|车身分段|ボディ分割数|차체 분할 수
