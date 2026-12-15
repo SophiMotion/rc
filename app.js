@@ -5,7 +5,7 @@ const status=document.querySelector('#viewer-status');
 const fallback=document.querySelector('#fallback');
 const cameras={front:'45deg 65deg 105%',rear:'225deg 65deg 105%',side:'0deg 85deg 105%',reset:'45deg 65deg 105%'};
 const models={
- kart:{src:'sophikart-kart.glb?v=kart-5',chassisSrc:'sophikart-chassis.glb?v=exterior-only-20261029-r29',fullSrc:'sophikart-kart-full.glb?v=kart-5',prefix:'kart',step:'Kart_Exterior_Only.zip',count:12,title:'Kart',edition:'KART',heading:'Small scale.<br><em>Kart</em><br>character.',description:'The SophiKart shell has two body halves, four white fenders, a white bumper and hood stripe, a two-piece blue SophiMotion emblem on a white front panel and a black cockpit tray.'},
+ kart:{src:'sophikart-kart.glb?v=kart-6',chassisSrc:'sophikart-chassis.glb?v=exterior-only-20261029-r29',fullSrc:'sophikart-kart-full.glb?v=kart-6',prefix:'kart',step:'Kart_Exterior_Only.zip',count:26,title:'Kart',edition:'KART',heading:'Small scale.<br><em>Kart</em><br>character.',description:'SophiKart pairs an open cockpit and rounded fenders with swept headlights, vented sidepods and a low rear wing. The shell splits into two halves, with trim grouped by print color.'},
  cybertruck:{src:'sophikart-cybertruck.glb?v=cyber-32',chassisSrc:'sophikart-cybertruck-chassis.glb?v=cyber-32',fullSrc:'sophikart-cybertruck-full.glb?v=cyber-32',prefix:'cybertruck',step:'Cybertruck_Exterior_Only.zip?v=organized-1',count:12,title:'Cybertruck',edition:'CYBERTRUCK INSPIRED',heading:'Sharp lines.<br><em>Cyber</em><br>character.',description:'Cybertruck-inspired wedge body, angular wheel arches, forward roof apex, one uninterrupted rear-roof slope, and framed trapezoidal side windows, a blueprint-shaped front with a straight centre and softened tapered corners, a continuous matching front light bar and a one-piece black lower bumper with an integrated open-slot grille. Sloping rear deck, angled tailgate and a separate black bumper with a rising lower edge. Two body sections around the unchanged original chassis.'},
  original:{src:'sophikart-original.glb?v=modular-release-r1',prefix:'original',step:'MEV_Original_Styled_00.step',count:15,title:'Original',edition:'ORIGINAL',heading:'Small scale.<br><em>Original</em><br>character.',description:'Original MEV2018 body panels, wheels and trim. All 143 components stay unchanged in shape and position.'},
  track:{src:'sophikart.glb?v=exterior-only-20261029-r29',chassisSrc:'sophikart-chassis.glb?v=exterior-only-20261029-r29',fullSrc:'sophikart-track-full.glb?v=exterior-only-20261029-r29',prefix:'track',step:'Track_Exterior_Only.zip?v=organized-1',count:12,title:'Track',edition:'TRACK',heading:'Small scale.<br><em>Track</em><br>attitude.',description:'Two body halves, reinforced window frames, an integrated rear spoiler and separate lights and windows.'},
@@ -123,7 +123,7 @@ function setCamera(name){
  cameraView=name==='reset'?'front':name;
  const cameraSelect=document.querySelector('#camera-view');
  if(cameraSelect)cameraSelect.value=cameraView;
- if(failed){fallback.src=`./assets/${models[activeModel].prefix}_${name==='reset'?'front':name}.png?v=kart-5`;fallback.alt=`${name==='reset'?'Front':name} CAD preview of SophiRC ${activeModel}`;}
+ if(failed){fallback.src=`./assets/${models[activeModel].prefix}_${name==='reset'?'front':name}.png?v=kart-6`;fallback.alt=`${name==='reset'?'Front':name} CAD preview of SophiRC ${activeModel}`;}
  else{const radius=activeModel==='original'&&bodyworkHidden?85:activeModel==='formula'?previewMode==='full'?105:85:previewMode==='full'?125:105;car.cameraOrbit=(activeModel==='kart'&&['front','reset'].includes(name)?'58deg 70deg 105%':cameras[name]).replace('105%',`${radius+exploded*50}%`);car.cameraTarget=exploded>0?`auto ${60+exploded*60}m auto`:'auto auto auto';if(name==='reset')requestAnimationFrame(()=>car.jumpCameraToGoal?.());else if(matchMedia('(prefers-reduced-motion: reduce)').matches)car.jumpCameraToGoal?.();}
  document.querySelectorAll('[data-camera]').forEach(button=>{if(button.dataset.camera!=='reset')button.setAttribute('aria-pressed',String(button.dataset.camera===(name==='reset'?'front':name)));});
 }
@@ -158,7 +158,7 @@ function selectModel(name){
   document.querySelector('.progress-track').hidden=false;
   document.querySelector('#load-progress').style.width='0%';
   document.querySelector('#orbit-hint').innerHTML='Drag to orbit <span class="dot">·</span> Scroll to zoom';
-  car.poster=`./assets/${model.prefix}_front.png?v=kart-5`;
+  car.poster=`./assets/${model.prefix}_front.png?v=kart-6`;
   fallback.src=car.poster;
   loadViewer();
   setCamera('front');
