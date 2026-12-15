@@ -1,0 +1,115 @@
+{
+  "title": "Kart",
+  "parts": [
+    {
+      "name": "Kart_Rear_Fender_L",
+      "size_mm": [
+        99.66,
+        41.02,
+        42.17
+      ],
+      "step": "Kart_Rear_Fender_L.step",
+      "stl": "Kart_Rear_Fender_L.stl"
+    },
+    {
+      "name": "Kart_Rear_Fender_R",
+      "size_mm": [
+        99.66,
+        41.02,
+        42.17
+      ],
+      "step": "Kart_Rear_Fender_R.step",
+      "stl": "Kart_Rear_Fender_R.stl"
+    },
+    {
+      "name": "Kart_Front_Fender_L",
+      "size_mm": [
+        99.66,
+        41.02,
+        42.17
+      ],
+      "step": "Kart_Front_Fender_L.step",
+      "stl": "Kart_Front_Fender_L.stl"
+    },
+    {
+      "name": "Kart_Front_Fender_R",
+      "size_mm": [
+        99.66,
+        41.02,
+        42.17
+      ],
+      "step": "Kart_Front_Fender_R.step",
+      "stl": "Kart_Front_Fender_R.stl"
+    },
+    {
+      "name": "Kart_Front_Bumper",
+      "size_mm": [
+        32.0,
+        118.0,
+        21.0
+      ],
+      "step": "Kart_Front_Bumper.step",
+      "stl": "Kart_Front_Bumper.stl"
+    },
+    {
+      "name": "Kart_Body_Front",
+      "size_mm": [
+        181.0,
+        118.0,
+        78.0
+      ],
+      "step": "Kart_Body_Front.step",
+      "stl": "Kart_Body_Front.stl"
+    },
+    {
+      "name": "Kart_Body_Rear",
+      "size_mm": [
+        181.0,
+        118.0,
+        78.0
+      ],
+      "step": "Kart_Body_Rear.step",
+      "stl": "Kart_Body_Rear.stl"
+    },
+    {
+      "name": "Kart_Hood_Stripe",
+      "size_mm": [
+        103.0,
+        22.0,
+        16.92
+      ],
+      "step": "Kart_Hood_Stripe.step",
+      "stl": "Kart_Hood_Stripe.stl"
+    },
+    {
+      "name": "Kart_Cockpit",
+      "size_mm": [
+        129.0,
+        89.0,
+        6.0
+      ],
+      "step": "Kart_Cockpit.step",
+      "stl": "Kart_Cockpit.stl"
+    },
+    {
+      "name": "Kart_Seat",
+      "size_mm": [
+        63.06,
+        65.0,
+        62.4
+      ],
+      "step": "Kart_Seat.step",
+      "stl": "Kart_Seat.stl"
+    },
+    {
+      "name": "Kart_Steering_Wheel",
+      "size_mm": [
+        44.75,
+        48.4,
+        41.63
+      ],
+      "step": "Kart_Steering_Wheel.step",
+      "stl": "Kart_Steering_Wheel.stl"
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 const exteriorManifests={};
 async function selectAssembly(name){
- if(!['track','formula','rally','retro','cybertruck'].includes(name))name='track';
+ if(!['track','formula','rally','retro','cybertruck','kart'].includes(name))name='track';
  document.querySelectorAll('[data-assembly]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.assembly===name)));
  const manifest=exteriorManifests[name]||(exteriorManifests[name]=await fetch(`./assets/${name}-exterior-only.json?v=parts-list-5`).then(r=>{if(!r.ok)throw Error('Exterior file list unavailable');return r.json();}));
  window.setDownloadModel?.(name);
  const title=manifest.title==='Retro'?'Retro GT':manifest.title;
  document.querySelector('#assembly-name').textContent=title;
- document.querySelector('#assembly-description').textContent=name==='track'?'Two body halves, four headlight pieces, two rear-light inserts and four window inserts. Exterior only; no mounting blocks.':'Exterior shell modules and visible lamp pieces only. Chassis and mounting parts are omitted.';
+ document.querySelector('#assembly-description').textContent=name==='kart'?'Inspired by SophiKart, with four rounded fenders, a white hood stripe and an open cockpit with a bucket seat and steering wheel.':name==='track'?'Two body halves, four headlight pieces, two rear-light inserts and four window inserts. Exterior only; no mounting blocks.':'Exterior shell modules and visible lamp pieces only. Chassis and mounting parts are omitted.';
  document.querySelector('#assembly-part-count').textContent=manifest.parts.length;
  document.querySelector('#assembly-span').textContent=Math.max(...manifest.parts.flatMap(p=>p.size_mm)).toFixed(1)+' mm';
  document.querySelector('#assembly-kit').href=`./assets/${name[0].toUpperCase()+name.slice(1)}_Exterior_Only.zip?v=organized-1`;

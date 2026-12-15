@@ -5,6 +5,7 @@ const status=document.querySelector('#viewer-status');
 const fallback=document.querySelector('#fallback');
 const cameras={front:'45deg 65deg 105%',rear:'225deg 65deg 105%',side:'0deg 85deg 105%',reset:'45deg 65deg 105%'};
 const models={
+ kart:{src:'sophikart-kart.glb?v=kart-1',chassisSrc:'sophikart-chassis.glb?v=exterior-only-20261029-r29',fullSrc:'sophikart-kart-full.glb?v=kart-1',prefix:'kart',step:'Kart_Exterior_Only.zip',count:11,title:'Kart',edition:'KART',heading:'Small scale.<br><em>Kart</em><br>character.',description:'Inspired by SophiKart, with four rounded fenders, a white hood stripe and an open cockpit with a bucket seat and steering wheel.'},
  cybertruck:{src:'sophikart-cybertruck.glb?v=cyber-32',chassisSrc:'sophikart-cybertruck-chassis.glb?v=cyber-32',fullSrc:'sophikart-cybertruck-full.glb?v=cyber-32',prefix:'cybertruck',step:'Cybertruck_Exterior_Only.zip?v=organized-1',count:12,title:'Cybertruck',edition:'CYBERTRUCK INSPIRED',heading:'Sharp lines.<br><em>Cyber</em><br>character.',description:'Cybertruck-inspired wedge body, angular wheel arches, forward roof apex, one uninterrupted rear-roof slope, and framed trapezoidal side windows, a blueprint-shaped front with a straight centre and softened tapered corners, a continuous matching front light bar and a one-piece black lower bumper with an integrated open-slot grille. Sloping rear deck, angled tailgate and a separate black bumper with a rising lower edge. Two body sections around the unchanged original chassis.'},
  original:{src:'sophikart-original.glb?v=modular-release-r1',prefix:'original',step:'MEV_Original_Styled_00.step',count:15,title:'Original',edition:'ORIGINAL',heading:'Small scale.<br><em>Original</em><br>character.',description:'Original MEV2018 body panels, wheels and trim. All 143 components stay unchanged in shape and position.'},
  track:{src:'sophikart.glb?v=exterior-only-20261029-r29',chassisSrc:'sophikart-chassis.glb?v=exterior-only-20261029-r29',fullSrc:'sophikart-track-full.glb?v=exterior-only-20261029-r29',prefix:'track',step:'Track_Exterior_Only.zip?v=organized-1',count:12,title:'Track',edition:'TRACK',heading:'Small scale.<br><em>Track</em><br>attitude.',description:'Two body halves, reinforced window frames, an integrated rear spoiler and separate lights and windows.'},
@@ -127,6 +128,10 @@ function setCamera(name){
 }
 function selectModel(name){
  const model=models[name],changed=activeModel!==name;
+ if(changed){
+  models[activeModel].paint=selectedPaint;
+  selectedPaint=model.paint??(name==='kart'?'#002FA7':'#808080');
+ }
  activeModel=name;
  document.body.dataset.design=name;
  car.exposure=name==='original'?0.95:1.2;
@@ -159,8 +164,8 @@ function selectModel(name){
 }
 function navigate(){
  const route=location.hash.slice(1);
- const name=['original','formula','rally','retro','cybertruck'].includes(route)?'model':['model','concept','files','assembly'].includes(route)?route:'model';
- if(['original','formula','rally','retro','cybertruck'].includes(route))selectModel(route);
+ const name=['original','formula','rally','retro','cybertruck','kart'].includes(route)?'model':['model','concept','files','assembly'].includes(route)?route:'model';
+ if(['original','formula','rally','retro','cybertruck','kart'].includes(route))selectModel(route);
  else if(route==='model')selectModel('track');
  views.forEach(view=>view.hidden=view.id!==name);
  navLinks.forEach(link=>{const active=link.hash==='#'+name||(name==='assembly'&&link.hash==='#files');link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
