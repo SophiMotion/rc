@@ -110,6 +110,16 @@
       ],
       "step": "Kart_Windscreen_Insert.step",
       "stl": "Kart_Windscreen_Insert.stl"
+    },
+    {
+      "name": "Kart_Cockpit_Tray",
+      "size_mm": [
+        107.2,
+        91.2,
+        35.4
+      ],
+      "step": "Kart_Cockpit_Tray.step",
+      "stl": "Kart_Cockpit_Tray.stl"
     }
   ]
 }

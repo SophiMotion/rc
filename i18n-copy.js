@@ -1,6 +1,6 @@
 window.SophiRCTranslations = `
-A low, wide windshield frames the open cockpit. The slim black frame has a gently arched top and a separate 1 mm insert.|低矮宽阔的挡风玻璃位于开放式驾驶舱前方。纤细的黑色边框顶部呈柔和弧形，搭配独立的 1 毫米透明片。|オープンコックピットに低く幅広いウインドスクリーンを配置。上部が緩やかに弧を描く細い黒のフレームに、厚さ 1 mm の透明パネルを取り付けます。|개방형 운전석 앞에 낮고 넓은 앞유리를 배치했습니다. 위쪽이 부드럽게 휘어진 얇은 검은색 프레임에 1 mm 투명판을 따로 끼웁니다.
-Cut 1 mm clear sheet using the full-size SVG in the Clear folder. Glue the insert into the rear of the frame. Seat the front badge flush using the two glue grooves.|使用 Clear 文件夹内的等比例 SVG 模板裁切 1 毫米透明片，将其粘入边框背面。前标通过两条胶槽固定，与车身齐平。|Clear フォルダの原寸 SVG で厚さ 1 mm の透明板を切り、フレームの裏側に接着します。フロントエンブレムは2本の溝に接着剤を塗って面一に取り付けます。|Clear 폴더의 실물 크기 SVG를 사용해 1 mm 투명판을 잘라 프레임 뒤쪽에 붙이세요. 홈 두 곳에 접착제를 발라 전면 배지를 차체와 같은 높이로 고정하세요.
+Behind the low windshield, the cockpit floor sits 36 mm below the body and curves up into a sloping dashboard.|低矮的挡风玻璃后方，驾驶舱底部低于车身表面 36 毫米，并向前平滑过渡至倾斜的仪表台。|低いウインドスクリーンの後ろに、ボディ上面から36 mm低いフロアを設け、傾斜したダッシュボードへ滑らかにつなげました。|낮은 앞유리 뒤의 운전석 바닥은 차체 윗면보다 36 mm 낮고 앞쪽의 경사진 대시보드로 부드럽게 이어집니다.
+Join the body halves, then glue the cockpit tray from underneath with the shallow end toward the windshield. Use the full-size SVG in the Clear folder to cut the 1 mm windshield insert.|先拼合前后车身，再从内侧粘贴驾驶舱托盘，浅端朝向挡风玻璃。使用 Clear 文件夹中的等比例 SVG 模板裁切 1 毫米挡风玻璃透明片。|前後のボディを接合し、トレイの浅い側を前に向けて裏側から接着します。Clear フォルダの原寸 SVG で厚さ 1 mm の透明板を切ります。|앞뒤 차체를 연결한 뒤 트레이의 얕은 쪽이 앞유리를 향하도록 아래에서 접착하세요. Clear 폴더의 실물 크기 SVG로 1 mm 앞유리 패널을 자르세요.
 Design overview|设计概览|デザイン概要|디자인 개요
 Body sections|车身分段|ボディ分割数|차체 분할 수
 Exterior parts|外壳零件|外装部品|외장 부품
