@@ -75,18 +75,28 @@
       "name": "Kart_Hood_Stripe",
       "size_mm": [
         103.0,
-        56.0,
+        22.0,
         16.92
       ],
       "step": "Kart_Hood_Stripe.step",
       "stl": "Kart_Hood_Stripe.stl"
     },
     {
+      "name": "Kart_Logo_Backing",
+      "size_mm": [
+        1.6,
+        39.0,
+        24.0
+      ],
+      "step": "Kart_Logo_Backing.step",
+      "stl": "Kart_Logo_Backing.stl"
+    },
+    {
       "name": "Kart_Logo_Upper",
       "size_mm": [
-        19.28,
-        36.42,
-        4.22
+        1.4,
+        26.65,
+        14.11
       ],
       "step": "Kart_Logo_Upper.step",
       "stl": "Kart_Logo_Upper.stl"
@@ -94,9 +104,9 @@
     {
       "name": "Kart_Logo_Lower",
       "size_mm": [
-        17.01,
-        36.95,
-        3.88
+        1.4,
+        27.04,
+        12.43
       ],
       "step": "Kart_Logo_Lower.step",
       "stl": "Kart_Logo_Lower.stl"
