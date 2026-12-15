@@ -1,5 +1,5 @@
 window.SophiRCTranslations = `
-Inspired by SophiKart, with four rounded fenders, a white hood stripe and an open cockpit with a bucket seat and steering wheel.|灵感来自 SophiKart，配有四个圆弧挡泥板、白色引擎盖饰条，以及带桶形座椅和方向盘的开放式驾驶舱。|SophiKart をモチーフに、丸みのある4枚のフェンダー、ボンネットの白いストライプ、バケットシートとステアリングを備えたオープンコックピットを採用。|SophiKart에서 영감을 받아 둥근 펜더 4개와 흰색 보닛 스트라이프를 적용하고 개방형 운전석에 버킷 시트와 스티어링 휠을 배치했습니다.
+Inspired by SophiKart, with four rounded fenders, a white hood stripe and an open cockpit.|灵感来自 SophiKart，配有四个圆弧挡泥板、白色引擎盖饰条，以及开放式驾驶舱。|SophiKart をモチーフに、丸みのある4枚のフェンダー、ボンネットの白いストライプ、オープンコックピットを採用。|SophiKart에서 영감을 받아 둥근 펜더 4개와 흰색 보닛 스트라이프를 적용하고 개방형 운전석을 갖췄습니다.
 Design overview|设计概览|デザイン概要|디자인 개요
 Body sections|车身分段|ボディ分割数|차체 분할 수
 Exterior parts|外壳零件|外装部品|외장 부품

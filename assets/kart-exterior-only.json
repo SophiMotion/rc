@@ -90,26 +90,6 @@
       ],
       "step": "Kart_Cockpit.step",
       "stl": "Kart_Cockpit.stl"
-    },
-    {
-      "name": "Kart_Seat",
-      "size_mm": [
-        63.06,
-        65.0,
-        62.4
-      ],
-      "step": "Kart_Seat.step",
-      "stl": "Kart_Seat.stl"
-    },
-    {
-      "name": "Kart_Steering_Wheel",
-      "size_mm": [
-        44.75,
-        48.4,
-        41.63
-      ],
-      "step": "Kart_Steering_Wheel.step",
-      "stl": "Kart_Steering_Wheel.stl"
     }
   ]
 }
