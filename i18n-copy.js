@@ -1,6 +1,6 @@
 window.SophiRCTranslations = `
-A tapered white stripe follows the low nose. Rounded shoulders sweep up over the rear wheels and curve down into the tail. The two-piece shell keeps a closed center and a flush front badge.|白色饰条沿低矮的车头逐渐收窄。圆润的车肩在后轮上方隆起，向车尾平滑下弯。两段式外壳保留封闭的中部和嵌入式前标。|低いノーズに沿って白いストライプが細くなり、後輪の上で盛り上がったボディはテールへ滑らかに下がります。前後2分割のボディは中央が閉じた形状で、フロントエンブレムは面一です。|낮은 노즈를 따라 흰색 스트라이프가 좁아집니다. 둥근 차체가 뒷바퀴 위로 솟았다가 뒤쪽으로 부드럽게 내려갑니다. 앞뒤로 분리되는 차체의 중앙은 막혀 있으며 앞쪽 배지는 차체와 같은 높이입니다.
-The two shell halves form a smooth, closed deck. The smaller front badge sits flush in its recess. Apply glue in the two narrow grooves behind the badge.|前后两段外壳拼成平整封闭的车身上表面。缩小后的前标嵌入凹位，与车身齐平。将胶水点在前标背后的两条细槽内。|前後のボディを合わせると、上面が平らに閉じます。小型のフロントエンブレムはくぼみに収まり、ボディと面一になります。くぼみの細い溝2本に接着剤を少量塗ってください。|앞뒤 차체를 조립하면 상단이 평평하게 닫힙니다. 작아진 전면 배지는 홈에 들어가 차체와 같은 높이가 됩니다. 배지 뒤쪽의 가느다란 홈 두 곳에 접착제를 소량 바르세요.
+A swept windshield rises from the closed deck. Its rounded black frame follows the hood line, with a separate clear insert that fits from behind.|倾斜的挡风玻璃从封闭车身上方向后延伸。圆角黑色边框顺着车头线条，独立透明片从背面装入。|滑らかなボディに傾斜したウインドスクリーンを配置。ボンネットのラインに沿う黒いフレームに、透明パネルを裏側から取り付けます。|막힌 차체 위에 뒤로 기울어진 앞유리를 배치했습니다. 보닛 라인을 따라 둥글게 마감한 검은 프레임 뒤쪽에 투명 패널을 끼웁니다.
+Cut 1 mm clear sheet using the full-size SVG in the Clear folder. Glue the insert into the rear of the frame. Seat the front badge flush using the two glue grooves.|使用 Clear 文件夹内的等比例 SVG 模板裁切 1 毫米透明片，将其粘入边框背面。前标通过两条胶槽固定，与车身齐平。|Clear フォルダの原寸 SVG で厚さ 1 mm の透明板を切り、フレームの裏側に接着します。フロントエンブレムは2本の溝に接着剤を塗って面一に取り付けます。|Clear 폴더의 실물 크기 SVG를 사용해 1 mm 투명판을 잘라 프레임 뒤쪽에 붙이세요. 홈 두 곳에 접착제를 발라 전면 배지를 차체와 같은 높이로 고정하세요.
 Design overview|设计概览|デザイン概要|디자인 개요
 Body sections|车身分段|ボディ分割数|차체 분할 수
 Exterior parts|外壳零件|外装部品|외장 부품
