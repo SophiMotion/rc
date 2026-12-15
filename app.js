@@ -16,6 +16,7 @@ const models={
 let activeModel='track',failed=false,exploded=0,motionFrame=0,motionReady=false,cameraView='front',bodyworkHidden=false,previewMode='full';
 const bodyworkToggle=document.querySelector('#bodywork-toggle');
 const previewModeControl=document.querySelector('#preview-mode');
+let customPaint=false;
 let selectedPaint='#808080';
 const defaultFinishes={};
 let paintReady=false,paintMaterial=null;
@@ -41,7 +42,7 @@ function applyPaint(){
  }
  syncPaint();
 }
-paintButtons.forEach(button=>button.addEventListener('click',()=>{selectedPaint=button.dataset.paint;applyPaint();}));
+paintButtons.forEach(button=>button.addEventListener('click',()=>{customPaint=true;selectedPaint=button.dataset.paint;applyPaint();}));
 function syncBodywork(){
  bodyworkToggle.hidden=activeModel!=='original';bodyworkToggle.textContent=bodyworkHidden?'Show bodywork':'Hide bodywork';
  bodyworkToggle.setAttribute('aria-pressed',String(bodyworkHidden));
@@ -128,10 +129,7 @@ function setCamera(name){
 }
 function selectModel(name){
  const model=models[name],changed=activeModel!==name;
- if(changed){
-  models[activeModel].paint=selectedPaint;
-  selectedPaint=model.paint??(name==='kart'?'#002FA7':'#808080');
- }
+ if(changed&&!customPaint)selectedPaint=name==='kart'?'#002FA7':'#808080';
  activeModel=name;
  document.body.dataset.design=name;
  car.exposure=name==='original'?0.95:1.2;
