@@ -5,7 +5,7 @@
       "name": "Kart_Rear_Fender_L",
       "size_mm": [
         99.66,
-        41.19,
+        41.02,
         42.17
       ],
       "step": "Kart_Rear_Fender_L.step",
@@ -15,7 +15,7 @@
       "name": "Kart_Rear_Fender_R",
       "size_mm": [
         99.66,
-        41.19,
+        41.02,
         42.17
       ],
       "step": "Kart_Rear_Fender_R.step",
@@ -25,7 +25,7 @@
       "name": "Kart_Front_Fender_L",
       "size_mm": [
         99.66,
-        47.02,
+        41.02,
         42.17
       ],
       "step": "Kart_Front_Fender_L.step",
@@ -35,7 +35,7 @@
       "name": "Kart_Front_Fender_R",
       "size_mm": [
         99.66,
-        47.02,
+        41.02,
         42.17
       ],
       "step": "Kart_Front_Fender_R.step",
@@ -46,7 +46,7 @@
       "size_mm": [
         32.0,
         118.0,
-        25.0
+        21.0
       ],
       "step": "Kart_Front_Bumper.step",
       "stl": "Kart_Front_Bumper.stl"
@@ -56,7 +56,7 @@
       "size_mm": [
         181.0,
         118.0,
-        80.0
+        78.0
       ],
       "step": "Kart_Body_Front.step",
       "stl": "Kart_Body_Front.stl"
@@ -66,7 +66,7 @@
       "size_mm": [
         181.0,
         118.0,
-        88.0
+        78.0
       ],
       "step": "Kart_Body_Rear.step",
       "stl": "Kart_Body_Rear.stl"
@@ -74,9 +74,9 @@
     {
       "name": "Kart_Hood_Stripe",
       "size_mm": [
-        101.0,
-        31.44,
-        15.18
+        103.0,
+        22.0,
+        16.92
       ],
       "step": "Kart_Hood_Stripe.step",
       "stl": "Kart_Hood_Stripe.stl"
@@ -96,7 +96,7 @@
       "size_mm": [
         40.16,
         94.0,
-        42.92
+        38.13
       ],
       "step": "Kart_Windscreen_Frame.step",
       "stl": "Kart_Windscreen_Frame.stl"
