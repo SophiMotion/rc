@@ -85,21 +85,11 @@
       "name": "Kart_Logo_Badge",
       "size_mm": [
         1.6,
-        41.0,
-        25.0
+        34.85,
+        21.25
       ],
       "step": "Kart_Logo_Badge.step",
       "stl": "Kart_Logo_Badge.stl"
-    },
-    {
-      "name": "Kart_Cockpit",
-      "size_mm": [
-        129.0,
-        89.0,
-        6.0
-      ],
-      "step": "Kart_Cockpit.step",
-      "stl": "Kart_Cockpit.stl"
     }
   ]
 }

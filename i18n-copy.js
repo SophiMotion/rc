@@ -1,5 +1,5 @@
 window.SophiRCTranslations = `
-The white front badge prints in one piece. The body color shows through the SophiMotion cutout. Glue the flat back just above the bumper.|白色前标一体打印，透过镂空的 SophiMotion 标志可看到车身颜色。将平整的背面粘在保险杠上方。|白いフロントエンブレムは一体で印刷できます。SophiMotion の切り抜きからボディカラーが見えます。平らな裏面をバンパーのすぐ上に接着します。|흰색 전면 배지는 한 번에 출력합니다. SophiMotion 모양으로 뚫린 부분에는 차체 색상이 보입니다. 평평한 뒷면을 범퍼 바로 위에 붙이세요.
+The two shell halves form a smooth, closed deck. The smaller front badge sits flush in its recess. Apply glue in the two narrow grooves behind the badge.|前后两段外壳拼成平整封闭的车身上表面。缩小后的前标嵌入凹位，与车身齐平。将胶水点在前标背后的两条细槽内。|前後のボディを合わせると、上面が平らに閉じます。小型のフロントエンブレムはくぼみに収まり、ボディと面一になります。くぼみの細い溝2本に接着剤を少量塗ってください。|앞뒤 차체를 조립하면 상단이 평평하게 닫힙니다. 작아진 전면 배지는 홈에 들어가 차체와 같은 높이가 됩니다. 배지 뒤쪽의 가느다란 홈 두 곳에 접착제를 소량 바르세요.
 Design overview|设计概览|デザイン概要|디자인 개요
 Body sections|车身分段|ボディ分割数|차체 분할 수
 Exterior parts|外壳零件|外装部品|외장 부품
