@@ -74,8 +74,8 @@
     {
       "name": "Kart_Rear_Lamp_Lens_L",
       "size_mm": [
-        14.31,
-        22.09,
+        8.0,
+        23.0,
         23.0
       ],
       "step": "Kart_Rear_Lamp_Lens_L.step",
@@ -84,8 +84,8 @@
     {
       "name": "Kart_Rear_Lamp_Lens_R",
       "size_mm": [
-        14.31,
-        22.09,
+        8.0,
+        23.0,
         23.0
       ],
       "step": "Kart_Rear_Lamp_Lens_R.step",
@@ -106,7 +106,7 @@
       "size_mm": [
         181.0,
         118.0,
-        84.0
+        78.0
       ],
       "step": "Kart_Body_Rear.step",
       "stl": "Kart_Body_Rear.stl"
@@ -124,9 +124,9 @@
     {
       "name": "Kart_Logo_Badge",
       "size_mm": [
-        1.6,
-        34.85,
-        21.25
+        4.6,
+        42.25,
+        26.65
       ],
       "step": "Kart_Logo_Badge.step",
       "stl": "Kart_Logo_Badge.stl"
