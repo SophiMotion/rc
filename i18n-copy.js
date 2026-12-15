@@ -1,5 +1,5 @@
 window.SophiRCTranslations = `
-A swept windshield sits ahead of the open cockpit. The straight hood stripe and four rounded fenders are separate white panels.|后倾式挡风玻璃位于开放式驾驶舱前方。车头直条饰板和四个圆弧挡泥板均为独立的白色零件。|オープンコックピットの前に、後方へ傾斜したウインドスクリーンを配置。ボンネットの直線ストライプと丸いフェンダー4枚は、白い独立パーツです。|개방형 운전석 앞에 뒤로 기울어진 앞유리가 있습니다. 보닛의 직선 스트라이프와 둥근 펜더 네 개는 각각 분리된 흰색 부품입니다.
+A low, wide windshield frames the open cockpit. The slim black frame has a gently arched top and a separate 1 mm insert.|低矮宽阔的挡风玻璃位于开放式驾驶舱前方。纤细的黑色边框顶部呈柔和弧形，搭配独立的 1 毫米透明片。|オープンコックピットに低く幅広いウインドスクリーンを配置。上部が緩やかに弧を描く細い黒のフレームに、厚さ 1 mm の透明パネルを取り付けます。|개방형 운전석 앞에 낮고 넓은 앞유리를 배치했습니다. 위쪽이 부드럽게 휘어진 얇은 검은색 프레임에 1 mm 투명판을 따로 끼웁니다.
 Cut 1 mm clear sheet using the full-size SVG in the Clear folder. Glue the insert into the rear of the frame. Seat the front badge flush using the two glue grooves.|使用 Clear 文件夹内的等比例 SVG 模板裁切 1 毫米透明片，将其粘入边框背面。前标通过两条胶槽固定，与车身齐平。|Clear フォルダの原寸 SVG で厚さ 1 mm の透明板を切り、フレームの裏側に接着します。フロントエンブレムは2本の溝に接着剤を塗って面一に取り付けます。|Clear 폴더의 실물 크기 SVG를 사용해 1 mm 투명판을 잘라 프레임 뒤쪽에 붙이세요. 홈 두 곳에 접착제를 발라 전면 배지를 차체와 같은 높이로 고정하세요.
 Design overview|设计概览|デザイン概要|디자인 개요
 Body sections|车身分段|ボディ分割数|차체 분할 수
