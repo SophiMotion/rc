@@ -72,9 +72,9 @@
     {
       "name": "Rally_Body_Front",
       "size_mm": [
-        184.3476959168911,
-        210.11639404296875,
-        128.56251001358032
+        184.348,
+        210.118,
+        124.017
       ],
       "step": "Rally_Body_Front.step",
       "stl": "Rally_Body_Front.stl"
@@ -82,9 +82,9 @@
     {
       "name": "Rally_Body_Rear",
       "size_mm": [
-        191.84999999403954,
-        211.5868377685547,
-        128.45450687408447
+        191.85,
+        211.59,
+        123.889
       ],
       "step": "Rally_Body_Rear.step",
       "stl": "Rally_Body_Rear.stl"
@@ -162,9 +162,9 @@
     {
       "name": "Rally_RearGlass",
       "size_mm": [
-        25.687175750732422,
-        97.44000244140625,
-        30.508346557617188
+        27.46,
+        84.0,
+        31.449
       ],
       "step": "Rally_RearGlass.step",
       "stl": "Rally_RearGlass.stl"
@@ -212,9 +212,9 @@
     {
       "name": "Rally_Windscreen",
       "size_mm": [
-        36.35980224609375,
-        107.52000045776367,
-        35.23919677734375
+        35.733,
+        92.0,
+        34.823
       ],
       "step": "Rally_Windscreen.step",
       "stl": "Rally_Windscreen.stl"
