@@ -1,5 +1,5 @@
 import {anchoredPreview} from './design-lab-anchors.mjs?v=lamp-corners-32';
-import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=grilles-50';
+import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=finish-51';
 const requested=new URLSearchParams(location.search).get('car'),key=designs[requested]?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
