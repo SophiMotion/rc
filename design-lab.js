@@ -1,13 +1,13 @@
-import {anchoredPreview} from './design-lab-anchors.mjs?v=lab-54';
-import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=lab-54';
+import {anchoredPreview} from './design-lab-anchors.mjs?v=cover-55';
+import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=cover-55';
 const requested=new URLSearchParams(location.search).get('car'),key=designs[requested]?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=lab-54&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=cover-55&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
-const downloads={formula:'Formula_Exterior_Only.zip?v=formula-53',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
+const downloads={formula:'Formula_Exterior_Only.zip?v=cover-55',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
 document.querySelector('#base-download').download=downloads[key].split('_')[0]+' Shell.zip';
 document.querySelector('#base-download').href='./assets/'+downloads[key];
 let original,binary,measure,values,timer,currentUrl,anchors,preset;const retired=[];
@@ -40,7 +40,7 @@ try{
  document.querySelector('#fit-note').textContent='Wheel openings keep their original front-to-back position, height and profile; wider fenders extend outward over the fixed wheels. All four 8 mm post holes stay fixed in all directions. Pole tips remain at least 7 mm above the body. The rear deck is lowered continuously, without recessed mounting seats. Length adjusts the overhangs; height adjusts the upper body within 118-132 mm (126 mm recommended). Width starts at the base width; wheel-opening depth follows the wider fenders. Preview only: surrounding wall thickness, print fit and clearances still need CAD validation. The 411 x 206 x 129 mm preset has a matching CAD preview and STEP download; other adjusted sizes remain previews.';}
  if(key==='formula'){
   anchors={model:key,limits:design.limits};
-  document.querySelector('#fit-note').textContent='Length moves the nose forward or back. Width changes the wing spans. Height raises the rear wing. The chassis, cockpit, electronics cutout, four post holes and four side fasteners stay in place. Adjusted sizes are previews only.';
+  document.querySelector('#fit-note').textContent='Length moves the nose forward or back. Width changes the wing spans. Height raises the rear wing. The chassis, cockpit, electronics cover, four post holes and four side fasteners stay in place. Adjusted sizes are previews only.';
  }
  axes.forEach((name,i)=>{
   const minimum=anchors?(i===0?measure.base[0]-10:i===1?measure.base[1]:118):measure.base[i]*.85;
