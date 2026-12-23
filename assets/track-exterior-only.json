@@ -76,9 +76,9 @@
       "name": "Track_Side_Window_L_Insert",
       "role": "window_insert",
       "size_mm": [
-        82.74428484594064,
-        33.35168725622904,
-        22.70989427843037
+        88.662,
+        25.249,
+        31.071
       ],
       "step": "Track_Side_Window_L_Insert.step",
       "stl": "Track_Side_Window_L_Insert.stl"
@@ -87,9 +87,9 @@
       "name": "Track_Side_Window_R_Insert",
       "role": "window_insert",
       "size_mm": [
-        82.7442848459412,
-        33.35168725622816,
-        22.73453927703963
+        88.662,
+        25.249,
+        31.071
       ],
       "step": "Track_Side_Window_R_Insert.step",
       "stl": "Track_Side_Window_R_Insert.stl"
@@ -98,9 +98,9 @@
       "name": "Track_Windscreen_Front_Insert",
       "role": "window_insert",
       "size_mm": [
-        25.997258690341546,
-        85.31589631414954,
-        28.50006534389125
+        28.666,
+        80.97,
+        27.024
       ],
       "step": "Track_Windscreen_Front_Insert.step",
       "stl": "Track_Windscreen_Front_Insert.stl"
@@ -109,9 +109,9 @@
       "name": "Track_Rear_Window_Rear_Insert",
       "role": "window_insert",
       "size_mm": [
-        23.1495718065449,
-        83.31031439958383,
-        24.227332917331204
+        25.509,
+        84.201,
+        25.005
       ],
       "step": "Track_Rear_Window_Rear_Insert.step",
       "stl": "Track_Rear_Window_Rear_Insert.stl"
