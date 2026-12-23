@@ -114,7 +114,7 @@ document.querySelector('#assemble').addEventListener('click',()=>animateExplosio
 document.querySelector('#pause-motion').addEventListener('click',stopMotion);
 explodeRange.addEventListener('input',()=>{const amount=Number(explodeRange.value)/100;stopMotion();applyExplosion(amount);});
 function updateContext(name){
- const lab=document.querySelector('#design-lab-link');lab.hidden=!['cybertruck','track','rally'].includes(name);lab.href='./design-lab.html?car='+name;
+ const lab=document.querySelector('#design-lab-link');lab.hidden=!['cybertruck','track','rally','formula'].includes(name);lab.href='./design-lab.html?v=lab-54&car='+name;
  window.setDownloadModel?.(name);
  document.querySelector('footer > span:last-child').textContent=name==='original'?'Original geometry · Refined finish':'Shell and chassis CAD';
 }

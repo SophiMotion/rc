@@ -1,13 +1,13 @@
-import {anchoredPreview} from './design-lab-anchors.mjs?v=lamp-corners-32';
-import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=formula-53';
+import {anchoredPreview} from './design-lab-anchors.mjs?v=lab-54';
+import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=lab-54';
 const requested=new URLSearchParams(location.search).get('car'),key=designs[requested]?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=lab-54&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
-const downloads={cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
+const downloads={formula:'Formula_Exterior_Only.zip?v=formula-53',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
 document.querySelector('#base-download').download=downloads[key].split('_')[0]+' Shell.zip';
 document.querySelector('#base-download').href='./assets/'+downloads[key];
 let original,binary,measure,values,timer,currentUrl,anchors,preset;const retired=[];
@@ -28,7 +28,7 @@ function update(){
   if(currentUrl)retired.push(currentUrl);currentUrl=next;viewer.src=next;status.textContent='Updating proportions…';
  }catch(e){status.textContent=e.message;status.classList.add('error');}
 }
-viewer.addEventListener('load',()=>{retired.splice(0).forEach(u=>URL.revokeObjectURL(u));status.classList.remove('error');status.textContent=anchors?'Preview ready - wheel-opening position/profile and four post holes preserved':'Preview ready - chassis unchanged - downloads use base dimensions';});
+viewer.addEventListener('load',()=>{retired.splice(0).forEach(u=>URL.revokeObjectURL(u));status.classList.remove('error');status.textContent=key==='formula'?'Preview ready · Four post holes and side fasteners fixed':anchors?'Preview ready - wheel-opening position/profile and four post holes preserved':'Preview ready - chassis unchanged - downloads use base dimensions';});
 viewer.addEventListener('error',()=>{status.textContent='The preview could not load. Reload to retry.';status.classList.add('error');});
 document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>viewer.cameraOrbit=button.dataset.view);
 try{
@@ -38,9 +38,13 @@ try{
  measure=measureExterior(original,design.prefix);values=[...measure.base];
  if(key==='cybertruck'){const r=await fetch('./assets/cybertruck-anchors.json');if(!r.ok)throw Error('Chassis anchors unavailable');anchors=await r.json();
  document.querySelector('#fit-note').textContent='Wheel openings keep their original front-to-back position, height and profile; wider fenders extend outward over the fixed wheels. All four 8 mm post holes stay fixed in all directions. Pole tips remain at least 7 mm above the body. The rear deck is lowered continuously, without recessed mounting seats. Length adjusts the overhangs; height adjusts the upper body within 118-132 mm (126 mm recommended). Width starts at the base width; wheel-opening depth follows the wider fenders. Preview only: surrounding wall thickness, print fit and clearances still need CAD validation. The 411 x 206 x 129 mm preset has a matching CAD preview and STEP download; other adjusted sizes remain previews.';}
+ if(key==='formula'){
+  anchors={model:key,limits:design.limits};
+  document.querySelector('#fit-note').textContent='Length moves the nose forward or back. Width changes the wing spans. Height raises the rear wing. The chassis, cockpit, electronics cutout, four post holes and four side fasteners stay in place. Adjusted sizes are previews only.';
+ }
  axes.forEach((name,i)=>{
   const minimum=anchors?(i===0?measure.base[0]-10:i===1?measure.base[1]:118):measure.base[i]*.85;
-  const min=Math.ceil(minimum-1e-5),max=anchors&&i===2?132:Math.floor(measure.base[i]*1.15);
+  const [min,max]=design.limits?.[i] ?? [Math.ceil(minimum-1e-5),anchors&&i===2?132:Math.floor(measure.base[i]*1.15)];
   const row=document.createElement('div');row.className='control';
   row.innerHTML=`<div class="control-head"><label for="dimension-${i}">${name}</label><div class="number"><input id="dimension-${i}" type="number" step="1" min="${min}" max="${max}" aria-label="${name} in millimetres"><span>mm</span></div></div><input aria-label="${name} slider" type="range" step="1" min="${min}" max="${max}"><div class="bounds"><span>${min} mm</span><span>${max} mm</span></div>`;
   document.querySelector('#controls').append(row);controls.push(row);

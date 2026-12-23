@@ -1,4 +1,5 @@
 export const designs = {
+ formula: {label:'Formula',prefix:'Formula_',file:'sophikart-formula-full.glb?v=formula-53',limits:[[371,392],[191,218],[111,125]]},
  cybertruck: {label:'Cybertruck',prefix:'Cybertruck_',file:'sophikart-cybertruck-full.glb?v=cabin-49'},
  track: {label:'Track',prefix:'Track_',file:'sophikart-track-full.glb?v=finish-51'},
  rally: {label:'Rally',prefix:'Rally_',file:'sophikart-rally-full.glb?v=cabin-49'}
