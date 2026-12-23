@@ -126,15 +126,15 @@ const exteriorManifests={};
 async function selectAssembly(name){
  if(!['track','formula','rally','retro','cybertruck','kart'].includes(name))name='track';
  document.querySelectorAll('[data-assembly]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.assembly===name)));
- const manifest=exteriorManifests[name]||(exteriorManifests[name]=await fetch(`./assets/${name}-exterior-only.json?v=joints-47`).then(r=>{if(!r.ok)throw Error('Exterior file list unavailable');return r.json();}));
+ const manifest=exteriorManifests[name]||(exteriorManifests[name]=await fetch(`./assets/${name}-exterior-only.json?v=windows-48`).then(r=>{if(!r.ok)throw Error('Exterior file list unavailable');return r.json();}));
  window.setDownloadModel?.(name);
  const title=manifest.title==='Retro'?'Retro GT':manifest.title;
  document.querySelector('#assembly-name').textContent=title;
  document.querySelector('#assembly-description').textContent=name==='kart'?'Join the body halves, then glue the cockpit tray from underneath with the shallow end toward the windshield. Use the full-size SVG in the Clear folder to cut the 1 mm windshield insert.':name==='track'?'Two body halves, four headlight pieces, two rear-light inserts and four window inserts. Exterior only; no mounting blocks.':'Exterior shell modules and visible lamp pieces only. Chassis and mounting parts are omitted.';
  document.querySelector('#assembly-part-count').textContent=manifest.parts.length;
  document.querySelector('#assembly-span').textContent=Math.max(...manifest.parts.flatMap(p=>p.size_mm)).toFixed(1)+' mm';
- document.querySelector('#assembly-kit').href=`./assets/${name[0].toUpperCase()+name.slice(1)}_Exterior_Only.zip?v=joints-47`;
- document.querySelector('#assembly-full-kit').href=`./assets/${name[0].toUpperCase()+name.slice(1)}_Shell_Chassis.zip?v=joints-47`;
+ document.querySelector('#assembly-kit').href=`./assets/${name[0].toUpperCase()+name.slice(1)}_Exterior_Only.zip?v=windows-48`;
+ document.querySelector('#assembly-full-kit').href=`./assets/${name[0].toUpperCase()+name.slice(1)}_Shell_Chassis.zip?v=windows-48`;
  const kitName=name==='retro'?'Retro GT':name[0].toUpperCase()+name.slice(1);
  document.querySelector('#assembly-kit').download=kitName+' Shell.zip';
  document.querySelector('#assembly-full-kit').download=kitName+' Full Car.zip';
@@ -150,7 +150,7 @@ async function selectAssembly(name){
    const flat=format==='stl' && name==='kart' && (base.includes('_Lamp_')||base==='Kart_Logo_Badge');
    const path=flat?base+'_Print_Flat.stl':'parts/'+name+'/'+encodeURIComponent(p[format].split('/').pop());
    const file=simpleName+(count>1?' x'+count:'')+'.'+format;
-   return `<a class="part-file" href="./assets/${path}?v=joints-47" download="${file}" title="${file}" aria-label="${label} ${format.toUpperCase()}">${format.toUpperCase()} <svg aria-hidden="true"><use href="#download"/></svg></a>`;
+   return `<a class="part-file" href="./assets/${path}?v=windows-48" download="${file}" title="${file}" aria-label="${label} ${format.toUpperCase()}">${format.toUpperCase()} <svg aria-hidden="true"><use href="#download"/></svg></a>`;
   }).join('');
   rows.push(`<tr><th scope="row">${label}</th><td class="part-dimensions">${p.size_mm.map(n=>n.toFixed(1)).join(' &times; ')}</td><td><div class="part-files">${links}</div></td></tr>`);
  }

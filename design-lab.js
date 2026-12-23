@@ -1,5 +1,5 @@
 import {anchoredPreview} from './design-lab-anchors.mjs?v=lamp-corners-32';
-import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=joints-47';
+import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=windows-48';
 const requested=new URLSearchParams(location.search).get('car'),key=designs[requested]?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
@@ -7,7 +7,7 @@ document.querySelector('#car-choice').value=key;
 document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
-const downloads={cybertruck:'Cybertruck_Exterior_Only.zip?v=joints-47',track:'Track_Exterior_Only.zip?v=joints-47',rally:'Rally_Exterior_Only.zip?v=joints-47'};
+const downloads={cybertruck:'Cybertruck_Exterior_Only.zip?v=windows-48',track:'Track_Exterior_Only.zip?v=windows-48',rally:'Rally_Exterior_Only.zip?v=windows-48'};
 document.querySelector('#base-download').download=downloads[key].split('_')[0]+' Shell.zip';
 document.querySelector('#base-download').href='./assets/'+downloads[key];
 let original,binary,measure,values,timer,currentUrl,anchors,preset;const retired=[];
