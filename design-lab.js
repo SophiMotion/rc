@@ -1,13 +1,13 @@
-import {anchoredPreview} from './design-lab-anchors.mjs?v=cover-55';
-import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=cover-55';
+import {anchoredPreview} from './design-lab-anchors.mjs?v=halo-56';
+import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=halo-56';
 const requested=new URLSearchParams(location.search).get('car'),key=designs[requested]?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=cover-55&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=halo-56&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
-const downloads={formula:'Formula_Exterior_Only.zip?v=cover-55',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
+const downloads={formula:'Formula_Exterior_Only.zip?v=halo-56',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
 document.querySelector('#base-download').download=downloads[key].split('_')[0]+' Shell.zip';
 document.querySelector('#base-download').href='./assets/'+downloads[key];
 let original,binary,measure,values,timer,currentUrl,anchors,preset;const retired=[];

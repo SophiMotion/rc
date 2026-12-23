@@ -11,7 +11,7 @@
       "size_mm": [
         213.35,
         198.5,
-        84.41
+        93.5
       ],
       "step": "Formula_Front_Module.step",
       "stl": "Formula_Front_Module.stl"
@@ -20,7 +20,7 @@
       "name": "Formula_Rear_Module",
       "role": "shell",
       "size_mm": [
-        214,
+        213.9,
         194.5,
         108
       ],
