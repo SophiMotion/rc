@@ -5,9 +5,9 @@
       "name": "Cybertruck_Body_Front",
       "role": "shell",
       "size_mm": [
-        194.8500002000104,
-        206.0000002000009,
-        126.00000019999999
+        194.85,
+        206.0,
+        126.0
       ],
       "step": "STEP/Cybertruck_Body_Front.step",
       "stl": "STL/Cybertruck_Body_Front.stl"
@@ -16,9 +16,9 @@
       "name": "Cybertruck_Body_Rear",
       "role": "shell",
       "size_mm": [
-        194.85000020000072,
-        206.00000020000027,
-        115.04134635384568
+        194.85,
+        206.0,
+        115.041
       ],
       "step": "STEP/Cybertruck_Body_Rear.step",
       "stl": "STL/Cybertruck_Body_Rear.stl"
@@ -82,9 +82,9 @@
       "name": "Cybertruck_Rear_Bumper",
       "role": "insert",
       "size_mm": [
-        47.6000002001,
-        197.65647078823466,
-        32.00000020006618
+        48.442,
+        197.656,
+        36.0
       ],
       "step": "STEP/Cybertruck_Rear_Bumper.step",
       "stl": "STL/Cybertruck_Rear_Bumper.stl"

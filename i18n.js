@@ -6,6 +6,7 @@
   const add = (en, zh, ja, ko) => dictionary.set(en, [en, zh, ja, ko]);
   const rows = `
 Use the individual STL files for printing. Some include extra reinforcement compared with the STEP models.|请使用单件 STL 文件打印。部分零件比 STEP 模型增加了局部加强结构。|印刷には各部品の STL ファイルをお使いください。一部の部品には STEP モデルにない補強が施されています。|출력할 때는 개별 STL 파일을 사용하세요. 일부 부품에는 STEP 모델에 없는 보강 구조가 추가되어 있습니다.
+All seven standard shells have recessed fastener holes. See PRINT_FIRST.txt for each design.|七款标准车壳均设有紧固件沉孔。请查看各款的 PRINT_FIRST.txt。|全7種の標準ボディにねじ用の座ぐり穴があります。各モデルの PRINT_FIRST.txt をご覧ください。|기본 차체 7종 모두 나사 머리용 홈이 있습니다. 각 모델의 PRINT_FIRST.txt를 확인하세요.
 Language|语言|言語|언어
 Skip to content|跳至内容|コンテンツへ移動|본문으로 이동
 Main navigation|主导航|メインナビゲーション|주 탐색

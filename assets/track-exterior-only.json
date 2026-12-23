@@ -3,16 +3,16 @@
   "title": "Track",
   "units": "mm",
   "exterior_only": true,
-  "mounting_features_included": false,
+  "mounting_features_included": true,
   "external_mount_root_cleanup": {},
   "parts": [
     {
       "name": "Track_Rear_Module",
       "role": "shell",
       "size_mm": [
-        187.0446988059259,
-        201.02368370031573,
-        110.00011443133214
+        184.35,
+        198.094,
+        108.5
       ],
       "step": "Track_Rear_Module.step",
       "stl": "Track_Rear_Module.stl"
@@ -21,9 +21,9 @@
       "name": "Track_Front_Module",
       "role": "shell",
       "size_mm": [
-        185.86166451668328,
-        198.77828175327988,
-        100.13267643482818
+        184.85,
+        195.399,
+        99.929
       ],
       "step": "Track_Front_Module.step",
       "stl": "Track_Front_Module.stl"

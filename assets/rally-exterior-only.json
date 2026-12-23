@@ -3,7 +3,7 @@
   "title": "Rally",
   "units": "mm",
   "exterior_only": true,
-  "mounting_features_included": false,
+  "mounting_features_included": true,
   "external_mount_root_cleanup": {
     "Rear_Module": {
       "removed_excess_mm3": 0.0,
@@ -73,7 +73,7 @@
       "name": "Rally_Body_Front",
       "size_mm": [
         184.348,
-        210.118,
+        210.117,
         124.017
       ],
       "step": "Rally_Body_Front.step",
@@ -83,7 +83,7 @@
       "name": "Rally_Body_Rear",
       "size_mm": [
         191.85,
-        211.59,
+        211.589,
         123.889
       ],
       "step": "Rally_Body_Rear.step",
