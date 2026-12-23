@@ -39,7 +39,7 @@ Track shell underside showing the concealed window glue ledges|Track 外壳底�
 Track front shell with two empty headlight openings and original round post clearances|Track 前外壳：两个前灯开口及原始圆形柱孔|Track 前部外装：2 つのライト開口と元の丸いポスト穴|Track 전면 외장: 전조등 개구부 2개 및 기존 원형 포스트 구멍
 Track front with the separate black headlight housings and white lenses fitted|Track 前部：已安装黑色灯壳与白色灯罩|Track 前部：黒いケースと白いレンズを装着|Track 전면: 검은 하우징과 흰 렌즈 장착
 SophiRC Formula, showing front, rear and side views of a green open-wheel RC car|绿色 SophiRC Formula 开轮式遥控车三视图|緑の SophiRC Formula オープンホイール RC 車の三面図|초록색 SophiRC Formula 오픈휠 RC 차량 3면도
-Three Formula shell pieces: complete rear body and spoiler, middle shell, front shell|Formula 三段外壳：完整后车身及尾翼、中段、前段|Formula 外装 3 部品：リアとスポイラー、中部、前部|Formula 외장 3개: 뒤 차체와 스포일러, 중앙, 전면
+Two Formula shell pieces with an integrated rear wing|Formula 两段式车壳，后翼一体成型|Formula はリアウイング一体型の2分割ボディ|Formula 리어 윙 일체형 2분할 차체
 Actual Rally CAD: front, rear and side views in red|实际 Rally CAD：红色三视图|実際の Rally CAD：赤い車体の三面図|실제 Rally CAD: 빨간 차체 3면도
 Actual Retro GT CAD: front, rear and side views in yellow|实际 Retro GT CAD：黄色三视图|実際の Retro GT CAD：黄色い車体の三面図|실제 Retro GT CAD: 노란 차체 3면도
 Cybertruck-inspired RC body, front rear and side CAD views|Cybertruck 风格遥控车身 CAD 三视图|Cybertruck 風 RC ボディの三面 CAD 図|Cybertruck 스타일 RC 차체 CAD 3면도
@@ -67,8 +67,8 @@ Front shell alone: empty headlight openings, ready for the separate lamp housing
 Assembled: separate housings and lenses sit in their matching recesses. Dry-fit before gluing.|装配后：独立灯壳与灯罩嵌入对应凹槽。请先试装再粘接。|組み付け状態：ケースとレンズは対応する凹みに収まります。接着前に仮合わせしてください。|조립 상태: 하우징과 렌즈가 대응하는 홈에 맞습니다. 접착 전에 시험 장착하세요.
 Exposed wheels. A tapered nose. Sculpted sidepods.|外露车轮、渐收式车鼻、立体侧箱。|露出したホイール。先細りのノーズ。立体的なサイドポッド。|노출된 바퀴. 가늘어지는 노즈. 입체적인 사이드포드.
 A new direction for SophiRC.|SophiRC 的新设计方向。|SophiRC の新しい方向性。|SophiRC의 새로운 디자인 방향.
-Three exterior shell sections. The complete rear body and spoiler are one piece, separate from the original chassis.|三段外壳。完整后车身与尾翼为一体，与原始底盘分离。|3 分割の外装。リアボディとスポイラーは一体で、元のシャーシとは独立しています。|3분할 외장. 뒤 차체와 스포일러는 일체형이며 기존 섀시와 분리됩니다.
-Three exterior pieces: rear body and spoiler together, middle shell, and front shell. The chassis is separate.|三件外壳：一体式后车身及尾翼、中段与前段。底盘独立。|リアとスポイラー、中部、フロントの 3 部品。シャーシは別体です。|뒤 차체와 스포일러, 중앙, 전면의 3개 외장 부품. 섀시는 별도입니다.
+Two shell sections with an integrated rear wing.|两段式车壳，后翼一体成型。|リアウイング一体型の2分割ボディ。|리어 윙 일체형 2분할 차체.
+Front and rear halves fit the Bambu Lab A1 on separate plates.|前后两段可在拓竹 A1 上分盘打印。|前後のパーツをBambu Lab A1で1つずつ印刷できます。|앞뒤 부품을 Bambu Lab A1에서 각각 한 판씩 출력할 수 있습니다.
 A compact open-wheel body with a broad front wing, slim central nose, sculpted sidepods, a small cockpit recess, and a tall rear wing. Its wings and exposed wheels distinguish the Formula design.|紧凑的开轮式车身，配有宽前翼、细长中央车鼻、立体侧箱、小型座舱凹槽与高尾翼。车翼和外露车轮体现 Formula 风格。|幅広いフロントウイング、細いノーズ、サイドポッド、小さなコックピットと高いリアウイングを備えるコンパクトなオープンホイールボディ。ウイングと露出した車輪が Formula の特徴です。|넓은 프런트 윙, 가는 노즈, 사이드포드, 작은 콕핏과 높은 리어 윙을 갖춘 소형 오픈휠 차체. 윙과 노출된 바퀴가 Formula의 특징입니다.
 CAD appearance prototype · Motion clearance pending|CAD 外观原型 · 运动间隙待验证|CAD 外観試作 · 可動クリアランス未検証|CAD 외관 시제품 · 작동 간격 검증 필요
 Rally raid styling with a taller cabin, rounded edges and a recessed grille.|越野拉力造型：更高的座舱、圆润边缘与内凹格栅。|高いキャビン、丸めたエッジ、埋め込みグリルのラリーレイド仕様。|높은 캐빈, 둥근 모서리, 매립형 그릴을 갖춘 랠리 레이드 스타일.

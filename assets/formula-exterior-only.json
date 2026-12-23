@@ -4,53 +4,28 @@
   "units": "mm",
   "exterior_only": true,
   "mounting_features_included": true,
-  "external_mount_root_cleanup": {
-    "Rear_Module": {
-      "removed_excess_mm3": 0.0,
-      "remaining_excess_mm3": 0.0
-    },
-    "Middle_Module": {
-      "removed_excess_mm3": 0.0,
-      "remaining_excess_mm3": 0.0
-    },
-    "Front_Module": {
-      "removed_excess_mm3": 0.0,
-      "remaining_excess_mm3": 0.0
-    }
-  },
   "parts": [
-    {
-      "name": "Formula_Rear_Module",
-      "role": "shell",
-      "size_mm": [
-        105.85,
-        194.5,
-        108.0
-      ],
-      "step": "Formula_Rear_Module.step",
-      "stl": "Formula_Rear_Module.stl"
-    },
-    {
-      "name": "Formula_Middle_Module",
-      "role": "shell",
-      "size_mm": [
-        127.2,
-        139.0,
-        91.5
-      ],
-      "step": "Formula_Middle_Module.step",
-      "stl": "Formula_Middle_Module.stl"
-    },
     {
       "name": "Formula_Front_Module",
       "role": "shell",
       "size_mm": [
-        143.35,
+        213.35,
         198.5,
-        71.0
+        84.41
       ],
       "step": "Formula_Front_Module.step",
       "stl": "Formula_Front_Module.stl"
+    },
+    {
+      "name": "Formula_Rear_Module",
+      "role": "shell",
+      "size_mm": [
+        214,
+        194.5,
+        108
+      ],
+      "step": "Formula_Rear_Module.step",
+      "stl": "Formula_Rear_Module.stl"
     }
   ]
 }
