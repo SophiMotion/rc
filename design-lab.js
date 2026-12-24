@@ -1,13 +1,13 @@
 import {anchoredPreview} from './design-lab-anchors.mjs?v=halo-56';
 import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=halo-56';
-import {editor} from './sketch-input.mjs?v=62';
+import {editor} from './sketch-input.mjs?v=63';
 import {sketchPreview} from './sketch-shell.mjs?v=62';
 designs.sketch={label:'Sketch',file:designs.formula.file,prefix:'Formula_',limits:[[342,430],[194,222],[88,148]]};
 const requested=new URLSearchParams(location.search).get('car'),key=Object.hasOwn(designs,requested)?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=sketch-62&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=sketch-63&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
 const downloads={formula:'Formula_Exterior_Only.zip?v=halo-56',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
@@ -29,8 +29,9 @@ function orient(facing,length,height){
  document.querySelectorAll('[data-view]')[2].dataset.view=orbit;
  viewer.cameraOrbit=orbit;
  if(length){
+  const previous=measure.base;
   measure.base=[length,200,height];
-  values=[...measure.base];sync();
+  values=measure.base.map((v,i)=>values&&values[i]!==previous[i]?values[i]:v);sync();
  }
 }
 let original,binary,measure,values,timer,currentUrl,anchors,preset;const retired=[];
