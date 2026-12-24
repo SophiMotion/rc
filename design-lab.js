@@ -1,7 +1,7 @@
 import {anchoredPreview} from './design-lab-anchors.mjs?v=halo-56';
 import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=halo-56';
-import {editor} from './sketch-input.mjs';
-import {sketchPreview} from './sketch-shell.mjs';
+import {editor} from './sketch-input.mjs?v=58';
+import {sketchPreview} from './sketch-shell.mjs?v=58';
 designs.sketch={label:'Sketch',file:designs.formula.file,prefix:'Formula_',limits:[[360,430],[194,222],[100,148]]};
 const requested=new URLSearchParams(location.search).get('car'),key=Object.hasOwn(designs,requested)?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');

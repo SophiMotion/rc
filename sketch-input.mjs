@@ -1,4 +1,4 @@
-import {sample,trace} from './sketch-shell.mjs';
+import {sample,trace} from './sketch-shell.mjs?v=58';
 export function editor(update){
  const el=id=>document.getElementById(id);
  const canvas=el('outline'),ctx=canvas.getContext('2d');

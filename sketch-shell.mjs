@@ -36,6 +36,7 @@ export function trace({data,width:w,height:h}){
  });
 }
 export function surfaces(profile,[length,width,height]){
+ length-=.5; // Reserve 0.25 mm for the light and grille faces at either end.
  const body=[],glass=[],trim=[],light=[],tail=[];
  function quad(dst,a,b,c,d){dst.push(...a,...b,...c,...a,...c,...d)}
  const xs=new Set(Array.from({length:161},(_,i)=>length*(i/160-.5)));
