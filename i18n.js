@@ -5,6 +5,17 @@
   const dictionary = new Map();
   const add = (en, zh, ja, ko) => dictionary.set(en, [en, zh, ja, ko]);
   const rows = `
+Side sketch|侧视草图|側面スケッチ|측면 스케치
+Sketch design lab|草图设计室|スケッチ設計室|스케치 디자인 랩
+Sketch a side view on white paper with the nose facing right. Your image stays on this device.|请在白纸上画车头朝右的侧视图。图片仅在本机处理。|白い紙に右向きの側面図を描いてください。画像は端末内で処理されます。|흰 종이에 앞이 오른쪽을 향하도록 측면을 그리세요. 이미지는 이 기기에서 처리됩니다.
+Upload side sketch|上传侧视草图|側面図を読み込む|측면 스케치 업로드
+Side profile|侧面轮廓|側面の輪郭|측면 윤곽
+Flip outline|水平翻转|左右反転|좌우 반전
+Reset sample|恢复示例|見本に戻す|예시 복원
+Draw over the blue line to edit the roof and hood. The wheels stay fixed.|沿蓝线绘制可修改车顶和引擎盖。车轮位置固定。|青い線をなぞってルーフとボンネットを調整します。車輪は固定です。|파란 선을 따라 지붕과 보닛을 수정하세요. 바퀴는 고정됩니다.
+Try a clear dark outline on white paper, cropped to the car. PNG, JPG or WebP up to 12 MB.|请使用白纸上的深色轮廓，裁剪至车身。支持不超过 12 MB 的 PNG、JPG 或 WebP。|白紙に濃い線で描き、車の部分を切り抜いてください。PNG、JPG、WebP は 12 MB まで。|흰 종이에 진하게 그린 후 차만 잘라 주세요. PNG, JPG, WebP 최대 12 MB.
+Side sketch · Live preview|侧视草图 · 实时预览|側面図 · ライブプレビュー|측면 스케치 · 실시간 미리보기
+Concept preview. Width and windows are estimated. The shape adapts to the wheels and posts. Print fit has not been verified.|概念预览。宽度和车窗为估算值，外形适应车轮和固定柱。尚未验证打印装配。|概念プレビュー。幅と窓は推定で、形状は車輪と支柱に合わせます。印刷後の適合は未検証です。|콘셉트 미리보기입니다. 폭과 창은 추정치이며 바퀴와 기둥에 맞게 조정됩니다. 출력 후 조립은 검증되지 않았습니다.
 Use the individual STL files for printing. Some include extra reinforcement compared with the STEP models.|请使用单件 STL 文件打印。部分零件比 STEP 模型增加了局部加强结构。|印刷には各部品の STL ファイルをお使いください。一部の部品には STEP モデルにない補強が施されています。|출력할 때는 개별 STL 파일을 사용하세요. 일부 부품에는 STEP 모델에 없는 보강 구조가 추가되어 있습니다.
 All seven standard shells have recessed fastener holes. See PRINT_FIRST.txt for each design.|七款标准车壳均设有紧固件沉孔。请查看各款的 PRINT_FIRST.txt。|全7種の標準ボディにねじ用の座ぐり穴があります。各モデルの PRINT_FIRST.txt をご覧ください。|기본 차체 7종 모두 나사 머리용 홈이 있습니다. 각 모델의 PRINT_FIRST.txt를 확인하세요.
 Language|语言|言語|언어

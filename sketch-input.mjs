@@ -1,0 +1,53 @@
+import {sample,trace} from './sketch-shell.mjs';
+export function editor(update){
+ const el=id=>document.getElementById(id);
+ const canvas=el('outline'),ctx=canvas.getContext('2d');
+ const profile=Array.from({length:65},(_,i)=>{
+  const t=i*24/64,j=Math.floor(t);
+  return sample[j]+((sample[j+1]??sample[j])-sample[j])*(t-j);
+ });
+ const initial=profile.slice();
+ function draw(){
+  ctx.clearRect(0,0,600,204);
+  ctx.beginPath();
+  profile.forEach((v,i)=>ctx.lineTo(20+i*560/64,183-160*v));
+  ctx.strokeStyle='#99ccff';ctx.lineWidth=5;ctx.lineJoin='round';ctx.stroke();
+  ctx.lineTo(580,183);ctx.lineTo(20,183);
+  ctx.fillStyle='#3679ee55';ctx.fill();
+  for(const x of [160,440]){
+   ctx.beginPath();ctx.arc(x,153,41,0,2*Math.PI);ctx.fillStyle='#141920';ctx.fill();
+   ctx.lineWidth=3;ctx.strokeStyle='#839bb7';ctx.stroke();
+   ctx.beginPath();ctx.arc(x,153,16,0,2*Math.PI);ctx.stroke();
+  }
+ }
+ let timer,last;
+ function change(){draw();clearTimeout(timer);timer=setTimeout(update,200)}
+ function edit(e){
+  const r=canvas.getBoundingClientRect(),x=Math.max(0,Math.min(64,Math.round(((e.clientX-r.left)/r.width*600-20)*64/560)));
+  const y=Math.max(.16,Math.min(1,(183-(e.clientY-r.top)/r.height*204)/160));
+  const [a,b]=last??[x,y];
+  for(let j=Math.min(a,x);j<=Math.max(a,x);j++)profile[j]=x===a?y:b+(y-b)*(j-a)/(x-a);
+  last=[x,y];change();
+ }
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=null;edit(e)};
+ canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))edit(e)};
+ el('flip').onclick=()=>{profile.reverse();change()};
+ el('example').onclick=()=>{profile.splice(0,65,...initial);el('sketch-error').textContent='';change()};
+ el('pick').onclick=()=>el('drawing').click();
+ el('drawing').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;e.target.value='';
+  el('sketch-error').textContent='';el('pick').disabled=true;
+  try{
+   if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024)throw Error();
+   const img=await createImageBitmap(file);
+   const work=document.createElement('canvas'),scale=900/Math.max(img.width,img.height);
+   work.width=Math.round(img.width*scale);work.height=Math.round(img.height*scale);
+   const c=work.getContext('2d');c.fillStyle='white';c.fillRect(0,0,work.width,work.height);
+   c.drawImage(img,0,0,work.width,work.height);img.close();
+   const line=trace(c.getImageData(0,0,work.width,work.height));
+   profile.splice(0,65,...line);change();
+  }catch{el('sketch-error').textContent='Try a clear dark outline on white paper, cropped to the car. PNG, JPG or WebP up to 12 MB.'}
+  finally{el('pick').disabled=false}
+ };
+ draw();return profile;
+}
