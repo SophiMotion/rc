@@ -1,5 +1,5 @@
 // Concept surfaces in chassis coordinates (mm). X points toward the nose.
-export const sample=[.48,.51,.54,.56,.59,.64,.73,.82,.91,.975,1,1,.995,.97,.90,.81,.72,.64,.59,.56,.54,.51,.48,.44,.39];
+export const sample=[.58,.69,.73,.74,.75,.75,.75,.76,.79,.84,.91,.98,1,1,.999,.99,.976,.95,.91,.86,.81,.76,.72,.68,.64];
 const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
 function median(xs){return xs.sort((a,b)=>a-b)[Math.floor(xs.length/2)]}
 
@@ -12,10 +12,21 @@ export function trace({data,width:w,height:h}){
  }
  function pct(t){for(let i=0;i<256;i++)if((t-=hist[i]/gray.length)<=0)return i;return 255}
  const paper=pct(.75),ink=pct(.005),limit=paper-Math.max(24,(paper-ink)*.45);
+ // Pick the widest band of connected drawing rows, excluding screenshot controls.
+ let band,run;
+ for(let y=0;y<h;y++){
+  let count=0;
+  for(let x=0;x<w;x++)if(gray[y*w+x]<limit)count++;
+  if(count<Math.max(3,w*.006))continue;
+  if(!run||y-run.last>Math.max(6,h*.022))run={first:y,score:0};
+  run.last=y;run.score+=count;
+  if(!band||run.score>band.score)band=run;
+ }
+ if(!band)throw Error('trace');
  const cols=[];
  for(let x=0;x<w;x++){
   let top=h,bottom=-1;
-  for(let y=0;y<h;y++)if(gray[y*w+x]<limit){top=Math.min(top,y);bottom=y}
+  for(let y=band.first;y<=band.last;y++)if(gray[y*w+x]<limit){top=Math.min(top,y);bottom=y}
   cols.push({x,top,bottom});
  }
  const good=cols.filter(({x,bottom})=>bottom>=0&&cols.slice(Math.max(0,x-4),x+5).filter(c=>c.bottom>=0).length>=5);
@@ -29,11 +40,17 @@ export function trace({data,width:w,height:h}){
   const near=good.filter(c=>Math.abs(c.x-x)<=(end-start)/50);
   return near.length?clamp((base-median(near.map(c=>c.top)))/(base-roof),.16,1):null;
  });
- return line.map((v,i)=>{
+ const filled=line.map((v,i)=>{
   if(v!==null)return v;
   let a=i,b=i;while(line[a]===null)a--;while(line[b]===null)b++;
   return line[a]+(line[b]-line[a])*(i-a)/(b-a);
  });
+ const profile=filled.map((p,i)=>median(filled.slice(Math.max(0,i-2),i+3)));
+ const high=profile.flatMap((v,i)=>v>.93?[i]:[]);
+ const left=high.length>0&&(high[0]+high.at(-1))/2>34;
+ const ratio=(base-roof)/(end-start);
+ const length=ratio<.27?352:380;
+ return {profile,left,length,height:clamp(Math.round(length*ratio-10),88,148)};
 }
 export function surfaces(profile,[length,width,height]){
  length-=.5; // Reserve 0.25 mm for the light and grille faces at either end.
@@ -55,11 +72,17 @@ export function surfaces(profile,[length,width,height]){
   const requested=height*(a+(b-a)*u*u*(3-2*u)+u*(1-u)*(m*(1-u)-n*u))/peak;
   const end=clamp((Math.abs(x)-length/2+33)/33,0,1)**2;
   const dx=Math.abs(x-(x>0?102.8:-106.6));
-  const floor=dx<=37?19+Math.sqrt(Math.max(0,37**2-dx**2)):Math.max(0,19-16*(dx-37));
-  const cap=height-(height-82)*clamp((Math.abs(x)-115)/39,0,1)-18*end;
-  const z=clamp(requested,Math.max(66-27*end,81-16*clamp((Math.abs(x)-60)/26,0,1)-28*end),cap);
+  const floor=dx<=37?19+Math.sqrt(Math.max(0,37**2-dx**2)):Math.max(9*end,19-16*(dx-37));
+  const low=clamp((110-height)/22,0,1);
+  const cap=height-(height-82)*clamp((Math.abs(x)-115)/39,0,1)-(18-10*low)*end;
+  // Blend a continuous windscreen over the camera instead of stepping around it.
+  const rack=86-22*clamp((Math.abs(x-6)/77)**2,0,1);
+  const minZ=Math.max(66-2*low-21*end,rack-22*end);
+  const blend=Math.max(0,4-Math.abs(requested-minZ));
+  const z=Math.min(cap,Math.max(requested,minZ)+blend*blend/16);
   const y=width/2-13*end;
-  const belt=Math.min(z-8,70-14*end);
+  const arch=Math.max(0,1-(dx/46)**2);
+  const belt=Math.min(z-8,70-10*low-10*end+low*(6*arch+9*clamp((-x-60)/45,0,1)));
   const lift=Math.max(0,z-belt-8),roof=y-13-.36*lift;
   const gap=Math.sqrt(Math.max(0,16-(Math.abs(x)-159)**2));
   return {x,y,z,roof,belt,lift,floor,gap};
@@ -67,12 +90,12 @@ export function surfaces(profile,[length,width,height]){
  // Keep glazing continuous even when the pencil line has small ripples.
  const panes=new Set();
  for(const direction of [-1,1]){
-  const span=sections.filter(s=>s.x*direction>0&&s.lift>7&&Math.abs(s.x)<151);
+  const span=sections.filter(s=>s.x*direction>0&&s.lift>6&&Math.abs(s.x)<(height<101?105:151));
   if(span.length<3)continue;
   const edge=direction>0?span.at(-1):span[0];
   const top=Math.max(...span.map(s=>s.z));
   for(const s of span){
-   if(Math.abs(edge.x-s.x)<53&&s.z<top-5)panes.add(s);
+   if(Math.abs(edge.x-s.x)<53&&s.z<top-(height<101?2:5))panes.add(s);
   }
  }
  for(const sign of [-1,1]){
@@ -80,7 +103,7 @@ export function surfaces(profile,[length,width,height]){
    const point=(a,b)=>[x,sign*a,b];
    return [point(0,z),point(32.75-gap,z),point(32.75+gap,z),point(roof,z),
     point(roof+5,z-2),point(roof+7,z-5),point(y-7,belt+2),point(y-3,belt),
-    point(y,belt-5),point(y-.7,Math.max(floor,belt-9)),point(y-2,floor+3),point(y-3,floor)];
+    point(y,belt-Math.min(3,(belt-floor)*.22)),point(y-.7,belt-Math.min(7,(belt-floor)*.5)),point(y-4,floor+Math.min(2,(belt-floor)*.25)),point(y-4,floor)];
   }
   const rows=sections.map(section);
   for(let i=1;i<rows.length;i++){
@@ -88,7 +111,7 @@ export function surfaces(profile,[length,width,height]){
    for(let k=0;k<a.length-1;k++){
     if(k===1&&(s.gap||prev.gap))continue;
     let dst=body;
-    if(k===5&&s.lift>8&&Math.abs(s.x)>2.5&&Math.abs(s.x)<151)dst=glass;
+    if(k===5&&s.lift>5&&(height<101?Math.abs(s.x)<92:Math.abs(s.x)>2.5&&Math.abs(s.x)<151))dst=glass;
     if(k<3&&panes.has(s))dst=glass;
     if(k===10)dst=trim;
     quad(dst,a[k],b[k],b[k+1],a[k+1]);
@@ -104,7 +127,7 @@ export function surfaces(profile,[length,width,height]){
     quad(dst,p(lo,b),p(hi,b),p(hi,t),p(lo,t));
    }
    panel(i?light:tail,.48,.9,z-15,z-10);
-   panel(trim,0,.55,7,z-20);
+   panel(trim,0,.55,row[11][2]+4,z-20);
   }
  }
  return [body,glass,trim,light,tail];

@@ -1,13 +1,13 @@
 import {anchoredPreview} from './design-lab-anchors.mjs?v=halo-56';
 import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=halo-56';
-import {editor} from './sketch-input.mjs?v=58';
-import {sketchPreview} from './sketch-shell.mjs?v=58';
-designs.sketch={label:'Sketch',file:designs.formula.file,prefix:'Formula_',limits:[[360,430],[194,222],[100,148]]};
+import {editor} from './sketch-input.mjs?v=59';
+import {sketchPreview} from './sketch-shell.mjs?v=59';
+designs.sketch={label:'Sketch',file:designs.formula.file,prefix:'Formula_',limits:[[342,430],[194,222],[88,148]]};
 const requested=new URLSearchParams(location.search).get('car'),key=Object.hasOwn(designs,requested)?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=sketch-57&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=sketch-59&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
 const downloads={formula:'Formula_Exterior_Only.zip?v=halo-56',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
@@ -22,7 +22,17 @@ document.querySelector('#base-download').href='./assets/'+downloads[key];
  document.querySelector('#back').href='./';
  document.querySelector('#fit-note').textContent='Concept preview. Width and windows are estimated. The shape adapts to the wheels and posts. Print fit has not been verified.';
 }
-let profile;
+let profile,left=true;
+function orient(facing,length,height){
+ left=facing;
+ const orbit=(left?'180':'0')+'deg 90deg 105%';
+ document.querySelectorAll('[data-view]')[2].dataset.view=orbit;
+ viewer.cameraOrbit=orbit;
+ if(length){
+  measure.base=[length,200,height];
+  values=[...measure.base];sync();
+ }
+}
 let original,binary,measure,values,timer,currentUrl,anchors,preset;const retired=[];
 const axes=['Length','Width','Height'];let controls=[];
 function sync(){
@@ -36,12 +46,12 @@ function update(){
   const matched=matchesPreset();
   document.querySelector('#adjusted-download').hidden=!matched;
   document.querySelector('#export-note').textContent=sketch?'':key==='cybertruck'?(matched?'This size has a matching CAD STEP export.':'Adjusted STEP available for 411 x 206 x 129 mm only. Other sizes are live previews.'):'Downloads use base dimensions.';
-  const result=sketch?sketchPreview(original,binary,profile,values,mode.value):matched&&preset?{document:previewDocument(preset.document,preset.measure,preset.measure.base,mode.value),binary:preset.binary}:anchors?anchoredPreview(original,binary,measure,values,mode.value,anchors):{document:previewDocument(original,measure,values,mode.value),binary};
+  const result=sketch?sketchPreview(original,binary,left?[...profile].reverse():profile,values,mode.value):matched&&preset?{document:previewDocument(preset.document,preset.measure,preset.measure.base,mode.value),binary:preset.binary}:anchors?anchoredPreview(original,binary,measure,values,mode.value,anchors):{document:previewDocument(original,measure,values,mode.value),binary};
   const next=URL.createObjectURL(packGlb(result.document,result.binary));
   if(currentUrl)retired.push(currentUrl);currentUrl=next;viewer.src=next;status.textContent='Updating proportions…';
  }catch(e){status.textContent=e.message;status.classList.add('error');}
 }
-viewer.addEventListener('load',()=>{retired.splice(0).forEach(u=>URL.revokeObjectURL(u));status.classList.remove('error');status.textContent=sketch?'Side sketch · Live preview':key==='formula'?'Preview ready · Four post holes and side fasteners fixed':anchors?'Preview ready - wheel-opening position/profile and four post holes preserved':'Preview ready - chassis unchanged - downloads use base dimensions';});
+viewer.addEventListener('load',()=>{retired.splice(0).forEach(u=>URL.revokeObjectURL(u));status.classList.remove('error');status.textContent=sketch?'Sketch to 3D · Live preview':key==='formula'?'Preview ready · Four post holes and side fasteners fixed':anchors?'Preview ready - wheel-opening position/profile and four post holes preserved':'Preview ready - chassis unchanged - downloads use base dimensions';});
 viewer.addEventListener('error',()=>{status.textContent='The preview could not load. Reload to retry.';status.classList.add('error');});
 document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>viewer.cameraOrbit=button.dataset.view);
 try{
@@ -49,8 +59,8 @@ try{
  const response=await fetch('./assets/'+design.file);if(!response.ok)throw Error('Model download failed');
  const parsed=readGlb(await response.arrayBuffer());original=parsed.document;binary=parsed.binary;
  measure=measureExterior(original,design.prefix);if(sketch){
-  measure.base=[380,200,122];
-  profile=editor(update);document.querySelector('#sketch').removeAttribute('inert');
+  orient(true,352,88);
+  profile=editor(update,orient);document.querySelector('#sketch').removeAttribute('inert');
  }
  values=[...measure.base];
  if(key==='cybertruck'){const r=await fetch('./assets/cybertruck-anchors.json');if(!r.ok)throw Error('Chassis anchors unavailable');anchors=await r.json();
