@@ -1,13 +1,13 @@
 import {anchoredPreview} from './design-lab-anchors.mjs?v=halo-56';
 import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=halo-56';
-import {editor} from './sketch-input.mjs?v=59';
-import {sketchPreview} from './sketch-shell.mjs?v=59';
+import {editor} from './sketch-input.mjs?v=60';
+import {sketchPreview} from './sketch-shell.mjs?v=60';
 designs.sketch={label:'Sketch',file:designs.formula.file,prefix:'Formula_',limits:[[342,430],[194,222],[88,148]]};
 const requested=new URLSearchParams(location.search).get('car'),key=Object.hasOwn(designs,requested)?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=sketch-59&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=sketch-60&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
 const downloads={formula:'Formula_Exterior_Only.zip?v=halo-56',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
@@ -46,7 +46,7 @@ function update(){
   const matched=matchesPreset();
   document.querySelector('#adjusted-download').hidden=!matched;
   document.querySelector('#export-note').textContent=sketch?'':key==='cybertruck'?(matched?'This size has a matching CAD STEP export.':'Adjusted STEP available for 411 x 206 x 129 mm only. Other sizes are live previews.'):'Downloads use base dimensions.';
-  const result=sketch?sketchPreview(original,binary,left?[...profile].reverse():profile,values,mode.value):matched&&preset?{document:previewDocument(preset.document,preset.measure,preset.measure.base,mode.value),binary:preset.binary}:anchors?anchoredPreview(original,binary,measure,values,mode.value,anchors):{document:previewDocument(original,measure,values,mode.value),binary};
+  const result=sketch?sketchPreview(original,binary,left?[...profile].reverse():profile,values,mode.value,left?profile.glazing?.map(([u,t,b])=>[1-u,t,b]).reverse():profile.glazing):matched&&preset?{document:previewDocument(preset.document,preset.measure,preset.measure.base,mode.value),binary:preset.binary}:anchors?anchoredPreview(original,binary,measure,values,mode.value,anchors):{document:previewDocument(original,measure,values,mode.value),binary};
   const next=URL.createObjectURL(packGlb(result.document,result.binary));
   if(currentUrl)retired.push(currentUrl);currentUrl=next;viewer.src=next;status.textContent='Updating proportions…';
  }catch(e){status.textContent=e.message;status.classList.add('error');}

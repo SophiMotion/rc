@@ -1,4 +1,4 @@
-import {sample,trace} from './sketch-shell.mjs?v=59';
+import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=60';
 export function editor(update,orient){
  const el=id=>document.getElementById(id);
  const canvas=el('outline'),ctx=canvas.getContext('2d');
@@ -6,7 +6,7 @@ export function editor(update,orient){
   const t=i*24/64,j=Math.floor(t);
   return sample[j]+((sample[j+1]??sample[j])-sample[j])*(t-j);
  });
- const initial=profile.slice();
+ const initial=profile.slice();profile.glazing=sampleGlass;
  function draw(){
   ctx.clearRect(0,0,600,204);
   ctx.beginPath();
@@ -14,6 +14,13 @@ export function editor(update,orient){
   ctx.strokeStyle='#99ccff';ctx.lineWidth=5;ctx.lineJoin='round';ctx.stroke();
   ctx.lineTo(580,183);ctx.lineTo(20,183);
   ctx.fillStyle='#3679ee55';ctx.fill();
+  if(profile.glazing){
+   ctx.save();ctx.clip();ctx.beginPath();
+   for(const [u,top] of profile.glazing)ctx.lineTo(20+560*u,183-160*top);
+   for(const [u,,bottom] of [...profile.glazing].reverse())ctx.lineTo(20+560*u,183-160*bottom);
+   ctx.closePath();ctx.fillStyle='#101c2f';ctx.fill();
+   ctx.lineWidth=1.5;ctx.strokeStyle='#84b9f2';ctx.stroke();ctx.restore();
+  }
   for(const x of [134,466]){
    ctx.beginPath();ctx.arc(x,153,41,0,2*Math.PI);ctx.fillStyle='#141920';ctx.fill();
    ctx.lineWidth=3;ctx.strokeStyle='#839bb7';ctx.stroke();
@@ -32,7 +39,7 @@ export function editor(update,orient){
  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=null;edit(e)};
  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))edit(e)};
  el('flip').onclick=()=>{left=!left;orient(left);change()};
- el('example').onclick=()=>{left=true;orient(left,352,88);profile.splice(0,65,...initial);el('sketch-error').textContent='';change()};
+ el('example').onclick=()=>{left=true;orient(left,352,88);profile.glazing=sampleGlass;profile.splice(0,65,...initial);el('sketch-error').textContent='';change()};
  el('pick').onclick=()=>el('drawing').click();
  el('drawing').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;e.target.value='';
@@ -45,7 +52,7 @@ export function editor(update,orient){
    const c=work.getContext('2d');c.fillStyle='white';c.fillRect(0,0,work.width,work.height);
    c.drawImage(img,0,0,work.width,work.height);img.close();
    const line=trace(c.getImageData(0,0,work.width,work.height));
-   left=line.left;orient(left,line.length,line.height);profile.splice(0,65,...line.profile);change();
+   left=line.left;orient(left,line.length,line.height);profile.glazing=line.glazing;profile.splice(0,65,...line.profile);change();
   }catch{el('sketch-error').textContent='Try a clear dark outline on white paper, cropped to the car. PNG, JPG or WebP up to 12 MB.'}
   finally{el('pick').disabled=false}
  };
