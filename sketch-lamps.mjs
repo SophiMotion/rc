@@ -111,7 +111,7 @@ export function paint(patches,triangle,dst){
  for(const poly of pending)emit(dst,poly);
 }
 
-export function lampGeometry(lamp,dir,length,height,sections,trim,light,tail){
+export function lampGeometry(lamp,dir,length,height,sections,trim,light,tail,wrap=true){
  const patches=[],lens=dir<0||lamp.red?tail:light;
  function patch(dst,points){
   const corners=points.map(([d,z])=>[dir*(length/2-d),z]);
@@ -144,7 +144,7 @@ export function lampGeometry(lamp,dir,length,height,sections,trim,light,tail){
    patch(dst,lamp.vertical?[[b-margin,u],[c+margin,u],[f+margin,v],[e-margin,v]]:
      [[u,b-margin],[v,e-margin],[v,f+margin],[u,c+margin]]);
   }
-  if(start>.05){
+  if(wrap&&start>.05){
    const half=thickness/2+margin;
    patch(margin?trim:dir>0?light:lens,[[0,face-half],[start,join-half],[start,join+half],[0,face+half]]);
   }

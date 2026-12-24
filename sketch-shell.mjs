@@ -1,4 +1,5 @@
-import {detectLamps,defaults,lampGeometry,paint} from './sketch-lamps.mjs?v=61';
+import {applyViews,drawFace} from './sketch-views.mjs?v=62';
+import {detectLamps,defaults,lampGeometry,paint} from './sketch-lamps.mjs?v=62';
 // Concept surfaces in chassis coordinates (mm). X points toward the nose.
 export const sample=[.58,.69,.73,.74,.75,.75,.75,.76,.79,.84,.91,.98,1,1,.999,.99,.976,.95,.91,.86,.81,.76,.72,.68,.64];
 const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
@@ -118,7 +119,7 @@ export function trace({data,width:w,height:h}){
  const lamps=detectLamps(data,w,start,end,roof,base);
  return {profile,left,lamps,length,height:clamp(Math.round(length*ratio-10),88,148),glazing};
 }
-export function surfaces(profile,[length,width,height],glazing,lamps=[]){
+export function surfaces(profile,[length,width,height],glazing,lamps=[],views){
  length-=.5; // Reserve 0.25 mm for the light and grille faces at either end.
  const body=[],glass=[],trim=[],light=[],tail=[];
  function quad(dst,a,b,c,d){dst.push(...a,...b,...c,...a,...c,...d)}
@@ -165,7 +166,14 @@ export function surfaces(profile,[length,width,height],glazing,lamps=[]){
   const gap=Math.sqrt(Math.max(0,16-(Math.abs(x)-159)**2));
   return {x,y,z,roof,belt,lift,floor,gap,edge:edges(x)};
  });
- const ends=[-1,1].map((dir,i)=>lampGeometry(lamps[i]??defaults[1-i],dir,length,height,sections,trim,light,tail));
+ applyViews(sections,views,length,width,height);
+ const ends=[-1,1].map((dir,i)=>{
+  const marks=views?.[i?'front':'rear']?.lamps;
+  // Explicit face lamps replace the estimated corner strips. Keep actual
+  // side markings, even if the drawing shows separate side indicators.
+  if(marks&&!lamps[i])return {patches:[]};
+  return lampGeometry(lamps[i]??defaults[1-i],dir,length,height,sections,trim,light,tail,!marks||marks.at(-1)[0]>=.96);
+ });
  // Keep glazing continuous even when the pencil line has small ripples.
  const panes=new Set();
  for(const direction of [-1,1]){
@@ -178,14 +186,14 @@ export function surfaces(profile,[length,width,height],glazing,lamps=[]){
   }
  }
  for(const sign of [-1,1]){
-  function section({x,y,z,roof,belt,lift,floor,gap,edge}){
+  function section({x,y,z,roof,belt,lift,floor,gap,edge,skirt=0,shoulder=0}){
    const point=(a,b)=>[x,sign*a,b];
    const upper=edge?clamp(edge[0],belt+2,z-2.2):z-5;
    const lower=edge?clamp(edge[1],belt+.5,upper-.2):belt+2;
    const side=h=>point(roof+5+(y-roof-8)*(z-2-h)/(z-2-belt),h);
    return [point(0,z),point(32.75-gap,z),point(32.75+gap,z),point(roof,z),
-    point(roof+5,z-2),side(upper),side(lower),point(y-3,belt),
-    point(y,belt-Math.min(3,(belt-floor)*.22)),point(y-.7,belt-Math.min(7,(belt-floor)*.5)),point(y-4,floor+Math.min(2,(belt-floor)*.25)),point(y-4,floor)];
+    point(roof+5,z-2),side(upper),side(lower),point(y-3-shoulder*.45,belt),
+    point(y,belt-Math.min(3,(belt-floor)*.22)),point(y-.7-skirt*.22,belt-Math.min(7,(belt-floor)*.5)),point(y-4-skirt,floor+Math.min(2,(belt-floor)*.25)),point(y-4-skirt,floor)];
   }
   const rows=sections.map(section);
   for(let i=1;i<rows.length;i++){
@@ -211,6 +219,12 @@ export function surfaces(profile,[length,width,height],glazing,lamps=[]){
    function panel(dst,lo,hi,b,t){
     const p=(u,v)=>[x+Math.sign(x)*.25,y*u,v];
     quad(dst,p(lo,b),p(hi,b),p(hi,t),p(lo,t));
+   }
+   const reference=views?.[i?'front':'rear'];
+   if(reference?.lamps){
+    const lip=drawFace(reference.lamps,row,sign,!!i,height,i?light:tail,trim,quad);
+    if(lip>row[11][2]+6)panel(trim,0,.55,row[11][2]+4,Math.min(lip,z-20));
+    continue;
    }
    const {face,thickness}=ends[i?1:0];
    const reach=i?.42:.18;
@@ -239,12 +253,12 @@ export function surfaces(profile,[length,width,height],glazing,lamps=[]){
  }
  return [body,glass,trim,light,tail];
 }
-export function sketchPreview(original,binary,profile,values,mode,glazing,lamps){
+export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,views){
  const doc=structuredClone(original);delete doc.animations;
  const root=doc.nodes[0];
  root.children=mode==='shell'?[]:root.children.filter(i=>!doc.nodes[i].name?.startsWith('Formula_'));
  const colors=[[.025,.22,.82],[.014,.032,.062],[.018,.021,.03],[.85,.96,1],[.94,.015,.025]];
- const parts=surfaces(profile,values,glazing,lamps);
+ const parts=surfaces(profile,values,glazing,lamps,views);
  let offset=(binary.length+3)&~3;
  const bytes=new Uint8Array(offset+parts.reduce((n,p)=>n+p.length*4,0));bytes.set(binary);
  parts.forEach((p,i)=>{

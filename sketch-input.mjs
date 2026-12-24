@@ -1,5 +1,6 @@
-import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=61';
-export function editor(update,orient){
+import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=62';
+import {traceView} from './sketch-views.mjs?v=62';
+export function editor(update,orient,showView){
  const el=id=>document.getElementById(id);
  const canvas=el('outline'),ctx=canvas.getContext('2d');
  const profile=Array.from({length:65},(_,i)=>{
@@ -50,22 +51,66 @@ export function editor(update,orient){
  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=null;edit(e)};
  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))edit(e)};
  el('flip').onclick=()=>{left=!left;orient(left);change()};
- el('example').onclick=()=>{left=true;orient(left,352,88);profile.glazing=sampleGlass;profile.lamps=[];profile.splice(0,65,...initial);el('sketch-error').textContent='';change()};
- el('pick').onclick=()=>el('drawing').click();
- el('drawing').onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;e.target.value='';
-  el('sketch-error').textContent='';el('pick').disabled=true;
-  try{
-   if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024)throw Error();
-   const img=await createImageBitmap(file);
-   const work=document.createElement('canvas'),scale=900/Math.max(img.width,img.height);
-   work.width=Math.round(img.width*scale);work.height=Math.round(img.height*scale);
-   const c=work.getContext('2d');c.fillStyle='white';c.fillRect(0,0,work.width,work.height);
-   c.drawImage(img,0,0,work.width,work.height);img.close();
-   const line=trace(c.getImageData(0,0,work.width,work.height));
-   left=line.left;orient(left,line.length,line.height);profile.glazing=line.glazing;profile.lamps=line.lamps;profile.splice(0,65,...line.profile);change();
-  }catch{el('sketch-error').textContent='Try a clear dark outline on white paper, cropped to the car. PNG, JPG or WebP up to 12 MB.'}
-  finally{el('pick').disabled=false}
- };
+ el('example').onclick=()=>{for(const reset of resets)reset();left=true;orient(left,352,88);profile.glazing=sampleGlass;profile.lamps=[];profile.splice(0,65,...initial);el('sketch-error').textContent='';change()};
+ profile.views={};
+ const resets=[];
+ function bind(input,button,kind,apply){
+  let generation=0;
+  button.onclick=()=>input.click();
+  input.onchange=async()=>{
+   const file=input.files[0];if(!file)return;input.value='';
+   const id=++generation;
+   el('sketch-error').textContent='';button.disabled=true;
+   try{
+    if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024)throw Error();
+    const img=await createImageBitmap(file);
+    if(id!==generation){img.close();return}
+    const work=document.createElement('canvas'),scale=900/Math.max(img.width,img.height);
+    work.width=Math.round(img.width*scale);work.height=Math.round(img.height*scale);
+    const c=work.getContext('2d');c.fillStyle='white';c.fillRect(0,0,work.width,work.height);
+    c.drawImage(img,0,0,work.width,work.height);img.close();
+    const data=c.getImageData(0,0,work.width,work.height);
+    apply(kind?traceView(data,kind):trace(data),work);
+    change();
+   }catch{
+    el('sketch-error').textContent=kind?'Use a clear outline on a light background. Keep the whole car in view.':'Try a clear dark outline on white paper, cropped to the car. PNG, JPG or WebP up to 12 MB.';
+   }finally{if(id===generation)button.disabled=false}
+  };
+  return ()=>{generation++;button.disabled=false};
+ }
+ resets.push(bind(el('drawing'),el('pick'),null,line=>{
+  left=line.left;orient(left,line.length,line.height);profile.glazing=line.glazing;
+  profile.lamps=line.lamps;profile.splice(0,65,...line.profile);
+ }));
+ for(const kind of ['front','rear','top']){
+  const card=document.createElement('div');card.className='ref';
+  const title=kind[0].toUpperCase()+kind.slice(1);
+  card.innerHTML=`<button id="pick-${kind}"><b aria-hidden="true">+</b><canvas hidden></canvas><span>${title}</span></button>
+   <input id="drawing-${kind}" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+   <button class="clear" aria-label="Remove ${kind} view" hidden>×</button>`;
+  el('view-grid').append(card);
+  const pick=card.firstElementChild,thumb=card.querySelector('canvas'),clear=card.lastElementChild;
+  const cancel=bind(el('drawing-'+kind),pick,kind,(result,source)=>{
+   profile.views[kind]=result;
+   thumb.width=source.width;thumb.height=source.height;
+   thumb.getContext('2d').drawImage(source,0,0);
+   thumb.style.transform='';thumb.hidden=clear.hidden=false;
+   pick.classList.add('loaded');pick.querySelector('b').hidden=true;
+   if(kind==='top')el('turn-plan').hidden=false;
+   showView(kind);
+  });
+  function remove(){
+   cancel();delete profile.views[kind];thumb.width=1;thumb.hidden=clear.hidden=true;
+   pick.classList.remove('loaded');pick.querySelector('b').hidden=false;
+   if(kind==='top')el('turn-plan').hidden=true;
+  }
+  resets.push(remove);
+  clear.onclick=()=>{remove();el('sketch-error').textContent='';showView(kind);change()};
+  if(kind==='top')el('turn-plan').onclick=()=>{
+   const plan=profile.views.top;plan.flip=!plan.flip;
+   thumb.style.transform=plan.flip?'rotate(180deg)':'';
+   showView('top');change();
+  };
+ }
  draw();return profile;
 }

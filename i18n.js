@@ -5,6 +5,15 @@
   const dictionary = new Map();
   const add = (en, zh, ja, ko) => dictionary.set(en, [en, zh, ja, ko]);
   const rows = `
+Upload side view|上传侧视图|側面図を読み込む|측면도 업로드
+Additional views|更多视图|追加の図面|추가 보기
+Optional · Use straight-on views. In the top sketch, point the nose left or up.|选填 · 请使用正投影视图。俯视图的车头朝左或朝上。|任意 · 正投影図を使い、上面図の車首は左か上に向けてください。|선택 사항 · 정투상도를 사용하세요. 평면도의 앞은 왼쪽이나 위쪽으로 향하게 하세요.
+Reverse top view|调转俯视图|上面図を反転|평면도 뒤집기
+Mark lamps in red or yellow. Select a thumbnail to replace it.|用红色或黄色标记车灯。点击缩略图可替换。|ライトは赤か黄色で描きます。サムネイルを選ぶと差し替えられます。|조명은 빨간색이나 노란색으로 표시하세요. 미리보기를 선택하면 교체할 수 있습니다.
+Remove front view|移除前视图|正面図を削除|정면도 삭제
+Remove rear view|移除后视图|背面図を削除|후면도 삭제
+Remove top view|移除俯视图|上面図を削除|평면도 삭제
+Use a clear outline on a light background. Keep the whole car in view.|请使用浅色背景和清晰轮廓，保留完整车身。|明るい背景に車全体の輪郭をはっきり描いてください。|밝은 배경에 자동차 전체의 윤곽을 선명하게 그려 주세요.
 Sketch to 3D|草图转 3D|スケッチから3Dへ|스케치에서 3D로
 Sketch design lab|草图设计室|スケッチ設計室|스케치 디자인 랩
 Upload a side view on a light background. Your image stays on this device.|请上传浅色背景的侧视图。图片仅在本机处理。|明るい背景の側面図を読み込んでください。画像は端末内で処理されます。|밝은 배경의 측면도를 올리세요. 이미지는 이 기기에서 처리됩니다.
