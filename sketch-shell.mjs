@@ -1,3 +1,4 @@
+import {detectLamps,defaults,lampGeometry,paint} from './sketch-lamps.mjs?v=61';
 // Concept surfaces in chassis coordinates (mm). X points toward the nose.
 export const sample=[.58,.69,.73,.74,.75,.75,.75,.76,.79,.84,.91,.98,1,1,.999,.99,.976,.95,.91,.86,.81,.76,.72,.68,.64];
 const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
@@ -114,9 +115,10 @@ export function trace({data,width:w,height:h}){
  const ratio=(base-roof)/(end-start);
  const length=ratio<.27?352:380;
  const glazing=traceGlass(gray,w,start,end,roof,base,ink,paper);
- return {profile,left,length,height:clamp(Math.round(length*ratio-10),88,148),glazing};
+ const lamps=detectLamps(data,w,start,end,roof,base);
+ return {profile,left,lamps,length,height:clamp(Math.round(length*ratio-10),88,148),glazing};
 }
-export function surfaces(profile,[length,width,height],glazing){
+export function surfaces(profile,[length,width,height],glazing,lamps=[]){
  length-=.5; // Reserve 0.25 mm for the light and grille faces at either end.
  const body=[],glass=[],trim=[],light=[],tail=[];
  function quad(dst,a,b,c,d){dst.push(...a,...b,...c,...a,...c,...d)}
@@ -151,7 +153,11 @@ export function surfaces(profile,[length,width,height],glazing){
   const rack=86-22*clamp((Math.abs(x-6)/77)**2,0,1);
   const minZ=Math.max(66-2*low-21*end,rack-22*end);
   const blend=Math.max(0,4-Math.abs(requested-minZ));
-  const z=Math.min(cap,Math.max(requested,minZ)+blend*blend/16);
+  // The outermost pencil stroke can fall below the lamp after roof smoothing.
+  // Keep a narrow lip over the traced strip within the original post cap.
+  const strip=lamps[x>0?1:0];
+  const lip=strip&&!strip.vertical ? (strip.lines[0][2]*height+5)*(1-clamp((length/2-Math.abs(x)-16)/45,0,1)**2) : 0;
+  const z=Math.min(cap,Math.max(lip,Math.max(requested,minZ)+blend*blend/16));
   const y=width/2-13*end;
   const arch=Math.max(0,1-(dx/46)**2);
   const belt=Math.min(z-8,70-10*low-10*end+low*(6*arch+9*clamp((-x-60)/45,0,1)));
@@ -159,6 +165,7 @@ export function surfaces(profile,[length,width,height],glazing){
   const gap=Math.sqrt(Math.max(0,16-(Math.abs(x)-159)**2));
   return {x,y,z,roof,belt,lift,floor,gap,edge:edges(x)};
  });
+ const ends=[-1,1].map((dir,i)=>lampGeometry(lamps[i]??defaults[1-i],dir,length,height,sections,trim,light,tail));
  // Keep glazing continuous even when the pencil line has small ripples.
  const panes=new Set();
  for(const direction of [-1,1]){
@@ -189,7 +196,11 @@ export function surfaces(profile,[length,width,height],glazing){
     if(k===5&&(pane?s.edge&&prev.edge:s.lift>5&&Math.abs(s.x)<length*.18))dst=glass;
     if(k<3&&panes.has(s))dst=glass;
     if(k===10)dst=trim;
-    quad(dst,a[k],b[k],b[k+1],a[k+1]);
+    if(k>=3&&k<10&&Math.abs(s.x)>length*.27){
+     const patches=ends[s.x>0?1:0].patches;
+     paint(patches,sign>0?[a[k],b[k],b[k+1]]:[a[k],b[k+1],b[k]],dst);
+     paint(patches,sign>0?[a[k],b[k+1],a[k+1]]:[a[k],a[k+1],b[k+1]],dst);
+    }else quad(dst,a[k],b[k],b[k+1],a[k+1]);
    }
   }
   for(const i of [0,rows.length-1]){
@@ -201,18 +212,39 @@ export function surfaces(profile,[length,width,height],glazing){
     const p=(u,v)=>[x+Math.sign(x)*.25,y*u,v];
     quad(dst,p(lo,b),p(hi,b),p(hi,t),p(lo,t));
    }
-   panel(i?light:tail,.48,.9,z-15,z-10);
+   const {face,thickness}=ends[i?1:0];
+   const reach=i?.42:.18;
+   const point=(u,h)=>[x+Math.sign(x)*.25,y*u,h];
+   const tip=point(reach,face-(i?3:1));
+   const inside=point(.68,face-(i?1:0));
+   const pairs=[tip,inside,point(.84,face),point(1,face)];
+   const radius=[.18,thickness*.6,thickness*.55,thickness*.5];
+   for(let j=1;j<pairs.length;j++){
+    const edge=(k,side,pad)=>{
+     const p=[...pairs[k]];p[2]+=side*(radius[k]+pad);
+     if(k===3){
+      const n=Math.max(4,row.findIndex(q=>q[2]<=p[2]));
+      const a=row[n-1],b=row[n];
+      p[1]=a[1]+(b[1]-a[1])*(a[2]-p[2])/(a[2]-b[2]||1);
+      p[0]=x;
+     }
+     return p;
+    };
+    const corners=[edge(j-1,-1,0),edge(j,-1,0),edge(j,1,0),edge(j-1,1,0)];
+    quad(i?light:tail,...(x*sign>0?corners:corners.reverse()));
+    for(const side of [-1,1])quad(trim,edge(j-1,side,0),edge(j,side,0),edge(j,side,1.15),edge(j-1,side,1.15));
+   }
    panel(trim,0,.55,row[11][2]+4,z-20);
   }
  }
  return [body,glass,trim,light,tail];
 }
-export function sketchPreview(original,binary,profile,values,mode,glazing){
+export function sketchPreview(original,binary,profile,values,mode,glazing,lamps){
  const doc=structuredClone(original);delete doc.animations;
  const root=doc.nodes[0];
  root.children=mode==='shell'?[]:root.children.filter(i=>!doc.nodes[i].name?.startsWith('Formula_'));
  const colors=[[.025,.22,.82],[.014,.032,.062],[.018,.021,.03],[.85,.96,1],[.94,.015,.025]];
- const parts=surfaces(profile,values,glazing);
+ const parts=surfaces(profile,values,glazing,lamps);
  let offset=(binary.length+3)&~3;
  const bytes=new Uint8Array(offset+parts.reduce((n,p)=>n+p.length*4,0));bytes.set(binary);
  parts.forEach((p,i)=>{
@@ -222,7 +254,7 @@ export function sketchPreview(original,binary,profile,values,mode,glazing){
   const array=new Float32Array(p);bytes.set(new Uint8Array(array.buffer),offset);
   const bufferView=doc.bufferViews.push({buffer:0,byteOffset:offset,byteLength:array.byteLength,target:34962})-1;
   const POSITION=doc.accessors.push({bufferView,componentType:5126,count:p.length/3,type:'VEC3',min,max})-1;
-  const material=doc.materials.push({doubleSided:true,pbrMetallicRoughness:{baseColorFactor:[...colors[i],1],metallicFactor:.19,roughnessFactor:.35}})-1;
+  const material=doc.materials.push({doubleSided:i<3,pbrMetallicRoughness:{baseColorFactor:[...colors[i],1],metallicFactor:.19,roughnessFactor:.35}})-1;
   const mesh=doc.meshes.push({primitives:[{attributes:{POSITION},material}]})-1;
   root.children.push(doc.nodes.push({name:'Sketch_'+i,mesh})-1);
   offset+=array.byteLength;
