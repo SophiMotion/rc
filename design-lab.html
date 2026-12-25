@@ -41,12 +41,12 @@
 #hybrid-info{font-size:12px;margin:7px 0 0}
 #print-tools[hidden],#print-tools [hidden]{display:none!important}</style><link rel="stylesheet" href="./i18n.css?v=downloads-1">
 <script defer src="./i18n-copy.js?v=downloads-1"></script>
-<script defer src="./i18n.js?v=round-78"></script>
-</head>
+<script defer src="./i18n.js?v=trace-79"></script>
+<style>#trace-result>div{display:flex;justify-content:space-between;padding:4px 0;font-size:13px;border-bottom:1px solid #394351}#trace-result strong{color:#a3c6ff}</style></head>
 <body><main><aside><a id="back" href="./#cybertruck">← Back to car</a><h1>Cybertruck design lab</h1><div class="eyebrow">Live proportions · prototype</div><p id="intro">Adjust the exterior in millimetres. The chassis and wheels stay fixed.</p><label for="car-choice">Design</label><select id="car-choice"><option value="cybertruck">Cybertruck</option><option value="track">Track</option><option value="rally">Rally</option><option value="formula">Formula</option><option value="m3">M3 Coupe · E92</option><option value="sketch">Sketch to 3D</option></select>
 <section id="sketch" hidden inert>
 <div id="references">
-<h2>Sketch views</h2><a style="display:inline-block;margin-top:8px;font-size:14px" href="./design-lab.html?car=m3&amp;v=round-78">Explore M3 Coupe study</a>
+<h2>Sketch views</h2><a style="display:inline-block;margin-top:8px;font-size:14px" href="./design-lab.html?car=m3&amp;v=trace-79">Explore M3 Coupe study</a>
 <p class="hint">Drop an image on a view or click to browse. Images stay on this device.</p>
 <button id="pick-sheet"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg><span><strong>Upload all views</strong><small>Drop 4 images or 1 combined sheet</small></span></button>
 <p class="hint">PNG, JPG, WebP · 12 MB per image</p>
@@ -71,7 +71,7 @@
 </section>
 <section id="print-tools" hidden style="margin:16px 0;padding:14px;background:#192434;border:1px solid #415372;border-radius:12px">
 <label id="print-switch" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="print-mode"> <strong>Build shell for printing</strong></label>
-<p class="hint" id="print-help">Fits the silhouette to a two-piece coupe with standard windows, lights and grilles. Minimum length 354 mm.</p>
+<p class="hint" id="print-help">Closed outlines guide the printable parts. Unclear features use estimates. Minimum length 354 mm.</p><div hidden id="trace-result"></div>
 <button id="inspect-parts" style="width:100%;margin:8px 0" disabled>Explode shell</button>
 <button id="print-zip" style="width:100%;background:#145bdd;font-weight:700" disabled>Download shell STL ZIP</button>
 <p class="hint" id="print-note" role="status"></p>
@@ -92,4 +92,4 @@
 <canvas id="sheet-canvas"></canvas>
 <p class="error" id="sheet-error" role="alert"></p>
 <footer><button id="sheet-reset">Reset crops</button><button id="sheet-close">Cancel</button><button id="sheet-apply">Use four views</button></footer>
-</dialog><script type="module" src="./design-lab.js?v=round-78"></script></body></html>
+</dialog><script type="module" src="./design-lab.js?v=trace-79"></script></body></html>

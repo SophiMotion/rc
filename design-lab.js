@@ -1,14 +1,14 @@
 import {anchoredPreview} from './design-lab-anchors.mjs?v=fit-66';
 import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=halo-56';
-import {editor} from './sketch-input.mjs?v=76';
-import {sketchPreview} from './sketch-shell.mjs?v=78';
+import {editor} from './sketch-input.mjs?v=79';
+import {sketchPreview} from './sketch-shell.mjs?v=79';
 designs.sketch={label:'Sketch',file:designs.formula.file,prefix:'Formula_',limits:[[342,430],[194,222],[88,148]]};
-designs.m3={label:'M3 Coupe',file:designs.formula.file,prefix:'Formula_',limits:[[358,408],[200,220],[104,120]]};
+designs.m3={label:'M3 Coupe',file:designs.formula.file,prefix:'Formula_',limits:[[382,408],[200,220],[112,120]]};
 const requested=new URLSearchParams(location.search).get('car'),key=Object.hasOwn(designs,requested)?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=round-78&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=trace-79&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
 const downloads={formula:'Formula_Exterior_Only.zip?v=halo-56',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
@@ -76,6 +76,7 @@ inspect.onclick=()=>{if(built){exploded=!exploded;renderSolid()}};
 
 const printing=()=>study||(sketch&&printSwitch.checked);
 function invalidate(){
+ if(sketch)document.querySelector('#trace-result').hidden=true;
  ++buildId;
  worker?.terminate();worker=null;built=false;
  if(packageURL)URL.revokeObjectURL(packageURL);
@@ -99,7 +100,7 @@ function generate(){
   status.textContent='Previous preview retained.';
  };
  try{
-  worker=new Worker(new URL('./solid/worker.mjs?v=78',import.meta.url),{type:'module'});
+  worker=new Worker(new URL('./solid/worker.mjs?v=79',import.meta.url),{type:'module'});
   worker.onerror=fail;
   worker.onmessage=({data})=>{
    if(token!==buildId)return;
@@ -109,11 +110,28 @@ function generate(){
     solidData=data;renderSolid();built=true;inspect.disabled=false;
     packageURL=URL.createObjectURL(new Blob([data.zip],{type:'application/zip'}));
     download.disabled=false;
+    if(sketch){
+     const matched=new Set(data.matched);
+     const labels=[['windows','Side windows'],['windshield','Windshield'],['back','Rear window'],['head','Headlights'],['tail','Taillights'],['upper','Upper grille'],['lower','Lower grille']];
+     if(profile.views.repaired)matched.delete('windows');if(matched.has('split'))matched.add('upper');
+     const list=document.querySelector('#trace-result');
+     list.hidden=false;
+     list.replaceChildren(...labels.map(([key,label])=>{
+      const row=document.createElement('div'),title=document.createElement('span'),value=document.createElement('strong');
+      title.textContent=label;value.textContent=matched.has(key)?'Traced':'Estimated';
+      row.append(title,value);return row;
+     }));
+    }
     note.textContent='Prototype · Verify clearances and supports in your slicer.';
    }catch(e){fail(e)}
   };
   const top=profile?.views?.top;
-  worker.postMessage({values:dims,profile:sketch?(left?[...profile].reverse():[...profile]):null,plan:top?.profile,flip:top?.flip});
+  const ref=sketch&&profile.details?{
+   front:profile.views.front,rear:profile.views.rear,top,
+   glass:profile.hasSide?(left?profile.glazing?.map(([u,a,b,id])=>[1-u,a,b,id]).reverse():profile.glazing):null,
+   lamps:left?[...profile.lamps].reverse():profile.lamps
+  }:null;
+  worker.postMessage({values:dims,ref,profile:sketch?(left?[...profile].reverse():[...profile]):null,plan:top?.profile,flip:top?.flip});
  }catch(e){fail(e)}
 }
 download.onclick=()=>{
@@ -146,7 +164,7 @@ try{
  if(key==='cybertruck'){const pr=await fetch('./assets/cybertruck-adjusted-411-206-129-full.glb?v=lamp-corners-32');if(pr.ok){preset=readGlb(await pr.arrayBuffer());preset.measure=measureExterior(preset.document,'Cybertruck_');}}
  const response=await fetch('./assets/'+design.file);if(!response.ok)throw Error('Model download failed');
  const parsed=readGlb(await response.arrayBuffer());original=parsed.document;binary=parsed.binary;
- measure=measureExterior(original,design.prefix);if(study)measure.base=[358,200,104];if(sketch){
+ measure=measureExterior(original,design.prefix);if(study)measure.base=[382,200,112];if(sketch){
   orient(true,352,88);
   const views={front:'90deg 90deg 105%',rear:'270deg 90deg 105%',top:'180deg 0deg 105%'};
   document.querySelectorAll('[data-view]').forEach((b,i)=>{

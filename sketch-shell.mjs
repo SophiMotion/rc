@@ -333,7 +333,7 @@ export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,
  const doc=structuredClone(original);delete doc.animations;
  const root=doc.nodes[0];
  root.children=mode==='shell'?[]:root.children.filter(i=>!doc.nodes[i].name?.startsWith('Formula_'));
- const colors=[[.025,.22,.82],[.014,.032,.062],[.018,.021,.03],[.85,.96,1],[.68,.74,.82]];
+ const colors=[[.025,.22,.82],[.014,.032,.062],[.018,.021,.03],[.85,.96,1],[.93,.009,.014]];
  const study=views?.study;
  if(!study&&views?.details)colors.push([.065,.09,.14],[.38,.46,.56]);
  if(study)colors.push([.063,.084,.12],[.02,.027,.042],[.13,.18,.25]);

@@ -13,7 +13,16 @@ Chassis fit estimated from the silhouette.|已按轮廓估算底盘适配尺寸�
 Explode shell|分解车壳|シェルを分解|셸 분해
 Assemble shell|组装车壳|シェルを組み立て|셸 조립
 Build shell for printing|生成打印车壳|印刷用シェルを生成|출력용 셸 만들기
-Fits the silhouette to a two-piece coupe with standard windows, lights and grilles. Minimum length 354 mm.|根据轮廓生成两段式跑车，配标准车窗、灯和格栅。最短 354 mm。|輪郭に合わせて標準の窓、ライト、グリル付きの2分割クーペを生成します。最短354 mm。|윤곽을 표준 창문, 램프, 그릴이 있는 분할 쿠페에 맞춥니다. 최소 길이 354 mm.
+Closed outlines guide the printable parts. Unclear features use estimates. Minimum length 354 mm.|根据闭合轮廓生成打印件，模糊部分采用估算。最短 354 mm。|閉じた輪郭から印刷部品を生成し、不明な部分は推定します。最短354 mm。|닫힌 윤곽선을 따라 부품을 만들고 불분명한 부분은 추정합니다. 최소 길이 354 mm.
+Side windows|侧窗|サイドウィンドウ|측면 창
+Windshield|前挡风玻璃|フロントガラス|앞유리
+Rear window|后窗|リアガラス|뒷유리
+Headlights|前灯|ヘッドライト|전조등
+Taillights|尾灯|テールライト|후미등
+Upper grille|上格栅|上部グリル|상단 그릴
+Lower grille|下格栅|下部グリル|하단 그릴
+Traced|已识别|検出済み|감지됨
+Estimated|估算|推定|추정
 Download shell STL ZIP|下载车壳 STL ZIP|シェル STL ZIP をダウンロード|셸 STL ZIP 다운로드
 Building solid parts…|正在生成实体零件…|ソリッド部品を生成中…|솔리드 부품 생성 중…
 Could not build this shell. Adjust the profile or dimensions.|无法生成车壳，请调整轮廓或尺寸。|シェルを生成できません。輪郭か寸法を調整してください。|셸을 생성할 수 없습니다. 윤곽이나 치수를 조정하세요.

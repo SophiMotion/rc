@@ -1,3 +1,4 @@
+import {traceParts} from './trace.mjs?v=79';
 // SophiRC shell prototype. Coordinates in mm, positive X towards the nose.
 // Build in a dedicated worker so the WASM heap is released after each build.
 import init from './manifold.js';
@@ -24,7 +25,7 @@ function stl(points){
  }
  return data;
 }
-export async function build({values,profile,plan,flip,audit=true}){
+export async function build({values,profile,plan,flip,ref,sections,audit=true}){
  const m=await init();m.setup();
  const {Manifold:M,CrossSection:C,Mesh}=m;
  const [L,W,H]=values;
@@ -99,7 +100,9 @@ export async function build({values,profile,plan,flip,audit=true}){
   return Math.min(H,Math.max(raw,rack));
  };
  // Ruled transverse sections with a rolled shoulder and a hollow underside.
- const stations=Array.from({length:97},(_,i)=>end*(i/48-1));
+ const traces=traceParts(ref,L,W,H,crown);
+ const count=sections??(ref?.glass?.length?49:48);
+ const stations=Array.from({length:2*count+1},(_,i)=>end*(i/count-1));
  const outerWidth=x=>{
   const arch=Math.min(Math.abs(x-103),Math.abs(x+106.4));
   const waist=5*(1-ease((76-Math.abs(x))/65));
@@ -118,7 +121,10 @@ export async function build({values,profile,plan,flip,audit=true}){
    const z=rise-inset*(1+.21*cab);
    const shoulder=sample([[-end,51],[-160,57],[-106,63],[-55,61],[0,59],[60,58],[102,62],[135,59],[end,46]],x);
    const belt=Math.min(rise-9,shoulder)-inset*.45;
-   const rail=y-8-23*clip((rise-shoulder-9)/34,0,1)-inset*.55;
+   const view=x>0?ref?.front:ref?.rear;
+   const ratio=view?.profile?.[Math.round(100*clip(rise/H*.91,0,1))];
+   const slope=ratio?clip((1-ratio)*W/2,15,26):23;
+   const rail=y-8-slope*clip((rise-shoulder-9)/34,0,1)-inset*.55;
    const edge=y-inset;
    const half=[[edge-3,inset?-8:0],[edge-2,6],[edge-1.9,belt*.55],[edge,belt-3],[edge-1,belt-1],
     [edge-4,belt],[edge-7,belt+1],[rail+3,z-5],[rail+1,z-3],[rail-3,z-1.8],[rail*.55,z-.5]];
@@ -161,10 +167,16 @@ export async function build({values,profile,plan,flip,audit=true}){
   else{shell=shell.subtract(cut);add(name,solid,1)}
  }
  const low=Math.min(66,H-19),roof=H-7;
+ if(traces.windows){
+  const [quarter,door]=traces.windows;
+  pane('Glass/Door',poly(door||quarter,2),true);
+  if(door)pane('Glass/Quarter',poly(quarter,2),true);
+ }else{
  pane('Glass/Door',poly([[-22,low], [49,low-3],[48,Math.min(73,H-16)],[14,roof-5],[-5,roof-1],[-22,roof]],2.4),true);
  pane('Glass/Quarter',poly([[-92,low+3],[-64,roof-5],[-49,roof-1],[-28,roof],[-28,low],[-74,low+1]],2.4),true);
- pane('Glass/Windshield',poly([[15,-48],[15,48],[54,55],[60,41],[60,-41],[54,-55]],4));
- pane('Glass/Rear',poly([[-104,-55],[-104,55],[-68,50],[-68,-50]],4));
+ }
+ pane('Glass/Windshield',poly(traces.windshield||[[15,-48],[15,48],[54,55],[60,41],[60,-41],[54,-55]],4));
+ pane('Glass/Rear',poly(traces.back||[[-104,-55],[-104,55],[-68,50],[-68,-50]],4));
 
  // Local insert coordinates are transverse, vertical, outward depth.
  const at=(s,dir)=>s.rotate([90,0,90]).translate([end,0,0]).scale([dir,1,1]);
@@ -190,9 +202,20 @@ export async function build({values,profile,plan,flip,audit=true}){
   const part=at(grille,dir);
   if(both)pair(name,part,2);else add(name,part,2);
  }
- vent('Grilles/Kidney',poly([[3.2,45],[8,29],[25,29],[30,41],[28,46],[6,47]],3),1,true);
- vent('Grilles/Center',poly([[-49,22],[-43,6],[43,6],[49,22]],2.8),1,false,false);
+ if(traces.upper)vent('Grilles/Upper',poly(traces.upper,2),1,false,false);
+ else vent('Grilles/Kidney',poly(traces.split||[[3.2,45],[8,29],[25,29],[30,41],[28,46],[6,47]],3),1,true);
+ vent('Grilles/Center',poly(traces.lower||[[-49,22],[-43,6],[43,6],[49,22]],2.8),1,false,false);
  vent('Grilles/Corner',poly([[53,21],[58,7],[74,9],[77,25],[57,24]],2.3),1,false);
+ // The measured housing defines the aperture, glue lip and inset lens.
+ function tracedLamp(name,outline,dir){
+  const path=poly(outline,2.1),lens=path.offset(-2.2,'Round');
+  const rim=insert(path,dir).subtract(slab(lens.offset(.25),-6,3));
+  const glass=slab(lens,-5.85,.8).add(slab(lens.offset(1.65),-7.6,-5.68));
+  pair('Lights/'+name,at(rim,dir),2);
+  pair('Lights/'+(dir>0?'Front':'Rear')+' lens',at(glass,dir),dir>0?3:4);
+ }
+ if(traces.head)tracedLamp('Headlight',traces.head,1);
+ else{
  const light=poly([[35,44],[39,31],[59,31],[72,34],[78,45],[75,49],[50,48]],2.6);
  let cup=insert(light,1).subtract(slab(light.offset(-1.8),-1.65,3));
  for(const y of [46,61.5]){
@@ -203,12 +226,16 @@ export async function build({values,profile,plan,flip,audit=true}){
   pair(y===46?'Lights/Inner lens':'Lights/Outer lens',projector,3);
  }
  pair('Lights/Headlight',at(cup,1),2);
+ }
+ if(traces.tail)tracedLamp('Taillight',traces.tail,-1);
+ else{
  const rear=poly([[29,49],[30,38],[44,33],[71,33],[77,39],[76,50],[54,51]],2.7);
  const blade=poly([[34,46],[72,46],[70,38],[47,38],[43,41],[67,41],[68,43],[34,43]],1);
  const housing=insert(rear,-1).subtract(slab(rear.offset(-2),-.95,3)).subtract(slab(blade.offset(.25),-6,2));
  const tail=slab(blade,-5.8,1.1).add(slab(blade.offset(1.8),-7.4,-5.6));
  pair('Lights/Taillight',at(housing,-1),2);
  pair('Lights/Rear lens',at(tail,-1),4);
+ }
  const plate=poly([[-24,39],[-20,25],[20,25],[24,39]],2.8);
  add('Bumpers/Plate pocket',at(insert(plate,-1,false).subtract(slab(plate.offset(-2.4),-2,3)),-1),5);
  const apron=poly([[-71,5],[-68,14],[-39,18],[39,18],[68,14],[71,5]],2);
@@ -224,8 +251,8 @@ export async function build({values,profile,plan,flip,audit=true}){
  shell=shell.add(handle).add(mirror(handle));
  const socket=box(38.75,W/2-16,49.75,6.5,23,4.5);
  shell=shell.subtract(socket).subtract(mirror(socket));
- const foot=box(39,W/2-12,50,6,16,4);
- const pod=M.hull([[42,2,55,4],[44,8,56,3.6],[40,8,56,3.4]].map(([x,y,z,r])=>M.sphere(r,24).translate([x,W/2+y,z])));
+ const foot=box(39,W/2-12,50,6,ref?19:16,4);
+ const pod=M.hull([[42,2,55,4],[44,8,56,3.6],[40,8,56,3.4]].map(([x,y,z,r])=>M.sphere(r,24).translate([x,W/2+y+(ref?3:0),z])));
  pair('Trim/Mirror',foot.add(pod),2);
  const [front,rearBody]=shell.splitByPlane([1,0,0],0);
  add('Body/Front',front,0);add('Body/Rear',rearBody,0);
@@ -238,7 +265,7 @@ export async function build({values,profile,plan,flip,audit=true}){
   if(vol>.001)throw Error('Overlap '+a.name+' / '+b.name);
  }
  files['Assembly.txt']=strToU8(['SophiRC | Prototype shell in mm | '+values.join(' x '),
-  'Print one of each STL. Keep the curved inner and outer lenses on their labeled sides.',
+  'Print one of each STL. Use red for rear lenses and white for front lenses. Keep L and R on their marked sides.',
   'Check the fit on your chassis before bonding. Orient and support each part in your slicer.',
   'Test the two body halves on the four posts. Align and bond the center seam.',
   'Fit the window panels from inside. Bond the inner ledges around each opening.',
@@ -248,7 +275,7 @@ export async function build({values,profile,plan,flip,audit=true}){
   'Prototype. Check clearances, material shrinkage and steering before use.'].join('\n'));
  const rack=box(20,-34,2,30,60,72);
  if(parts.some(p=>p.solid.intersect(rack).volume()>.001))throw Error('Camera clearance');
- return {zip:zipSync(files,{level:1}),offsets:groups.map(list=>list.map(({points,delta})=>[points.length,...delta])),parts:groups.map(list=>{
+ return {matched:Object.keys(traces).filter(k=>traces[k]&&(k!=='split'||!traces.upper)),zip:zipSync(files,{level:1}),offsets:groups.map(list=>list.map(({points,delta})=>[points.length,...delta])),parts:groups.map(list=>{
   const out=new Float32Array(list.reduce((n,p)=>n+p.points.length,0));
   let start=0;for(const {points:p} of list){out.set(p,start);start+=p.length}
   return out;

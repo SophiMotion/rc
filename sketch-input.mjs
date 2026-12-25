@@ -61,7 +61,7 @@ export function editor(update,orient,showView){
   orient(left,l,h,w);
   el('size-source').textContent=side?.axles?'Scaled to the 209.4 mm chassis wheelbase.':'Chassis fit estimated from the silhouette.';
  }
- detail.onchange=()=>{profile.details=detail.checked&&!!(side||profile.views.top||profile.views.front||profile.views.rear);change()};
+ detail.onchange=()=>{el("print-mode").checked=detail.checked;profile.details=detail.checked&&!!(side||profile.views.top||profile.views.front||profile.views.rear);change()};
  profile.details=false;
  let ink,corners,version=0,analysisTimer;
  function analyze(){
@@ -103,10 +103,10 @@ export function editor(update,orient,showView){
  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))edit(e)};
  el('flip').onclick=()=>{left=!left;orient(left);analyze();change()};
  function restoreSide(){
-  left=true;side=null;profile.glazing=sampleGlass;profile.lamps=[];
+  left=true;profile.hasSide=false;side=null;profile.glazing=sampleGlass;profile.lamps=[];
   profile.splice(0,65,...initial);ink=null;analyze();
  }
- el('example').onclick=()=>{
+ el('example').onclick=()=>{el('print-mode').checked=false;
   for(const reset of resets)reset();
   el('reset').click();el('sketch-error').textContent='';change();
  };
@@ -217,9 +217,10 @@ export function editor(update,orient,showView){
   const pick=card.firstElementChild,thumb=card.querySelector('canvas'),clear=card.lastElementChild;
   handlers[kind]=(result,source)=>{
    if(kind==='side'){
-    left=result.left;side=result;
+    profile.hasSide=true;left=result.left;side=result;
     profile.glazing=result.glazing;profile.lamps=result.lamps;profile.splice(0,65,...result.profile);ink=result.ink;corners=result.corners;
    }else profile.views[kind]=result;
+   el('print-mode').checked=detail.checked;
    resize();
    analyze();
    thumb.width=source.width;thumb.height=source.height;
