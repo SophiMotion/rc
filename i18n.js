@@ -5,6 +5,10 @@
   const dictionary = new Map();
   const add = (en, zh, ja, ko) => dictionary.set(en, [en, zh, ja, ko]);
   const rows = `
+Automatic cropping works best with space between drawings.|各视图之间留白可提高自动裁剪的准确度。|図と図の間に余白があると自動切り抜きがより正確になります。|도면 사이에 여백을 두면 자동 자르기가 더 정확해집니다.
+Four drawings found. Check the labels, especially front and rear.|已识别四幅图。请核对标签，尤其是前视图和后视图。|4つの図を検出しました。特に前後のラベルを確認してください。|도면 4개를 찾았습니다. 특히 앞뒤 표시를 확인하세요.
+Could not separate four drawings. Select each view and drag around it.|无法自动分离四幅图。请依次选择视角并拖动框选。|4つの図を分離できませんでした。各方向を選び、ドラッグして範囲を指定してください。|도면 4개를 분리하지 못했습니다. 각 방향을 선택하고 드래그해 영역을 지정하세요.
+Select a view, then tap a drawing to swap labels or drag to redraw its crop.|选择视角后，点按图形互换标签，或拖动重新框选。|方向を選んでから、図をタップしてラベルを交換するか、ドラッグして範囲を変更します。|방향을 선택한 뒤 그림을 눌러 표시를 바꾸거나 드래그해 영역을 다시 지정하세요.
 Upload combined views|上传四视图合图|4面図をアップロード|통합 도면 업로드
 Combined views|四视图合图|4面図|통합 도면
 Select a view, then drag over its drawing to replace the crop. Leave a small margin around each car.|选择视角，再拖动框选对应图形。请在车身四周留少量空白。|方向を選び、図をドラッグして範囲を指定します。車の周囲に少し余白を残してください。|방향을 선택한 뒤 그림 위를 드래그해 영역을 지정하세요. 차 주위에 여백을 조금 남겨 주세요.

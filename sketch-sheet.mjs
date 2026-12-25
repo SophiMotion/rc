@@ -1,10 +1,12 @@
+import {detectSheet} from './sketch-detect.mjs?v=66';
 // The scaled bitmap is display-only. Trace each crop from the original pixels.
 export function sheetEditor(readImage,traceCrop,commit){
  const el=id=>document.getElementById(id);
  const dialog=el('sheet'),canvas=el('sheet-canvas'),ctx=canvas.getContext('2d');
  const tabs=[...dialog.querySelectorAll('[data-kind]')],error=el('sheet-error');
- let image,boxes,selected,start;
+ let image,boxes,selected,start,detected;
  function draw(){
+  ctx.fillStyle="white";ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.drawImage(image,0,0,canvas.width,canvas.height);
   const unit=Math.max(1,canvas.width/canvas.clientWidth);
   for(const i of [0,1,2,3].filter(i=>i!==selected).concat(selected)){
@@ -27,7 +29,7 @@ export function sheetEditor(readImage,traceCrop,commit){
  }
  function reset(){
   const w=canvas.width/2,h=canvas.height/2;
-  boxes=[[0,0,w,h],[w,0,w,h],[0,h,w,h],[w,h,w,h]];
+  boxes=detected.boxes?.map(b=>b.slice())??[[0,0,w,h],[w,0,w,h],[0,h,w,h],[w,h,w,h]];
   error.textContent='';select(0);
  }
  tabs.forEach((tab,i)=>tab.onclick=()=>select(i));
@@ -42,6 +44,10 @@ export function sheetEditor(readImage,traceCrop,commit){
    image=await readImage(file);
    const scale=1800/Math.max(image.width,image.height);
    canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);
+   ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
+   ctx.drawImage(image,0,0,canvas.width,canvas.height);
+   detected=detectSheet(ctx.getImageData(0,0,canvas.width,canvas.height));
+   el('sheet-detection').textContent=detected.boxes?'Four drawings found. Check the labels, especially front and rear.':'Could not separate four drawings. Select each view and drag around it.';
    dialog.showModal();reset();
   }catch{
    el('sketch-error').textContent='Use a PNG, JPG or WebP up to 12 MB.';
@@ -61,13 +67,24 @@ export function sheetEditor(readImage,traceCrop,commit){
   if(Math.min(w,h)<6)return;
   boxes[selected]=[Math.min(a,x),Math.min(b,y),w,h];error.textContent='';draw();
  };
- canvas.onpointerup=e=>{canvas.onpointermove(e);start=null};
+ canvas.onpointerup=e=>{
+  if(!start||!canvas.hasPointerCapture(e.pointerId))return;
+  const [x,y]=point(e);
+  if(Math.hypot(x-start[0],y-start[1])<6){
+   const other=boxes.findIndex(([a,b,w,h])=>x>=a&&x<a+w&&y>=b&&y<b+h);
+   if(other>=0&&other!==selected){
+    [boxes[selected],boxes[other]]=[boxes[other],boxes[selected]];
+    error.textContent='';draw();
+   }
+  }else canvas.onpointermove(e);
+  start=null;
+ };
  canvas.onpointercancel=()=>{start=null};
  el('sheet-apply').onclick=()=>{
   const results=[];
   for(const [i,tab] of tabs.entries()){
    const crop=boxes[i].map((v,k)=>v*(k%2?image.height/canvas.height:image.width/canvas.width));
-   try{results.push(traceCrop(tab.dataset.kind,image,crop))}
+   try{results.push(traceCrop(tab.dataset.kind,image,crop,detected.dark))}
    catch{select(i);error.textContent='Redraw the highlighted crop around one complete car on a light background.';return}
   }
   commit(results);dialog.close();

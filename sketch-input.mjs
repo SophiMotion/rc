@@ -1,4 +1,4 @@
-import {sheetEditor} from './sketch-sheet.mjs?v=65';
+import {sheetEditor} from './sketch-sheet.mjs?v=66';
 import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=65';
 import {traceView} from './sketch-views.mjs?v=65';
 export function editor(update,orient,showView){
@@ -66,12 +66,21 @@ export function editor(update,orient,showView){
   if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024)throw Error();
   return createImageBitmap(file);
  }
- function traceCrop(kind,img,[x,y,w,h]){
+ function traceCrop(kind,img,[x,y,w,h],dark=false){
   const work=document.createElement('canvas'),scale=900/Math.max(w,h);
   work.width=Math.round(w*scale);work.height=Math.round(h*scale);
   const c=work.getContext('2d');c.fillStyle='white';c.fillRect(0,0,work.width,work.height);
   c.drawImage(img,x,y,w,h,0,0,work.width,work.height);
   const data=c.getImageData(0,0,work.width,work.height);
+  if(dark){
+   // Trace pale blueprint lines as dark ink, retaining colored lamp marks.
+   const pixels=data.data;
+   for(let i=0;i<pixels.length;i+=4){
+    const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+    if(r>120&&r>b*1.5&&r>g*.9)continue;
+    pixels[i]=pixels[i+1]=pixels[i+2]=255-Math.round(.3*r+.59*g+.11*b);
+   }
+  }
   return {kind,result:kind==='side'?trace(data):traceView(data,kind),work};
  }
  function bind(input,button,kind,apply){
