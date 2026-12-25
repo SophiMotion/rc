@@ -1,7 +1,8 @@
-import {cornerInk,fittedBody,panelNormals} from './sketch-body.mjs?v=70';
-import {cabinInk,refine} from './sketch-hybrid.mjs?v=70';
-import {applyViews,drawFace,sampleAt} from './sketch-views.mjs?v=70';
-import {detectLamps,defaults,lampGeometry,paint} from './sketch-lamps.mjs?v=62';
+import {features,screenSpan} from './sketch-features.mjs?v=71';
+import {cornerInk,fittedBody,panelNormals} from './sketch-body.mjs?v=71';
+import {cabinInk,refine} from './sketch-hybrid.mjs?v=71';
+import {applyViews,drawFace,sampleAt} from './sketch-views.mjs?v=71';
+import {detectLamps,lampGeometry,paint} from './sketch-lamps.mjs?v=71';
 // Concept surfaces in chassis coordinates (mm). X points toward the nose.
 export const sample=[.58,.69,.73,.74,.75,.75,.75,.76,.79,.84,.91,.98,1,1,.999,.99,.976,.95,.91,.86,.81,.76,.72,.68,.64];
 const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
@@ -117,21 +118,30 @@ export function trace({data,width:w,height:h}){
  const left=high.length>0&&(high[0]+high.at(-1))/2>34;
  const ratio=(base-roof)/(end-start);
  const length=ratio<.27?352:380;
- const glazing=traceGlass(gray,w,start,end,roof,base,ink,paper);
+ const outlined=features(data,gray,w,start,end,roof,base,limit,'side').glass;
+ const shaded=traceGlass(gray,w,start,end,roof,base,ink,paper);
+ // A narrow enclosed glint on a shaded window is not the full pane.
+ const area=p=>p?.reduce((v,[x,t,b,id],i)=>i&&id===p[i-1][3]?v+(x-p[i-1][0])*(t-b):v,0)??0;
+ const glazing=area(shaded)>area(outlined)*1.45?shaded:outlined;
  const lamps=detectLamps(data,w,start,end,roof,base);
  const corners=['left','right'].map(k=>cornerInk(gray,w,start,end,roof,base,limit,k));
+ for(const [i,region] of corners.entries()){
+  const line=region.candidates.find(c=>c[0][0]<.49&&c.at(-1)[0]<.9&&c.every(([,a,b])=>a>.14&&b-a<.38));
+  if(!lamps[i]&&line)lamps[i]={vertical:false,red:false,lines:line.map(([u,b,t])=>[.18*u,.30+.48*b,.30+.48*t])};
+ }
  return {corners,ink:cabinInk(gray,w,start,end,roof,base,limit),profile,left,lamps,length,height:clamp(Math.round(length*ratio-10),88,148),glazing};
 }
 function sectionsFor(profile,[length,width,height],glazing,lamps,views,fixed){
  length-=.5; // Reserve 0.25 mm for the light and grille faces at either end.
  const xs=new Set(Array.from({length:161},(_,i)=>length*(i/160-.5)));
- const pane=glazing?.map(([u,top,bottom])=>[(u-.5)*length,top*height,bottom*height]);
+ const pane=glazing?.map(([u,top,bottom,id])=>[(u-.5)*length,top*height,bottom*height,id]);
  if(pane)for(const [x] of pane)xs.add(x);
  function edges(x){
   if(!pane||x<pane[0][0]||x>pane.at(-1)[0])return null;
   const i=Math.max(1,pane.findIndex(p=>p[0]>=x)),a=pane[i-1],b=pane[i];
+  if(a[3]!==b[3]&&x<b[0])return null;
   const t=(x-a[0])/(b[0]-a[0]);
-  return [a[1]+t*(b[1]-a[1]),a[2]+t*(b[2]-a[2])];
+  return [a[1]+t*(b[1]-a[1]),a[2]+t*(b[2]-a[2]),b[3]];
  }
  for(const sign of [-1,1]){
   for(let i=0;i<=24;i++)xs.add(sign*159+4*Math.cos(i*Math.PI/24));
@@ -205,25 +215,12 @@ export function surfaces(profile,values,glazing,lamps=[],views,base=values){
    s.roof=clamp(s.roof+y-s.y,40,y-10);s.y=y;
   }
  }
- const hybrid=views?.cabin?refine(sections,views.cabin,length,height,glazing):null;
- const ends=[-1,1].map((dir,i)=>{
-  const marks=views?.[i?'front':'rear']?.lamps;
-  // Explicit face lamps replace the estimated corner strips. Keep actual
-  // side markings, even if the drawing shows separate side indicators.
-  if(marks&&!lamps[i])return {patches:[]};
-  const fallback=views?.body&&i?{...defaults[0],red:false}:defaults[1-i];
-  return lampGeometry(lamps[i]??fallback,dir,length,height,sections,trim,light,tail,!marks||marks.at(-1)[0]>=.96);
- });
- // Keep glazing continuous even when the pencil line has small ripples.
- const panes=hybrid??new Set();
- if(!hybrid)for(const direction of [-1,1]){
-  const span=sections.filter(s=>s.x*direction>0&&s.lift>6&&Math.abs(s.x)<(height<101?105:151));
-  if(span.length<3)continue;
-  const edge=direction>0?span.at(-1):span[0];
-  const top=Math.max(...span.map(s=>s.z));
-  for(const s of span){
-   if(Math.abs(edge.x-s.x)<53&&s.z<top-(height<101?2:5))panes.add(s);
-  }
+ if(views?.cabin)refine(sections,views.cabin,length,height,glazing);
+ const ends=[-1,1].map((dir,i)=>lamps[i]
+  ?lampGeometry(lamps[i],dir,length,height,sections,trim,light,tail,false):{patches:[]});
+ for(const s of sections){
+  s.screen=screenSpan(s,views,length,height,width);
+  if(s.edge)s.belt=Math.max(s.floor+3,Math.min(s.belt,s.edge[1]-1.5));
  }
  for(const sign of [-1,1]){
   function section({x,y,z,roof,belt,lift,floor,gap,edge,rim,skirt=0,shoulder=0}){
@@ -241,8 +238,18 @@ export function surfaces(profile,values,glazing,lamps=[],views,base=values){
    for(let k=0;k<a.length-1;k++){
     if(k===1&&(s.gap||prev.gap))continue;
     let dst=body;
-    if(k===5&&((hybrid||glazing)?s.edge&&prev.edge:s.lift>5&&Math.abs(s.x)<length*.18))dst=glass;
-    if(k<3&&panes.has(s))dst=glass;
+    if(k===5&&s.edge&&prev.edge&&s.edge[2]===prev.edge[2])dst=glass;
+    if(k<3&&s.screen&&prev.screen){
+     const split=(row,span)=>{
+      const y0=sign*row[k][1],y1=sign*row[k+1][1];
+      const edge=sign>0?span[1]:-span[0];
+      return [row[k][0],sign*clamp(edge,y0,y1),row[k][2]];
+     };
+     const p=split(a,prev.screen),q=split(b,s.screen);
+     quad(glass,a[k],b[k],q,p);
+     quad(body,p,q,b[k+1],a[k+1]);
+     continue;
+    }
     if(k===10)dst=trim;
     if(k>=3&&k<10&&Math.abs(s.x)>length*.27){
      const patches=ends[s.x>0?1:0].patches;
@@ -252,43 +259,13 @@ export function surfaces(profile,values,glazing,lamps=[],views,base=values){
    }
   }
   for(const i of [0,rows.length-1]){
-   const row=rows[i],x=row[0][0],z=row[0][2],y=sign*sections[i].y;
-   // Fill the end face in bands with an inset grille and light strips.
+   const row=rows[i],x=row[0][0];
+   // A blank end view stays plain.
    const center=p=>[x,0,p[2]];
    for(let k=3;k<11;k++)quad(k===10?trim:body,center(row[k]),row[k],row[k+1],center(row[k+1]));
-   function panel(dst,lo,hi,b,t){
-    const p=(u,v)=>[x+Math.sign(x)*.25,y*u,v];
-    quad(dst,p(lo,b),p(hi,b),p(hi,t),p(lo,t));
-   }
    const reference=views?.[i?'front':'rear'];
-   if(reference?.lamps){
-    const lip=drawFace(reference.lamps,row,sign,!!i,height,i?light:tail,trim,quad);
-    if(lip>row[11][2]+6)panel(trim,0,.55,row[11][2]+4,Math.min(lip,z-20));
-    continue;
-   }
-   const {face,thickness}=ends[i?1:0];
-   const reach=i?.42:.18;
-   const point=(u,h)=>[x+Math.sign(x)*.25,y*u,h];
-   const tip=point(reach,face-(i?3:1));
-   const inside=point(.68,face-(i?1:0));
-   const pairs=[tip,inside,point(.84,face),point(1,face)];
-   const radius=[.18,thickness*.6,thickness*.55,thickness*.5];
-   for(let j=1;j<pairs.length;j++){
-    const edge=(k,side,pad)=>{
-     const p=[...pairs[k]];p[2]+=side*(radius[k]+pad);
-     if(k===3){
-      const n=Math.max(4,row.findIndex(q=>q[2]<=p[2]));
-      const a=row[n-1],b=row[n];
-      p[1]=a[1]+(b[1]-a[1])*(a[2]-p[2])/(a[2]-b[2]||1);
-      p[0]=x;
-     }
-     return p;
-    };
-    const corners=[edge(j-1,-1,0),edge(j,-1,0),edge(j,1,0),edge(j-1,1,0)];
-    quad(i?light:tail,...(x*sign>0?corners:corners.reverse()));
-    for(const side of [-1,1])quad(trim,edge(j-1,side,0),edge(j,side,0),edge(j,side,1.15),edge(j-1,side,1.15));
-   }
-   panel(trim,0,.55,row[11][2]+4,z-20);
+   const face=reference?.faces?reference.faces[sign===(i?1:-1)?1:0]:reference?.lamps;
+   if(face)drawFace(face,row,sign,!!i,height,i?light:tail,trim,quad);
   }
  }
  return [body,glass,trim,light,tail];
@@ -297,7 +274,7 @@ export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,
  const doc=structuredClone(original);delete doc.animations;
  const root=doc.nodes[0];
  root.children=mode==='shell'?[]:root.children.filter(i=>!doc.nodes[i].name?.startsWith('Formula_'));
- const colors=[[.025,.22,.82],[.014,.032,.062],[.018,.021,.03],[.85,.96,1],[.94,.015,.025]];
+ const colors=[[.025,.22,.82],[.014,.032,.062],[.018,.021,.03],[.85,.96,1],[.68,.74,.82]];
  const parts=surfaces(profile,values,glazing,lamps,views,base);
  let offset=(binary.length+3)&~3;
  const bytes=new Uint8Array(offset+parts.reduce((n,p,i)=>n+p.length*(views?.body&&i<2?8:4),0));bytes.set(binary);

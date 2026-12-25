@@ -60,12 +60,12 @@ export function fittedBody(profile,lamps,views){
  const sides=[...lamps];
  for(const [i,key] of ['rear','front'].entries()){
   const face=lights[key],corner=lights[i?'nose':'tail'];
-  if(face&&fitted[key]&&!fitted[key].lamps){
+  if(face&&fitted[key]&&!fitted[key].faces&&!fitted[key].lamps){
    fitted[key].lamps=face.map(([u,b,t])=>[1-u,.30+.48*b,.30+.48*t]).reverse();
   }
   if(!sides[i]&&corner){
    const lines=corner.map(([u,b,t])=>[.18*u,.30+.48*b,.30+.48*t]);
-   sides[i]={vertical:false,lines,red:!i};
+   sides[i]={vertical:false,lines,red:false};
   }
  }
  return {profile:profiles.side?[...profiles.side].reverse():profile,views:fitted,lamps:sides};
@@ -120,7 +120,8 @@ function matchInk(prediction,candidates){
   },0)/lines.length;
   if(error<score){score=error;selected=lines}
  }
- return (selected||prediction).map(([x,b,t],i,all)=>{
+ if(!selected)return null;
+ return selected.map(([x,b,t],i,all)=>{
   const a=all[i-1]||all[i],c=all[i+1]||all[i];
   return [x,(a[1]+2*b+c[1])/4,(a[2]+2*t+c[2])/4];
  });

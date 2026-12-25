@@ -1,9 +1,8 @@
-import {inferBody} from './sketch-body.mjs?v=70';
-import {cabinPane} from './sketch-hybrid.mjs?v=70';
+import {inferBody} from './sketch-body.mjs?v=71';
 import {batchEditor} from './sketch-batch.mjs?v=68';
 import {sheetEditor} from './sketch-sheet.mjs?v=67';
-import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=70';
-import {traceView} from './sketch-views.mjs?v=70';
+import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=71';
+import {traceView} from './sketch-views.mjs?v=71';
 export function editor(update,orient,showView){
  const el=id=>document.getElementById(id);
  const canvas=el('outline'),ctx=canvas.getContext('2d');
@@ -19,9 +18,13 @@ export function editor(update,orient,showView){
   ctx.strokeStyle='#99ccff';ctx.lineWidth=5;ctx.lineJoin='round';ctx.stroke();
   ctx.lineTo(580,183);ctx.lineTo(20,183);
   ctx.fillStyle='#3679ee55';ctx.fill();
-  const glass=!profile.glazing&&profile.views.cabin?cabinPane(profile.views.cabin).map(([x,t,b])=>[left?x:1-x,t,b]):profile.glazing;
-  if(glass){
-   ctx.save();ctx.clip();ctx.beginPath();
+  const panes=new Map();
+  for(const p of profile.glazing||[]){
+   if(!panes.has(p[3]))panes.set(p[3],[]);
+   panes.get(p[3]).push(p);
+  }
+  for(const glass of panes.values()){
+   ctx.save();ctx.beginPath();
    for(const [u,top] of glass)ctx.lineTo(20+560*u,183-160*top);
    for(const [u,,bottom] of [...glass].reverse())ctx.lineTo(20+560*u,183-160*bottom);
    ctx.closePath();ctx.fillStyle='#101c2f';ctx.fill();
@@ -36,7 +39,7 @@ export function editor(update,orient,showView){
    ctx.beginPath();
    for(const [u,v] of lamp.lines)vertex(u,v);
    for(const [u,,v] of [...lamp.lines].reverse())vertex(u,v);
-   ctx.closePath();ctx.fillStyle=lamp.red?'#ff545a':'#fff5cc';ctx.fill();
+   ctx.closePath();ctx.fillStyle='#e8f1fc';ctx.fill();
   });
   for(const x of [134,466]){
    ctx.beginPath();ctx.arc(x,153,41,0,2*Math.PI);ctx.fillStyle='#141920';ctx.fill();
@@ -50,6 +53,7 @@ export function editor(update,orient,showView){
  el('hybrid-tools').hidden=!local;
  let ink,corners,version=0,analysisTimer;
  function analyze(){
+  if(!ink)profile.glazing=['front','rear','top'].some(k=>profile.views[k])?null:sampleGlass;
   if(!local)return;
   const id=++version;
   clearTimeout(analysisTimer);
@@ -64,7 +68,7 @@ export function editor(update,orient,showView){
     profile.views.body=result;
     if(result.landmarks)profile.views.cabin=result.landmarks;
     const found=Object.values(result.lights).some(Boolean)||profile.lamps.some(Boolean)||profile.views.front?.lamps||profile.views.rear?.lamps;
-    info.textContent=found?'Local model applied. Check the estimated body and lights.':'Local model applied. No clear lamp outlines found. Using sample lights.';
+    info.textContent=found?'Local model applied. Check the traced details.':'Local model applied. No clear lamp outlines found.';
     draw();update();
    }catch{
     if(id===version)info.textContent='Local model unavailable. Using outline tracing.';

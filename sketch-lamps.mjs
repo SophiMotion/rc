@@ -1,10 +1,5 @@
 // Each station is [inward distance, bottom, top] or [height, near, far]
 // as a fraction of the sketch bounds. Cross sections preserve hooked tips.
-export const defaults=[
- {vertical:true,red:true,lines:[[.525,.063,.064],[.539,.029,.059],[.553,.030,.044],[.58,.034,.045],[.62,.043,.051],[.66,.056,.058]]},
- {vertical:false,red:true,lines:[[.012,.668,.676],[.03,.665,.69],[.09,.676,.704],[.14,.683,.713],[.16,.706,.708]]}
-];
-
 export function detectLamps(data,w,start,end,roof,base){
  const span=end-start,h=base-roof;
  return [start,end].map((origin,side)=>{
@@ -112,7 +107,7 @@ export function paint(patches,triangle,dst){
 }
 
 export function lampGeometry(lamp,dir,length,height,sections,trim,light,tail,wrap=true){
- const patches=[],lens=dir<0||lamp.red?tail:light;
+ const patches=[],lens=dir<0?tail:light;
  function patch(dst,points){
   const corners=points.map(([d,z])=>[dir*(length/2-d),z]);
   if(dir>0)corners.reverse();

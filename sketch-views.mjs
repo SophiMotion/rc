@@ -1,4 +1,5 @@
-import {cornerInk} from './sketch-body.mjs?v=70';
+import {features} from './sketch-features.mjs?v=71';
+import {cornerInk} from './sketch-body.mjs?v=71';
 // Orthographic references are registered to the side sketch's bounding box.
 // Keep a symmetric body by measuring the span, not the paper's center line.
 const clamp=(x,a,b)=>Math.min(b,Math.max(x,a));
@@ -58,31 +59,9 @@ export function traceView({data,width:w,height:h},kind){
  const smooth=filled.map((v,i)=>(2*v+(filled[i-1]??v)+(filled[i+1]??v))/4);
  const peak=Math.max(...smooth);
  const profile=smooth.map(n=>clamp(n/peak,plan?.61:.44,1));
- const lamps=plan?null:faceLights(data,w,left,right,top,base);
- return {profile,lamps,corner:plan?null:cornerInk(gray,w,left,right,top,base,limit,'face')};
-}
-
-// Fold the markings from both halves onto a single lamp outline.
-function faceLights(data,w,left,right,top,base){
- const h=base-top,half=(right-left)/2,mid=left+half,bins=Array.from({length:81},()=>[]);
- for(let x=left;x<=right;x++)for(let y=Math.round(top+.21*h);y<base-.14*h;y++){
-  const k=4*(y*w+x),r=data[k],g=data[k+1],b=data[k+2];
-  if(r-Math.max(g,b)>25||Math.min(r,g)-b>50)bins[Math.round(Math.abs(x-mid)*80/half)].push((base-y)/h);
- }
- let best,run;
- bins.forEach((points,i)=>{
-  if(!points.length)return;
-  const lo=Math.min(...points),hi=Math.max(...points);
-  if(hi-lo>.24)return;
-  if(!run||i-80*run.at(-1)[0]>3.01)run=[];
-  run.push([i/80,lo,hi]);
-  if(!best||run.length>best.length)best=run;
- });
- if(!best||best.length<6||best.at(-1)[0]<.43)return null;
- return best.map(([u,lo,hi],i)=>{
-  const near=best.slice(Math.max(0,i-1),i+2);
-  return [u,(lo+median(near.map(p=>p[1])))/2,(hi+median(near.map(p=>p[2])))/2];
- });
+ const {faces,screens}=features(data,gray,w,left,right,top,base,limit,kind);
+ const lamps=faces.find(Boolean)||null;
+ return {profile,lamps,faces,screens,corner:plan?null:cornerInk(gray,w,left,right,top,base,limit,'face')};
 }
 export function applyViews(sections,views,length,width,height){
  if(!views||!Object.keys(views).length)return;
