@@ -12,6 +12,7 @@ Text reader unavailable. Using estimated sizes.|无法读取文字，使用估�
 No clear dimensions found. Using estimated sizes.|未识别到清晰尺寸，使用估算值。|明確な寸法がないため推定値を使用します。|치수를 찾지 못해 추정치를 사용합니다.
 Dimensions detected. Check the values below.|已识别尺寸，请核对下方数值。|寸法を検出しました。下の値をご確認ください。|치수를 감지했습니다. 아래 값을 확인하세요.
 Wheelbase missing. Scale estimated from the drawing.|未找到轴距，根据图纸估算比例。|ホイールベースがないため図面から縮尺を推定しました。|휠베이스가 없어 도면에서 축척을 추정했습니다.
+Window outlines incomplete. Glass estimated from the roof and sill.|车窗轮廓不完整，已根据车顶和窗台估算。|窓の輪郭が不完全なため、屋根と窓下端から推定しました。|창문 윤곽이 불완전해 지붕과 창 하단을 기준으로 추정했습니다.
 Automatic details|自动细节|自動ディテール|자동 디테일
 Trim, mirrors and lamp interiors are estimated from traced shapes.|根据轮廓估算饰条、后视镜和车灯内部结构。|輪郭からトリム、ミラー、ライト内部を推定します。|윤곽에서 트림, 미러, 램프 내부를 추정합니다.
 Drawing dimensions (mm)|图纸尺寸 (mm)|図面寸法 (mm)|도면 치수 (mm)

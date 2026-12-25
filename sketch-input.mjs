@@ -1,10 +1,11 @@
+import {repairCabin,smoothReference} from './sketch-cabin.mjs?v=75';
 import {scanSource,readings} from './sketch-ocr.mjs?v=74';
-import {cleanDrawing} from './sketch-clean.mjs?v=74';
-import {drawingSize} from './sketch-size.mjs?v=73';
+import {cleanDrawing} from './sketch-clean.mjs?v=75';
+import {drawingSize} from './sketch-size.mjs?v=75';
 import {inferBody} from './sketch-body.mjs?v=71';
 import {batchEditor} from './sketch-batch.mjs?v=68';
 import {sheetEditor} from './sketch-sheet.mjs?v=67';
-import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=74';
+import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=75';
 import {traceView} from './sketch-views.mjs?v=73';
 export function editor(update,orient,showView){
  const el=id=>document.getElementById(id);
@@ -123,6 +124,8 @@ export function editor(update,orient,showView){
  let ink,corners,version=0,analysisTimer;
  function analyze(){
   profile.details=detail.checked&&!!(side||profile.views.top||profile.views.front||profile.views.rear);
+  if(side?.repaired)profile.views.repaired=true;else delete profile.views.repaired;
+  el('cabin-note').hidden=!side?.repaired;
   if(!ink)profile.glazing=['front','rear','top'].some(k=>profile.views[k])?null:sampleGlass;
   if(!local)return;
   const id=++version;
@@ -187,6 +190,8 @@ export function editor(update,orient,showView){
   }
   cleanDrawing(data,kind);
   const result=kind==='side'?trace(data):traceView(data,kind);
+  if(kind==='side')repairCabin(result,data,w<260);
+  else if(Math.max(w,h)<300)smoothReference(result,kind);
   result.scan={task:scanSource(img),crop:[x/img.width,y/img.height,w/img.width,h/img.height]};
   return {kind,result,work};
  }

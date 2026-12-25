@@ -8,6 +8,7 @@ export function cleanDrawing({data:p,width:w,height:h},kind){
  }
  function pct(t){let a=w*h*t;for(let i=0;i<256;i++)if((a-=hist[i])<=0)return i;return 255}
  const paper=pct(.8),limit=paper-Math.max(20,(paper-pct(.006))*.29);
+ if(kind==='side'&&elevation(p,gray,w,h,paper))return;
  const queue=new Int32Array(w*h),mask=gray.map(g=>Number(g<limit));
  const parts=[];
  for(let seed=0;seed<mask.length;seed++){
@@ -41,4 +42,33 @@ export function cleanDrawing({data:p,width:w,height:h},kind){
    p[k]=p[k+1]=p[k+2]=255-(paper-gray[j])*1.45;
   }
  }
+}
+// Separate the sustained car drawing from short text bands and long
+// dimension rails, even if ink is too broken to form one component.
+function elevation(p,gray,w,h,paper){
+ const rows=[];
+ for(let y=0;y<h;y++){
+  let count=0;
+  for(let x=0;x<w;x++)if(gray[y*w+x]<paper-23)count++;
+  rows.push(count/w);
+ }
+ let run;
+ const bands=[];
+ for(let y=0;y<h;y++){
+  if(rows[y]<.037||rows[y]>.78)continue;
+  if(!run||y-run.end>Math.max(2,h*.018)){
+   run={start:y,end:y,score:0};bands.push(run);
+  }
+  run.end=y;run.score+=Math.min(.21,rows[y]);
+ }
+ const best=bands.sort((a,b)=>b.score-a.score)[0];
+ if(!best||best.score<.039*h||best.end-best.start<w*.18||best.end-best.start>w*.52)return false;
+ const pad=Math.round(h*.012);
+ for(let j=0;j<gray.length;j++){
+  const y=Math.floor(j/w),k=j*4;
+  if(y<best.start-pad||y>best.end+pad)p[k]=p[k+1]=p[k+2]=255;
+  else if(Math.max(p[k],p[k+1],p[k+2])-Math.min(p[k],p[k+1],p[k+2])<75)
+   p[k]=p[k+1]=p[k+2]=255-Math.max(0,paper-gray[j])*2.8;
+ }
+ return true;
 }

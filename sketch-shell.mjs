@@ -1,4 +1,5 @@
-import {wheelFraction} from './sketch-size.mjs?v=73';
+import {cabinScreens} from './sketch-cabin.mjs?v=75';
+import {wheelFraction} from './sketch-size.mjs?v=75';
 import {sideDetails,endDetails} from './sketch-detail.mjs?v=73';
 import {coupe} from './m3-study.mjs?v=72';
 import {features,fitScreens} from './sketch-features.mjs?v=73';
@@ -211,7 +212,11 @@ function sectionsFor(profile,[length,width,height],glazing,lamps,views,fixed){
 export function surfaces(profile,values,glazing,lamps=[],views,base=values){
  const [size,width,height]=values,length=size-.5;
  const reference=sectionsFor(profile,base,glazing,lamps,views);
- if(views?.body)({profile,lamps,views}=fittedBody(profile,lamps,views));
+ if(views?.body){
+  const fitted=fittedBody(profile,lamps,views);
+  lamps=fitted.lamps;
+  if(!views.repaired){profile=fitted.profile;views=fitted.views}
+ }
  const sections=views?.body||values.some((v,i)=>v!==base[i])?sectionsFor(profile,values,glazing,lamps,views,reference):reference;
  const body=[],glass=[],trim=[],light=[],tail=[],accent=[],steel=[];
  const detailed=views?.details&&(glazing||views.front||views.rear||views.top)&&glazing!==sampleGlass;
@@ -239,7 +244,7 @@ export function surfaces(profile,values,glazing,lamps=[],views,base=values){
    s.roof=clamp(s.roof+y-s.y,40,y-10);s.y=y;
   }
  }
- if(views?.cabin)refine(sections,views.cabin,length,height,glazing);
+ if(views?.cabin&&!views.repaired)refine(sections,views.cabin,length,height,glazing);
  const ends=[-1,1].map((dir,i)=>lamps[i]
   ?lampGeometry(lamps[i],dir,length,height,sections,trim,light,tail,false):{patches:[]});
  if(detailed){
@@ -262,6 +267,15 @@ export function surfaces(profile,values,glazing,lamps=[],views,base=values){
   }
  }
  fitScreens(sections,views,length,height,width);
+ if(views?.repaired&&glazing?.length){
+  cabinScreens(sections,height);
+  // Carry the same belt height through pillar stations without a pane.
+  const sill=Math.min(...glazing.map(p=>p[2]))*height-2;
+  for(const s of sections){
+   const blend=clamp((125-Math.abs(s.x))/36,0,1);
+   s.belt=Math.max(s.floor+3,Math.min(s.z-8,s.belt+blend*(sill-s.belt)));
+  }
+ }
  for(const s of sections){
   if(s.edge)s.belt=Math.max(s.floor+3,Math.min(s.belt,s.edge[1]-1.5));
  }
