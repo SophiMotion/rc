@@ -7,6 +7,11 @@
   const rows = `
 Hand-shaped E92 coupe study for the RC chassis. Preview only.|为遥控车底盘手工建模的 E92 双门跑车，仅供预览。|RCシャーシ向けに手作業で造形したE92クーペです。プレビュー専用です。|RC 섀시에 맞춰 직접 모델링한 E92 쿠페입니다. 미리보기 전용입니다.
 E92 coupe study · Fixed wheel arches and four mounting holes|E92 双门跑车 · 轮拱与四个安装孔固定|E92クーペ · ホイールアーチと4つの取付穴は固定|E92 쿠페 · 휠 아치와 장착 구멍 4개 고정
+Reading drawing dimensions…|正在读取图纸尺寸…|図面の寸法を読み取り中…|도면 치수 읽는 중…
+Text reader unavailable. Using estimated sizes.|无法读取文字，使用估算尺寸。|文字を読み取れないため推定寸法を使用します。|문자를 읽을 수 없어 추정 치수를 사용합니다.
+No clear dimensions found. Using estimated sizes.|未识别到清晰尺寸，使用估算值。|明確な寸法がないため推定値を使用します。|치수를 찾지 못해 추정치를 사용합니다.
+Dimensions detected. Check the values below.|已识别尺寸，请核对下方数值。|寸法を検出しました。下の値をご確認ください。|치수를 감지했습니다. 아래 값을 확인하세요.
+Wheelbase missing. Scale estimated from the drawing.|未找到轴距，根据图纸估算比例。|ホイールベースがないため図面から縮尺を推定しました。|휠베이스가 없어 도면에서 축척을 추정했습니다.
 Automatic details|自动细节|自動ディテール|자동 디테일
 Trim, mirrors and lamp interiors are estimated from traced shapes.|根据轮廓估算饰条、后视镜和车灯内部结构。|輪郭からトリム、ミラー、ライト内部を推定します。|윤곽에서 트림, 미러, 램프 내부를 추정합니다.
 Drawing dimensions (mm)|图纸尺寸 (mm)|図面寸法 (mm)|도면 치수 (mm)

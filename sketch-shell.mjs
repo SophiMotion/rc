@@ -121,7 +121,26 @@ export function trace({data,width:w,height:h}){
  const left=high.length>0&&(high[0]+high.at(-1))/2>34;
  const ratio=(base-roof)/(end-start);
  const length=ratio<.27?352:380;
- const outlined=features(data,gray,w,start,end,roof,base,limit,'side').glass;
+ let outlined=features(data,gray,w,start,end,roof,base,limit,'side').glass;
+ // Thin blueprint strokes can break when reduced to the tracing canvas.
+ // Retry faint lines and bridge small gaps only within the cabin band.
+ if(!outlined){
+  const repaired=gray.slice(),threshold=paper-Math.max(15,(paper-ink)*.23);
+  for(let y=roof;y<roof+.42*(base-roof);y++)for(let x=start+4;x<end-4;x++){
+   const i=y*w+x;
+   if(gray[i]>=threshold)continue;
+   for(const step of [1,w,w-1,w+1]){
+    for(let n=2;n<=5;n++){
+     if(gray[i+n*step]<threshold){
+      for(let k=1;k<n;k++)repaired[i+k*step]=0;
+      break;
+     }
+    }
+   }
+  }
+  const panes=features(data,repaired,w,start,end,roof,base,threshold,'side').glass;
+  if(panes&&panes.at(-1)[0]-panes[0][0]>.14)outlined=panes;
+ }
  const shaded=traceGlass(gray,w,start,end,roof,base,ink,paper);
  // A narrow enclosed glint on a shaded window is not the full pane.
  const area=p=>p?.reduce((v,[x,t,b,id],i)=>i&&id===p[i-1][3]?v+(x-p[i-1][0])*(t-b):v,0)??0;
