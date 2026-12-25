@@ -25,14 +25,16 @@ export function wheelFraction(gray,w,left,right,top,base,limit){
  const a=find(1),b=find(-1),ratio=(b.x-a.x)/W;
  return Math.min(a.score,b.score)>=24&&Math.abs(a.r-b.r)<.18*a.r&&Math.abs(a.y-b.y)<.05*H&&ratio>.46&&ratio<.73?ratio:null;
 }
-export function drawingSize(side,views,measurements=[]){
- const [L,W,H,B]=measurements;
- const scale=B?209.4/B:1;
+// Work exclusively in image ratios. The physical wheelbase sets the scale
+// regardless of the paper size, resolution or printed callouts.
+export function chassisSize(side,views){
  const bounded=(n,min,max)=>Math.min(max,Math.max(min,Math.round(n)));
  const ends=[views.front,views.rear].filter(Boolean);
  const aspect=ends.reduce((s,e)=>s+e.aspect,0)/ends.length;
- const length=bounded(L?L*scale:side?.axles?209.4/side.axles:side&&views.top&&views.top.aspect<.45&&!W?Math.round(209.4/.58):views.top?(W?W*scale:200)/views.top.aspect:side?.length||352,342,430);
- const width=bounded(W?W*scale:views.top?length*views.top.aspect:side&&ends.length?length*side.aspect/aspect:200,194,222);
- const height=bounded(H?H*scale:side?length*side.aspect-(side.repaired?4:10):ends.length?width*aspect-10:88,88,148);
+ const wheelbase=209.4;
+ const estimatedFraction=side?.aspect < .27 ? .6 : .58;
+ const length=bounded(side?wheelbase/(side.axles||estimatedFraction):views.top?200/views.top.aspect:352,342,430);
+ const width=bounded(views.top?length*views.top.aspect:side&&ends.length?length*side.aspect/aspect:200,194,222);
+ const height=bounded(side?length*side.aspect-(side.repaired?4:10):ends.length?width*aspect-10:88,88,148);
  return [length,width,height];
 }

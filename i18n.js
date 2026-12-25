@@ -7,20 +7,11 @@
   const rows = `
 Hand-shaped E92 coupe study for the RC chassis. Preview only.|为遥控车底盘手工建模的 E92 双门跑车，仅供预览。|RCシャーシ向けに手作業で造形したE92クーペです。プレビュー専用です。|RC 섀시에 맞춰 직접 모델링한 E92 쿠페입니다. 미리보기 전용입니다.
 E92 coupe study · Fixed wheel arches and four mounting holes|E92 双门跑车 · 轮拱与四个安装孔固定|E92クーペ · ホイールアーチと4つの取付穴は固定|E92 쿠페 · 휠 아치와 장착 구멍 4개 고정
-Reading drawing dimensions…|正在读取图纸尺寸…|図面の寸法を読み取り中…|도면 치수 읽는 중…
-Text reader unavailable. Using estimated sizes.|无法读取文字，使用估算尺寸。|文字を読み取れないため推定寸法を使用します。|문자를 읽을 수 없어 추정 치수를 사용합니다.
-No clear dimensions found. Using estimated sizes.|未识别到清晰尺寸，使用估算值。|明確な寸法がないため推定値を使用します。|치수를 찾지 못해 추정치를 사용합니다.
-Dimensions detected. Check the values below.|已识别尺寸，请核对下方数值。|寸法を検出しました。下の値をご確認ください。|치수를 감지했습니다. 아래 값을 확인하세요.
-Wheelbase missing. Scale estimated from the drawing.|未找到轴距，根据图纸估算比例。|ホイールベースがないため図面から縮尺を推定しました。|휠베이스가 없어 도면에서 축척을 추정했습니다.
 Window outlines incomplete. Glass estimated from the roof and sill.|车窗轮廓不完整，已根据车顶和窗台估算。|窓の輪郭が不完全なため、屋根と窓下端から推定しました。|창문 윤곽이 불완전해 지붕과 창 하단을 기준으로 추정했습니다.
+Scaled to the 209.4 mm chassis wheelbase.|已按底盘 209.4 mm 轴距缩放。|シャーシのホイールベース209.4 mmに合わせました。|섀시 휠베이스 209.4 mm에 맞게 조정했습니다.
+Chassis fit estimated from the silhouette.|已按轮廓估算底盘适配尺寸。|輪郭からシャーシに合うサイズを推定しました。|윤곽에서 섀시에 맞는 크기를 추정했습니다.
 Automatic details|自动细节|自動ディテール|자동 디테일
 Trim, mirrors and lamp interiors are estimated from traced shapes.|根据轮廓估算饰条、后视镜和车灯内部结构。|輪郭からトリム、ミラー、ライト内部を推定します。|윤곽에서 트림, 미러, 램프 내부를 추정합니다.
-Drawing dimensions (mm)|图纸尺寸 (mm)|図面寸法 (mm)|도면 치수 (mm)
-Optional. Enter shell dimensions directly, or include the drawing wheelbase to scale them to 209.4 mm.|可直接输入车壳尺寸，或填写图纸轴距以按 209.4 mm 轴距缩放。|シェル寸法を直接入力するか、図面のホイールベースを入力して209.4 mmに換算します。|셸 치수를 직접 입력하거나 도면의 휠베이스를 입력해 209.4 mm로 환산하세요.
-Apply dimensions|应用尺寸|寸法を適用|치수 적용
-Entered sizes fitted to slider limits.|输入尺寸已按滑块范围调整。|入力寸法をスライダーの範囲に調整しました。|슬라이더 범위에 맞게 조정했습니다.
-Estimated from wheel spacing and outlines.|根据车轮间距和轮廓估算。|車輪の間隔と輪郭から推定しました。|바퀴 간격과 윤곽으로 추정했습니다.
-Estimated from view proportions and chassis limits.|根据视图比例和底盘限制估算。|図の比率とシャーシの制約から推定しました。|도면 비율과 섀시 제한으로 추정했습니다.
 Explore M3 Coupe study|查看 M3 双门跑车|M3クーペを見る|M3 쿠페 보기
 M3 Coupe · Live preview|M3 双门跑车 · 实时预览|M3クーペ · ライブプレビュー|M3 쿠페 · 실시간 미리보기
 Point the nose left or up in the top view. Draw closed outlines around lamps and windows.|俯视图中车头朝左或朝上。请画出车灯和车窗的闭合轮廓。|上面図は車の前を左か上に向け、ライトと窓を閉じた線で囲んでください。|평면도에서 앞부분을 왼쪽이나 위로 향하게 하고 조명과 창문을 닫힌 선으로 그리세요.

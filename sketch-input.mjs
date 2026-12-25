@@ -1,11 +1,10 @@
-import {repairCabin,smoothReference} from './sketch-cabin.mjs?v=75';
-import {scanSource,readings} from './sketch-ocr.mjs?v=74';
-import {cleanDrawing} from './sketch-clean.mjs?v=75';
-import {drawingSize} from './sketch-size.mjs?v=75';
+import {repairCabin,smoothReference} from './sketch-cabin.mjs?v=76';
+import {cleanDrawing} from './sketch-clean.mjs?v=76';
+import {chassisSize} from './sketch-size.mjs?v=76';
 import {inferBody} from './sketch-body.mjs?v=71';
 import {batchEditor} from './sketch-batch.mjs?v=68';
 import {sheetEditor} from './sketch-sheet.mjs?v=67';
-import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=75';
+import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=76';
 import {traceView} from './sketch-views.mjs?v=73';
 export function editor(update,orient,showView){
  const el=id=>document.getElementById(id);
@@ -57,68 +56,11 @@ export function editor(update,orient,showView){
  el('hybrid-tools').hidden=!local;
  let side;
  const detail=el('detail-mode');
- const fields=['Length','Width','Height','Wheelbase'].map(name=>{
-  const label=document.createElement('label');
-  label.textContent=name;
-  const input=document.createElement('input');
-  input.type='number';input.min=1;input.step='any';input.style.cssText='display:block;width:100%;margin-top:3px';
-  label.append(input);el('drawing-size').append(label);return input;
- });
- const activeScans=new Map(),status=el('scan-status');
- let generation=0,scanTimer;
- function cancelScan(){
-  generation++;clearTimeout(scanTimer);status.textContent='';
- }
- fields.forEach(input=>input.addEventListener('input',cancelScan));
- el('controls').addEventListener('input',cancelScan);
- function scan(){
-  cancelScan();
-  if(!activeScans.size)return;
-  const token=generation;
-  status.textContent='Reading drawing dimensions…';
-  scanTimer=setTimeout(async()=>{
-   const distinct=new Set([...activeScans.values()].map(s=>s.task));
-   const groups=await Promise.all([...distinct].map(async task=>{
-    const entries=[...activeScans].filter(([,s])=>s.task===task);
-    const lines=await task;
-    if(entries.length===1)return [{kind:entries[0][0],lines}];
-    const groups=[{kind:'labels',lines}];
-    for(const [kind,{crop:[x,y,w,h]}] of entries){
-     // Associate unlabelled figures with the nearest view's margins.
-     const relative=(lines||[]).map(line=>({...line,x:(line.x-x)/w,y:(line.y-y)/h}));
-     groups.push({kind,lines:relative.filter(l=>l.x>-.24&&l.x<1.24&&l.y>-.15&&l.y<1.45)});
-    }
-    return groups;
-   }));
-   if(token!==generation)return;
-   const numbers=readings(groups.flat());
-   if(!numbers.some(Boolean)){
-    status.textContent=groups.flat().some(g=>!g.lines)?'Text reader unavailable. Using estimated sizes.':'No clear dimensions found. Using estimated sizes.';
-    return;
-   }
-   fields.forEach((field,i)=>field.value=numbers[i]||'');
-   el('measurements').open=true;
-   resize(false);
-   status.textContent='Dimensions detected. Check the values below.';
-   change();
-  },80);
- }
- function resize(clear=true){
-  if(clear)fields.forEach(i=>i.value='');
-  const mm=fields.map(i=>i.valueAsNumber>0?i.valueAsNumber:0);
-  // Without a printed wheelbase, scale a full-size length to the estimated
-  // chassis span. Never interpret a 4,600 mm car as a 4,600 mm shell.
-  let estimated=false;
-  if(!mm[3]&&mm.some(n=>n>800)){
-   const base=drawingSize(side,profile.views);
-   const i=mm.findIndex(n=>n>800);
-   mm[3]=mm[i]*209.4/base[i];estimated=true;
-  }
-  const [l,w,h]=drawingSize(side,profile.views,mm);
+ function resize(){
+  const [l,w,h]=chassisSize(side,profile.views);
   orient(left,l,h,w);
-  el('size-source').textContent=estimated?'Wheelbase missing. Scale estimated from the drawing.':mm.some(Boolean)?'Entered sizes fitted to slider limits.':side?.axles?'Estimated from wheel spacing and outlines.':'Estimated from view proportions and chassis limits.';
+  el('size-source').textContent=side?.axles?'Scaled to the 209.4 mm chassis wheelbase.':'Chassis fit estimated from the silhouette.';
  }
- el('apply-size').onclick=()=>{cancelScan();resize(false);change()};
  detail.onchange=()=>{profile.details=detail.checked&&!!(side||profile.views.top||profile.views.front||profile.views.rear);change()};
  profile.details=false;
  let ink,corners,version=0,analysisTimer;
@@ -192,7 +134,6 @@ export function editor(update,orient,showView){
   const result=kind==='side'?trace(data):traceView(data,kind);
   if(kind==='side')repairCabin(result,data,w<260);
   else if(Math.max(w,h)<300)smoothReference(result,kind);
-  result.scan={task:scanSource(img),crop:[x/img.width,y/img.height,w/img.width,h/img.height]};
   return {kind,result,work};
  }
  // Share the picker and drop path so validation, cancellation and tracing agree.
@@ -279,7 +220,7 @@ export function editor(update,orient,showView){
     left=result.left;side=result;
     profile.glazing=result.glazing;profile.lamps=result.lamps;profile.splice(0,65,...result.profile);ink=result.ink;corners=result.corners;
    }else profile.views[kind]=result;
-   activeScans.set(kind,result.scan);resize();scan();
+   resize();
    analyze();
    thumb.width=source.width;thumb.height=source.height;
    thumb.getContext('2d').drawImage(source,0,0);
@@ -292,7 +233,7 @@ export function editor(update,orient,showView){
   function remove(){
    cancel();
    if(kind==='side')restoreSide();else{delete profile.views[kind];analyze()}
-   activeScans.delete(kind);resize();scan();
+   resize();
    thumb.width=1;thumb.hidden=clear.hidden=true;
    pick.classList.remove('loaded');pick.querySelector('b').hidden=false;
    if(kind==='top')el('turn-plan').hidden=true;

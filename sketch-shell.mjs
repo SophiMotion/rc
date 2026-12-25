@@ -1,5 +1,5 @@
-import {cabinScreens} from './sketch-cabin.mjs?v=75';
-import {wheelFraction} from './sketch-size.mjs?v=75';
+import {cabinScreens} from './sketch-cabin.mjs?v=76';
+import {wheelFraction} from './sketch-size.mjs?v=76';
 import {sideDetails,endDetails} from './sketch-detail.mjs?v=73';
 import {coupe} from './m3-study.mjs?v=72';
 import {features,fitScreens} from './sketch-features.mjs?v=73';
