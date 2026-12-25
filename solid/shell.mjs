@@ -82,7 +82,12 @@ export async function build({values,profile,plan,flip,ref,sections,audit=true}){
   if(write)files[name+'.stl']=stl(points);
   const dir=Math.sign(bounds.min[0]+bounds.max[0]);
   const side=Math.sign(bounds.min[1]+bounds.max[1]);
-  const delta=name.startsWith("Trim/")?[0,side*48,0]:color===0?[dir*22,0,0]:color===1?[0,side*42,side?14:50]:
+  // Windshields follow their own body half and lift along the centerline.
+  // The bounding box can be a few microns off center after tessellation.
+  const delta=name==='Glass/Windshield'?[44,0,52]:
+   name==='Glass/Rear'?[-44,0,52]:
+   name.startsWith("Trim/")?[0,side*48,0]:color===0?[dir*22,0,0]:
+   color===1?[name.startsWith('Glass/Quarter')?-22:22,side*42,14]:
    [dir*(color===3||color===4?99:62),0,0];
   groups[color].push({points,delta});parts.push({name,solid,bounds});
  }

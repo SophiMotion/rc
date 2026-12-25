@@ -8,7 +8,7 @@ const requested=new URLSearchParams(location.search).get('car'),key=Object.hasOw
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=motion-80&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=glass-82&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
 const downloads={formula:'Formula_Exterior_Only.zip?v=halo-56',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
@@ -33,6 +33,7 @@ function orient(facing,length,height,width=200){
  left=facing;
  const orbit=(left?'180':'0')+'deg 90deg 105%';
  document.querySelectorAll('[data-view]')[2].dataset.view=orbit;
+ document.querySelector('#camera-view').value='side';
  viewer.cameraOrbit=orbit;
  if(length){
   measure.base=[length,width,height];
@@ -62,9 +63,17 @@ const motion=document.querySelector('#motion'),amount=document.querySelector('#e
 const explode=document.querySelector('#explode'),assemble=document.querySelector('#assemble'),pause=document.querySelector('#pause-motion');
 const home=document.querySelector('#home-view');
 if(study||sketch){
+ document.body.classList.add('lab-view');
+ document.querySelector('#view-panel').hidden=false;
+ const camera=document.querySelector('#camera-view');
+ const viewButtons=document.querySelectorAll('[data-view]');
+ camera.onchange=()=>{viewer.cameraOrbit=viewButtons[camera.selectedIndex].dataset.view};
+ const badge=document.querySelector('.badge');
+ document.querySelector('#controls').before(badge);
  mode.add(new Option('Chassis','chassis'));
  home.hidden=false;viewer.setAttribute('max-field-of-view','60deg');viewer.setAttribute('interaction-prompt','none');
  home.onclick=()=>{
+  camera.value=study?'front':'side';
   viewer.cameraOrbit=study?'53deg 73deg 105%':(left?'180':'0')+'deg 90deg 105%';
   viewer.cameraTarget='auto auto auto';viewer.fieldOfView='auto';
   if(progress)frameModel(progress);
@@ -108,7 +117,44 @@ function renderSolid(){
  show(sketchPreview(original,binary,null,values,mode.value,null,null,{study:true,solids:solidData.parts,offsets:solidData.offsets},values));
 }
 const printing=()=>study||(sketch&&printSwitch.checked);
+const stepButton=document.querySelector('#step-zip'),stepNote=document.querySelector('#step-note');
+const stepHelp='STEP includes the complete shell and separate parts as faceted solids.';
+let stepWorker,stepURL;
+function saveFile(url,suffix){
+ const a=document.createElement('a');
+ a.href=url;a.download=(study?'M3':'Sketch')+' Shell '+values.join('x')+suffix+'.zip';
+ a.click();
+}
+stepButton.onclick=()=>{
+ if(!built||stepWorker)return;
+ if(stepURL){saveFile(stepURL,' STEP');return}
+ const token=buildId;
+ stepButton.disabled=true;
+ stepNote.textContent='Preparing STEP…';
+ function fail(){
+  if(token!==buildId)return;
+  stepWorker?.terminate();stepWorker=null;stepButton.disabled=false;
+  stepNote.textContent='STEP export failed. Try again.';
+ }
+ try{
+  stepWorker=new Worker(new URL('./solid/step-worker.mjs?v=81',import.meta.url),{type:'module'});
+  stepWorker.onerror=fail;
+  stepWorker.onmessage=({data})=>{
+   if(token!==buildId)return;
+   if(data.error){fail();return}
+   if(!data.zip){stepNote.textContent='STEP · '+data.done+' / '+data.total;return}
+   stepWorker.terminate();stepWorker=null;
+   stepURL=URL.createObjectURL(new Blob([data.zip],{type:'application/zip'}));
+   stepButton.disabled=false;stepNote.textContent=stepHelp;
+   saveFile(stepURL,' STEP');
+  };
+  stepWorker.postMessage(solidData.zip);
+ }catch{fail()}
+};
 function invalidate(){
+ stepWorker?.terminate();stepWorker=null;stepButton.disabled=true;
+ if(stepURL)URL.revokeObjectURL(stepURL);
+ stepURL=null;stepNote.textContent=stepHelp;
  if(sketch)document.querySelector('#trace-result').hidden=true;
  ++buildId;
  worker?.terminate();worker=null;built=false;
@@ -133,7 +179,7 @@ function generate(){
   status.textContent='Previous preview retained.';
  };
  try{
-  worker=new Worker(new URL('./solid/worker.mjs?v=79',import.meta.url),{type:'module'});
+  worker=new Worker(new URL('./solid/worker.mjs?v=82',import.meta.url),{type:'module'});
   worker.onerror=fail;
   worker.onmessage=({data})=>{
    if(token!==buildId)return;
@@ -142,7 +188,7 @@ function generate(){
     worker.terminate();worker=null;
     solidData=data;renderSolid();built=true;
     packageURL=URL.createObjectURL(new Blob([data.zip],{type:'application/zip'}));
-    download.disabled=false;
+    stepButton.disabled=download.disabled=false;
     if(sketch){
      const matched=new Set(data.matched);
      const labels=[['windows','Side windows'],['windshield','Windshield'],['back','Rear window'],['head','Headlights'],['tail','Taillights'],['upper','Upper grille'],['lower','Lower grille']];
@@ -169,12 +215,12 @@ function generate(){
 }
 download.onclick=()=>{
  if(!packageURL||!built)return;
- const a=document.createElement('a');a.href=packageURL;a.download=(study?'M3':'Sketch')+' Shell '+values.join('x')+'.zip';a.click();
+ saveFile(packageURL,'');
 };
 printSwitch.onchange=()=>{sync();update()};
 function update(){
  invalidate();
- download.hidden=!printing();note.textContent='';
+ document.querySelector("#kits").hidden=stepNote.hidden=download.hidden=stepButton.hidden=!printing();note.textContent='';
  if(sketch){
   document.querySelector('#fit-note').textContent=printing()?'Two body halves, separate glass, lamp housings, lenses and open grilles. Check fit before gluing.':'Concept preview. Width and windows are estimated. The shape adapts to the wheels and posts. Print fit has not been verified.';
  }
@@ -204,7 +250,7 @@ try{
    const view=['front','rear',null,'top'][i];if(view)b.dataset.view=views[view];
   });
   profile=editor(update,orient,kind=>{
-   viewer.cameraOrbit=views[kind];
+   document.querySelector('#camera-view').value=kind;viewer.cameraOrbit=views[kind];
   });document.querySelector('#sketch').removeAttribute('inert');
  }
  values=[...measure.base];

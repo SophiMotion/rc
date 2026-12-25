@@ -41,26 +41,37 @@
 #hybrid-info{font-size:12px;margin:7px 0 0}
 #print-tools[hidden],#print-tools [hidden]{display:none!important}</style><link rel="stylesheet" href="./i18n.css?v=downloads-1">
 <script defer src="./i18n-copy.js?v=downloads-1"></script>
-<script defer src="./i18n.js?v=motion-80"></script>
+<script defer src="./i18n.js?v=glass-82"></script>
 <style>#trace-result>div{display:flex;justify-content:space-between;padding:4px 0;font-size:13px;border-bottom:1px solid #394351}#trace-result strong{color:#a3c6ff}</style><style>
-#motion:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:auto}
-#motion button,#home-view{min-height:40px;font-size:14px;font-weight:600;padding:7px 12px}
+
+#kits{display:flex;gap:8px;margin-top:12px}
+#kits button{flex:1;font-weight:700;font-size:14px}
+#kits #step-zip{background:#145bdd;border-color:#347bff}
+.lab-view .toolbar{display:none}
+.lab-view .badge{position:static;padding:0;border:0;background:none;margin:0 0 14px}
+.lab-view .viewer{height:100dvh;display:flex;flex-direction:column}
+.lab-view model-viewer{flex:1;min-height:0}
+#view-panel{padding:12px 20px 20px;background:#1c2028;border-radius:0 0 14px 14px}
+#view-panel button,.camera-choice{display:inline-flex;align-items:center;gap:10px;padding:0 14px;background:#232832;border:1px solid #768195;border-radius:12px;min-height:50px;font-size:16px}
+#view-panel button:enabled:hover{border-color:#a4c6ff}
+.camera-row,#motion:not([hidden]){display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.camera-choice{padding-right:8px;font-size:14px;color:#c1c9d7}
+#camera-view{background:#232832;border:0;border-radius:0;min-height:28px;padding:0 10px;margin:0;border-left:1px solid #3d4553;width:126px;font-size:16px}
+#motion:not([hidden]){margin-top:10px;gap:8px}
+#motion button{min-height:40px;border-color:#454e5d;border-radius:8px;font-size:14px}
 #motion button:disabled{cursor:default}
-#motion button:enabled:hover,#home-view:hover{background:#39475e}
-#motion #explode:enabled{background:#145bdd;border-color:#347bff}
-#motion label{flex:1;min-width:135px;display:grid;grid-template-columns:auto auto;font-size:13px}
-#motion output{text-align:right;color:#b7d1ff;font-variant-numeric:tabular-nums}
-#motion input{grid-column:1/3;margin:0;cursor:pointer}
-.badge:has(#motion:not([hidden])){display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-#motion{flex:1 1 430px}
-#home-view{margin-left:auto}
-@media(max-width:1000px){.badge:has(#motion:not([hidden])){position:static;margin:0 10px 10px;padding:10px}.viewer:has(#motion:not([hidden])) model-viewer{height:65vh;min-height:300px}#motion button{flex:1;padding:6px}#motion label{flex-basis:100%}}
-@media(max-width:490px){.toolbar{right:8px;left:8px;gap:4px}.toolbar button,#home-view{font-size:12px;padding:5px;min-height:38px}}
+#motion #explode:enabled{background:#075bff;border-color:#075bff}
+#motion label{margin-left:auto;width:220px;display:grid;grid-template-columns:auto auto;font-size:12px;color:#b5bfce}
+#motion output{text-align:right;font-variant-numeric:tabular-nums}
+#motion input{grid-column:1/3;margin:3px 0 0;min-height:20px;cursor:pointer;accent-color:#075bff}
+#view-panel p{margin:10px 0 0;color:#b5bfce;font-size:13px}
+@media(max-width:900px){#motion label{flex:1 0 100%}#view-panel{padding:12px}#view-panel button,.camera-choice{font-size:14px;min-height:42px;padding:0 10px}.camera-row{gap:8px}#camera-view{width:93px;font-size:14px;padding:0 4px}}
+@media(max-width:750px){.lab-view .viewer{height:auto}.lab-view model-viewer{flex:none;height:45vh;min-height:250px}.lab-view .badge{margin-bottom:12px}#motion button{flex:1}}
 </style></head>
 <body><main><aside><a id="back" href="./#cybertruck">← Back to car</a><h1>Cybertruck design lab</h1><div class="eyebrow">Live proportions · prototype</div><p id="intro">Adjust the exterior in millimetres. The chassis and wheels stay fixed.</p><label for="car-choice">Design</label><select id="car-choice"><option value="cybertruck">Cybertruck</option><option value="track">Track</option><option value="rally">Rally</option><option value="formula">Formula</option><option value="m3">M3 Coupe · E92</option><option value="sketch">Sketch to 3D</option></select>
 <section id="sketch" hidden inert>
 <div id="references">
-<h2>Sketch views</h2><a style="display:inline-block;margin-top:8px;font-size:14px" href="./design-lab.html?car=m3&amp;v=motion-80">Explore M3 Coupe study</a>
+<h2>Sketch views</h2><a style="display:inline-block;margin-top:8px;font-size:14px" href="./design-lab.html?car=m3&amp;v=glass-82">Explore M3 Coupe study</a>
 <p class="hint">Drop an image on a view or click to browse. Images stay on this device.</p>
 <button id="pick-sheet"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg><span><strong>Upload all views</strong><small>Drop 4 images or 1 combined sheet</small></span></button>
 <p class="hint">PNG, JPG, WebP · 12 MB per image</p>
@@ -87,12 +98,16 @@
 <label id="print-switch" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="print-mode"> <strong>Build shell for printing</strong></label>
 <p class="hint" id="print-help">Closed outlines guide the printable parts. Unclear features use estimates. Minimum length 354 mm.</p><div hidden id="trace-result"></div>
 
-<button id="print-zip" style="width:100%;background:#145bdd;font-weight:700" disabled>Download shell STL ZIP</button>
+<div id="kits"><button id="step-zip" disabled>STEP ZIP</button><button id="print-zip" disabled>STL ZIP</button></div>
+<p class="hint" id="step-note" role="status">STEP includes the complete shell and separate parts as faceted solids.</p>
 <p class="hint" id="print-note" role="status"></p>
 </section>
-<div id="controls"></div><button id="reset" disabled>Reset dimensions</button><p><label for="mode">Preview</label><select id="mode" disabled><option value="full">Full car</option><option value="shell">Shell</option></select></p><p id="status" role="status">Loading current model…</p><p class="note" id="fit-note"><strong>Live preview only.</strong> Dimensions cover the complete exterior, including bumpers. STEP/STL downloads remain the base design.</p><a id="base-download" href="./assets/Cybertruck_Exterior_Only.zip?v=cabin-49" download="Cybertruck Shell.zip">Download base design</a><p id="export-note" class="hint"></p><button id="load-preset" hidden>Load STEP size: 411 x 206 x 129 mm</button><p><a id="adjusted-download" hidden href="./assets/Cybertruck_Adjusted_411x206x129_STEP.zip?v=cabin-49" download="Cybertruck 411x206x129.zip">Download adjusted STEP - 411 x 206 x 129 mm</a></p></aside><section class="viewer" aria-label="Live dimension preview"><div class="toolbar"><button data-view="45deg 65deg 110%">Front</button><button data-view="225deg 65deg 110%">Rear</button><button data-view="0deg 85deg 110%">Side</button><button data-view="0deg 0deg 110%">Top</button><button id="home-view" hidden>Reset view</button></div><model-viewer id="preview" loading="eager" camera-controls shadow-intensity="1" exposure="1.2" camera-orbit="45deg 65deg 110%" alt="Cybertruck live exterior dimension preview"></model-viewer><div class="badge"><div><strong id="dimension-summary">Loading dimensions…</strong><span>Length × width × height · exterior only</span></div><div id="motion" hidden>
+<div id="controls"></div><button id="reset" disabled>Reset dimensions</button><p><label for="mode">Preview</label><select id="mode" disabled><option value="full">Full car</option><option value="shell">Shell</option></select></p><p id="status" role="status">Loading current model…</p><p class="note" id="fit-note"><strong>Live preview only.</strong> Dimensions cover the complete exterior, including bumpers. STEP/STL downloads remain the base design.</p><a id="base-download" href="./assets/Cybertruck_Exterior_Only.zip?v=cabin-49" download="Cybertruck Shell.zip">Download base design</a><p id="export-note" class="hint"></p><button id="load-preset" hidden>Load STEP size: 411 x 206 x 129 mm</button><p><a id="adjusted-download" hidden href="./assets/Cybertruck_Adjusted_411x206x129_STEP.zip?v=cabin-49" download="Cybertruck 411x206x129.zip">Download adjusted STEP - 411 x 206 x 129 mm</a></p></aside><section class="viewer" aria-label="Live dimension preview"><div class="toolbar"><button data-view="45deg 65deg 110%">Front</button><button data-view="225deg 65deg 110%">Rear</button><button data-view="0deg 85deg 110%">Side</button><button data-view="0deg 0deg 110%">Top</button></div><model-viewer id="preview" loading="eager" camera-controls shadow-intensity="1" exposure="1.2" camera-orbit="45deg 65deg 110%" alt="Cybertruck live exterior dimension preview"></model-viewer><div class="badge"><div><strong id="dimension-summary">Loading dimensions…</strong><span>Length × width × height · exterior only</span></div></div><div id="view-panel" hidden>
+<div class="camera-row"><label class="camera-choice"><span>View</span><select id="camera-view"><option value="front">Front</option><option value="rear">Rear</option><option value="side">Side</option><option value="top">Top</option></select></label>
+<button id="home-view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span>Reset view</span></button></div>
+<div id="motion" hidden>
 <button id="explode">Explode</button><button id="assemble">Assemble</button><button id="pause-motion">Pause</button>
-<label for="explode-amount"><span>Exploded view</span><output id="explode-percent" for="explode-amount">0%</output><input id="explode-amount" type="range" value="0" min="0" max="100" step="1"></label></div></div></section></main>
+<label for="explode-amount"><span>Exploded view</span><output id="explode-percent" for="explode-amount">0%</output><input id="explode-amount" type="range" value="0" min="0" max="100" step="1"></label></div><p>Drag to orbit · Scroll to zoom</p></div></section></main>
 <dialog id="batch" aria-labelledby="batch-title">
 <h2 id="batch-title">Check detected views</h2>
 <p>Check front and rear. Changing a view swaps the two labels.</p>
@@ -108,4 +123,4 @@
 <canvas id="sheet-canvas"></canvas>
 <p class="error" id="sheet-error" role="alert"></p>
 <footer><button id="sheet-reset">Reset crops</button><button id="sheet-close">Cancel</button><button id="sheet-apply">Use four views</button></footer>
-</dialog><script type="module" src="./design-lab.js?v=motion-80"></script></body></html>
+</dialog><script type="module" src="./design-lab.js?v=glass-82"></script></body></html>

@@ -23,6 +23,11 @@ Upper grille|上格栅|上部グリル|상단 그릴
 Lower grille|下格栅|下部グリル|하단 그릴
 Traced|已识别|検出済み|감지됨
 Estimated|估算|推定|추정
+STEP ZIP|STEP 压缩包|STEP ZIP|STEP ZIP
+STL ZIP|STL 压缩包|STL ZIP|STL ZIP
+STEP includes the complete shell and separate parts as faceted solids.|STEP 包含完整车壳和各独立零件，均为多面实体。|STEPにはシェル全体と個別部品が多面体ソリッドで含まれます。|STEP에는 전체 셸과 개별 부품이 다면체 솔리드로 포함됩니다.
+Preparing STEP…|正在生成 STEP…|STEP を生成中…|STEP 생성 중…
+STEP export failed. Try again.|STEP 导出失败，请重试。|STEP の出力に失敗しました。再試行してください。|STEP 내보내기에 실패했습니다. 다시 시도하세요.
 Download shell STL ZIP|下载车壳 STL ZIP|シェル STL ZIP をダウンロード|셸 STL ZIP 다운로드
 Building solid parts…|正在生成实体零件…|ソリッド部品を生成中…|솔리드 부품 생성 중…
 Could not build this shell. Adjust the profile or dimensions.|无法生成车壳，请调整轮廓或尺寸。|シェルを生成できません。輪郭か寸法を調整してください。|셸을 생성할 수 없습니다. 윤곽이나 치수를 조정하세요.
