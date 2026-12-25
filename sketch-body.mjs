@@ -143,7 +143,13 @@ export function panelNormals(points){
    if(!list){list=[];groups.set(key,list)}
    let group=list.find(g=>g.u*u+g.v*v+g.w*w>.83);
    if(!group){group={u,v,w,x:0,y:0,z:0,indices:[]};list.push(group)}
-   group.x+=u;group.y+=v;group.z+=w;group.indices.push(j);
+   // Corner angles keep thin triangles from biasing the shoulder normals.
+   const a=i+(j-i+3)%9,b=i+(j-i+6)%9;
+   const dot=(points[a]-points[j])*(points[b]-points[j])+
+    (points[a+1]-points[j+1])*(points[b+1]-points[j+1])+
+    (points[a+2]-points[j+2])*(points[b+2]-points[j+2]);
+   const angle=Math.atan2(size,dot);
+   group.x+=u*angle;group.y+=v*angle;group.z+=w*angle;group.indices.push(j);
   }
  }
  for(const list of groups.values())for(const g of list){

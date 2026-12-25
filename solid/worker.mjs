@@ -1,4 +1,4 @@
-import {build} from './shell.mjs?v=77';
+import {build} from './shell.mjs?v=78';
 onmessage=async({data})=>{
  try{
   const result=await build(data);
