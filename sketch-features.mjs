@@ -10,6 +10,13 @@ export function features(data,gray,w,left,right,top,base,limit,kind){
   const r=data[k],g=data[k+1],b=data[k+2];
   mask[j]=r-Math.max(g,b)>25||Math.min(r,g)-b>50?3:gray[i]<limit?2:1;
  }
+ // Seal fine breaks in the window outline before looking for enclosed paper.
+ if(side&&W>=300){
+  const ink=mask.slice();
+  for(let j=W+1;j<size-W-1;j++){
+   if(j%W&&j%W!==W-1&&ink[j]===1&&[j-1,j+1,j-W,j+W].some(k=>ink[k]===2))mask[j]=2;
+  }
+ }
  for(let seed=0;seed<size;seed++){
   const type=mask[seed];if(!type)continue;
   let n=1,x0=W,x1=0,y0=H,y1=0;
@@ -91,4 +98,27 @@ export function screenSpan(s,views,length,height,width){
   if(span)return span.map(v=>(v-.5)*width*(front?1:-1)).sort((a,b)=>a-b);
  }
  return null;
+}
+
+// A plan view and an elevation can both trace the same pane. Keep one
+// continuous run per end, favouring the largest drop from roof to deck.
+export function fitScreens(sections,views,length,height,width){
+ for(const s of sections)s.screen=null;
+ for(const dir of [-1,1]){
+  const rows=sections.filter(s=>s.x*dir>0).sort((a,b)=>dir*(a.x-b.x));
+  let best=[],score=0,run=[];
+  for(let i=0;i<rows.length;i++){
+   const s=rows[i];
+   let a=i,b=i;
+   while(a>0&&Math.abs(rows[a].x-s.x)<5)a--;
+   while(b+1<rows.length&&Math.abs(rows[b].x-s.x)<5)b++;
+   const slope=(rows[a].z-rows[b].z)/Math.max(.01,Math.abs(rows[b].x-rows[a].x));
+   const span=slope>.16&&s.z>height*.5&&screenSpan(s,views,length,height,width);
+   if(!span){run=[];continue}
+   run.push([s,span]);
+   const drop=run[0][0].z-s.z;
+   if(drop>score){best=run;score=drop}
+  }
+  if(score>2)for(const [s,span] of best)s.screen=span;
+ }
 }

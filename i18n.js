@@ -5,6 +5,10 @@
   const dictionary = new Map();
   const add = (en, zh, ja, ko) => dictionary.set(en, [en, zh, ja, ko]);
   const rows = `
+Hand-shaped E92 coupe study for the RC chassis. Preview only.|为遥控车底盘手工建模的 E92 双门跑车，仅供预览。|RCシャーシ向けに手作業で造形したE92クーペです。プレビュー専用です。|RC 섀시에 맞춰 직접 모델링한 E92 쿠페입니다. 미리보기 전용입니다.
+E92 coupe study · Fixed wheel arches and four mounting holes|E92 双门跑车 · 轮拱与四个安装孔固定|E92クーペ · ホイールアーチと4つの取付穴は固定|E92 쿠페 · 휠 아치와 장착 구멍 4개 고정
+Explore M3 Coupe study|查看 M3 双门跑车|M3クーペを見る|M3 쿠페 보기
+M3 Coupe · Live preview|M3 双门跑车 · 实时预览|M3クーペ · ライブプレビュー|M3 쿠페 · 실시간 미리보기
 Point the nose left or up in the top view. Draw closed outlines around lamps and windows.|俯视图中车头朝左或朝上。请画出车灯和车窗的闭合轮廓。|上面図は車の前を左か上に向け、ライトと窓を閉じた線で囲んでください。|평면도에서 앞부분을 왼쪽이나 위로 향하게 하고 조명과 창문을 닫힌 선으로 그리세요.
 Local model applied. No clear lamp outlines found.|已应用本地模型。未检测到清晰的车灯轮廓。|ローカルモデルを適用しました。ライトの輪郭を検出できませんでした。|로컬 모델을 적용했습니다. 뚜렷한 조명 윤곽을 찾지 못했습니다.
 Local model applied. Check the traced details.|已应用本地模型，请检查描摹细节。|ローカルモデルを適用しました。トレースした形を確認してください。|로컬 모델을 적용했습니다. 추적한 모양을 확인하세요.

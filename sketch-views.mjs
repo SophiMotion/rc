@@ -1,4 +1,4 @@
-import {features} from './sketch-features.mjs?v=71';
+import {features} from './sketch-features.mjs?v=72';
 import {cornerInk} from './sketch-body.mjs?v=71';
 // Orthographic references are registered to the side sketch's bounding box.
 // Keep a symmetric body by measuring the span, not the paper's center line.

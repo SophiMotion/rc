@@ -1,4 +1,5 @@
-import {features,screenSpan} from './sketch-features.mjs?v=71';
+import {coupe} from './m3-study.mjs?v=72';
+import {features,fitScreens} from './sketch-features.mjs?v=72';
 import {cornerInk,fittedBody,panelNormals} from './sketch-body.mjs?v=71';
 import {cabinInk,refine} from './sketch-hybrid.mjs?v=71';
 import {applyViews,drawFace,sampleAt} from './sketch-views.mjs?v=71';
@@ -218,8 +219,8 @@ export function surfaces(profile,values,glazing,lamps=[],views,base=values){
  if(views?.cabin)refine(sections,views.cabin,length,height,glazing);
  const ends=[-1,1].map((dir,i)=>lamps[i]
   ?lampGeometry(lamps[i],dir,length,height,sections,trim,light,tail,false):{patches:[]});
+ fitScreens(sections,views,length,height,width);
  for(const s of sections){
-  s.screen=screenSpan(s,views,length,height,width);
   if(s.edge)s.belt=Math.max(s.floor+3,Math.min(s.belt,s.edge[1]-1.5));
  }
  for(const sign of [-1,1]){
@@ -275,9 +276,11 @@ export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,
  const root=doc.nodes[0];
  root.children=mode==='shell'?[]:root.children.filter(i=>!doc.nodes[i].name?.startsWith('Formula_'));
  const colors=[[.025,.22,.82],[.014,.032,.062],[.018,.021,.03],[.85,.96,1],[.68,.74,.82]];
- const parts=surfaces(profile,values,glazing,lamps,views,base);
+ const study=views?.study;
+ if(study)colors.push([.063,.084,.12],[.02,.027,.042],[.13,.18,.25]);
+ const parts=study?coupe(values):surfaces(profile,values,glazing,lamps,views,base);
  let offset=(binary.length+3)&~3;
- const bytes=new Uint8Array(offset+parts.reduce((n,p,i)=>n+p.length*(views?.body&&i<2?8:4),0));bytes.set(binary);
+ const bytes=new Uint8Array(offset+parts.reduce((n,p,i)=>n+p.length*((views?.body||study)&&i<2?8:4),0));bytes.set(binary);
  parts.forEach((p,i)=>{
   if(!p.length)return;
   const min=[Infinity,Infinity,Infinity],max=min.map(()=>-Infinity);
@@ -285,10 +288,10 @@ export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,
   const array=new Float32Array(p);bytes.set(new Uint8Array(array.buffer),offset);
   const bufferView=doc.bufferViews.push({buffer:0,byteOffset:offset,byteLength:array.byteLength,target:34962})-1;
   const POSITION=doc.accessors.push({bufferView,componentType:5126,count:p.length/3,type:'VEC3',min,max})-1;
-  const material=doc.materials.push({doubleSided:i<3,pbrMetallicRoughness:{baseColorFactor:[...colors[i],1],metallicFactor:.19,roughnessFactor:.35}})-1;
+  const material=doc.materials.push({doubleSided:study||i<3,pbrMetallicRoughness:{baseColorFactor:[...colors[i],1],metallicFactor:.19,roughnessFactor:.35}})-1;
   const attributes={POSITION};
   offset+=array.byteLength;
-  if(views?.body&&i<2){
+  if((views?.body||study)&&i<2){
    const normals=panelNormals(p);
    bytes.set(new Uint8Array(normals.buffer),offset);
    const view=doc.bufferViews.push({buffer:0,byteOffset:offset,byteLength:normals.byteLength,target:34962})-1;

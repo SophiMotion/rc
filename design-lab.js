@@ -1,21 +1,27 @@
 import {anchoredPreview} from './design-lab-anchors.mjs?v=fit-66';
 import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=halo-56';
-import {editor} from './sketch-input.mjs?v=71';
-import {sketchPreview} from './sketch-shell.mjs?v=71';
+import {editor} from './sketch-input.mjs?v=72';
+import {sketchPreview} from './sketch-shell.mjs?v=72';
 designs.sketch={label:'Sketch',file:designs.formula.file,prefix:'Formula_',limits:[[342,430],[194,222],[88,148]]};
+designs.m3={label:'M3 Coupe',file:designs.formula.file,prefix:'Formula_',limits:[[358,408],[200,220],[104,120]]};
 const requested=new URLSearchParams(location.search).get('car'),key=Object.hasOwn(designs,requested)?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=ink-71&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=coupe-72&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
 const downloads={formula:'Formula_Exterior_Only.zip?v=halo-56',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
-const sketch=key==='sketch';
+const sketch=key==='sketch',study=key==='m3';
 document.body.classList.toggle('drawing',sketch);
 document.querySelector('#sketch').hidden=!sketch;
-document.querySelector('#base-download').hidden=sketch;
-if(!sketch){
+document.querySelector('#base-download').hidden=sketch||study;
+if(study){
+ document.querySelector('#back').href='./design-lab.html?car=sketch';
+ document.querySelector('#fit-note').textContent='Hand-shaped E92 coupe study for the RC chassis. Preview only.';
+ document.querySelector('#intro').textContent='E92 coupe study · Fixed wheel arches and four mounting holes';
+ viewer.cameraOrbit='53deg 73deg 105%';
+}else if(!sketch){
 document.querySelector('#base-download').download=downloads[key].split('_')[0]+' Shell.zip';
 document.querySelector('#base-download').href='./assets/'+downloads[key];
 }else{
@@ -50,20 +56,20 @@ function update(){
  try{
   const matched=matchesPreset();
   document.querySelector('#adjusted-download').hidden=!matched;
-  document.querySelector('#export-note').textContent=sketch?'':key==='cybertruck'?(matched?'This size has a matching CAD STEP export.':'Adjusted STEP available for 411 x 206 x 129 mm only. Other sizes are live previews.'):'Downloads use base dimensions.';
-  const result=sketch?sketchPreview(original,binary,left?[...profile].reverse():profile,values,mode.value,left?profile.glazing?.map(([u,t,b,id])=>[1-u,t,b,id]).reverse():profile.glazing,left?[...profile.lamps].reverse():profile.lamps,profile.views,measure.base):matched&&preset?{document:previewDocument(preset.document,preset.measure,preset.measure.base,mode.value),binary:preset.binary}:anchors?anchoredPreview(original,binary,measure,values,mode.value,anchors):{document:previewDocument(original,measure,values,mode.value),binary};
+  document.querySelector('#export-note').textContent=sketch||study?'':key==='cybertruck'?(matched?'This size has a matching CAD STEP export.':'Adjusted STEP available for 411 x 206 x 129 mm only. Other sizes are live previews.'):'Downloads use base dimensions.';
+  const result=study?sketchPreview(original,binary,null,values,mode.value,null,null,{study:true},measure.base):sketch?sketchPreview(original,binary,left?[...profile].reverse():profile,values,mode.value,left?profile.glazing?.map(([u,t,b,id])=>[1-u,t,b,id]).reverse():profile.glazing,left?[...profile.lamps].reverse():profile.lamps,profile.views,measure.base):matched&&preset?{document:previewDocument(preset.document,preset.measure,preset.measure.base,mode.value),binary:preset.binary}:anchors?anchoredPreview(original,binary,measure,values,mode.value,anchors):{document:previewDocument(original,measure,values,mode.value),binary};
   const next=URL.createObjectURL(packGlb(result.document,result.binary));
   if(currentUrl)retired.push(currentUrl);currentUrl=next;viewer.src=next;status.textContent='Updating proportions…';
  }catch(e){status.textContent=e.message;status.classList.add('error');}
 }
-viewer.addEventListener('load',()=>{retired.splice(0).forEach(u=>URL.revokeObjectURL(u));status.classList.remove('error');status.textContent=sketch?'Sketch to 3D · Live preview':key==='formula'?'Preview ready · Four post holes and side fasteners fixed':anchors?'Preview ready - wheel-opening position/profile and four post holes preserved':'Preview ready - chassis unchanged - downloads use base dimensions';});
+viewer.addEventListener('load',()=>{retired.splice(0).forEach(u=>URL.revokeObjectURL(u));status.classList.remove('error');status.textContent=study?'M3 Coupe · Live preview':sketch?'Sketch to 3D · Live preview':key==='formula'?'Preview ready · Four post holes and side fasteners fixed':anchors?'Preview ready - wheel-opening position/profile and four post holes preserved':'Preview ready - chassis unchanged - downloads use base dimensions';});
 viewer.addEventListener('error',()=>{status.textContent='The preview could not load. Reload to retry.';status.classList.add('error');});
 document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>viewer.cameraOrbit=button.dataset.view);
 try{
  if(key==='cybertruck'){const pr=await fetch('./assets/cybertruck-adjusted-411-206-129-full.glb?v=lamp-corners-32');if(pr.ok){preset=readGlb(await pr.arrayBuffer());preset.measure=measureExterior(preset.document,'Cybertruck_');}}
  const response=await fetch('./assets/'+design.file);if(!response.ok)throw Error('Model download failed');
  const parsed=readGlb(await response.arrayBuffer());original=parsed.document;binary=parsed.binary;
- measure=measureExterior(original,design.prefix);if(sketch){
+ measure=measureExterior(original,design.prefix);if(study)measure.base=[358,200,104];if(sketch){
   orient(true,352,88);
   const views={front:'90deg 90deg 105%',rear:'270deg 90deg 105%',top:'180deg 0deg 105%'};
   document.querySelectorAll('[data-view]').forEach((b,i)=>{

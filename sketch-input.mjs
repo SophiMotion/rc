@@ -1,8 +1,8 @@
 import {inferBody} from './sketch-body.mjs?v=71';
 import {batchEditor} from './sketch-batch.mjs?v=68';
 import {sheetEditor} from './sketch-sheet.mjs?v=67';
-import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=71';
-import {traceView} from './sketch-views.mjs?v=71';
+import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=72';
+import {traceView} from './sketch-views.mjs?v=72';
 export function editor(update,orient,showView){
  const el=id=>document.getElementById(id);
  const canvas=el('outline'),ctx=canvas.getContext('2d');
