@@ -1,6 +1,6 @@
 import {detectSheet} from './sketch-detect.mjs?v=66';
 // The scaled bitmap is display-only. Trace each crop from the original pixels.
-export function sheetEditor(readImage,traceCrop,commit){
+export function sheetEditor(register,readImage,traceCrop,commit){
  const el=id=>document.getElementById(id);
  const dialog=el('sheet'),canvas=el('sheet-canvas'),ctx=canvas.getContext('2d');
  const tabs=[...dialog.querySelectorAll('[data-kind]')],error=el('sheet-error');
@@ -36,10 +36,8 @@ export function sheetEditor(readImage,traceCrop,commit){
  el('sheet-reset').onclick=reset;
  el('sheet-close').onclick=()=>dialog.close();
  dialog.onclose=()=>{image?.close();image=null;start=null;canvas.width=1};
- el('pick-sheet').onclick=()=>el('drawing-sheet').click();
- el('drawing-sheet').onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;
-  e.target.value='';el('pick-sheet').disabled=true;el('sketch-error').textContent='';
+ register(el('drawing-sheet'),el('pick-sheet'),async file=>{
+  el('pick-sheet').disabled=true;el('sketch-error').textContent='';
   try{
    image=await readImage(file);
    const scale=1800/Math.max(image.width,image.height);
@@ -52,7 +50,7 @@ export function sheetEditor(readImage,traceCrop,commit){
   }catch{
    el('sketch-error').textContent='Use a PNG, JPG or WebP up to 12 MB.';
   }finally{el('pick-sheet').disabled=false}
- };
+ });
  function point(e){
   const r=canvas.getBoundingClientRect(),clamp=t=>Math.max(0,Math.min(1,t));
   return [clamp((e.clientX-r.left)/r.width)*canvas.width,clamp((e.clientY-r.top)/r.height)*canvas.height];

@@ -1,4 +1,4 @@
-import {sheetEditor} from './sketch-sheet.mjs?v=66';
+import {sheetEditor} from './sketch-sheet.mjs?v=67';
 import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=65';
 import {traceView} from './sketch-views.mjs?v=65';
 export function editor(update,orient,showView){
@@ -63,7 +63,6 @@ export function editor(update,orient,showView){
  profile.views={};
  const resets=[],handlers={};
  async function readImage(file){
-  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024)throw Error();
   return createImageBitmap(file);
  }
  function traceCrop(kind,img,[x,y,w,h],dark=false){
@@ -83,11 +82,52 @@ export function editor(update,orient,showView){
   }
   return {kind,result:kind==='side'?trace(data):traceView(data,kind),work};
  }
+ // Share the picker and drop path so validation, cancellation and tracing agree.
+ const uploads=new Map();
+ function register(input,button,load){
+  function accept(files){
+   if(button.disabled||!files.length)return;
+   const file=files[0];
+   if(files.length!==1){
+    el('sketch-error').textContent='Drop one image at a time.';
+    return;
+   }
+   if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024){
+    el('sketch-error').textContent='Use a PNG, JPG or WebP up to 12 MB.';
+    return;
+   }
+   load(file);
+  }
+  uploads.set(button,accept);
+  button.onclick=()=>input.click();
+  input.onchange=()=>{accept(input.files);input.value=''};
+ }
+ let active;
+ function highlight(button){
+  if(active===button)return;
+  active?.classList.remove('drag-over');
+  active=button;active?.classList.add('drag-over');
+ }
+ // Prevent a missed file drop from navigating away from unsaved work.
+ function handleDrag(e){
+  if(!e.dataTransfer?.types.includes('Files'))return;
+  e.preventDefault();
+  const button=e.target.closest?.('button');
+  const valid=uploads.has(button)&&!button.disabled&&!el('sheet').open;
+  if(e.type==='drop'){
+   highlight(null);
+   if(valid)uploads.get(button)(e.dataTransfer.files);
+  }else{
+   e.dataTransfer.dropEffect=valid?'copy':'none';
+   highlight(valid?button:null);
+  }
+ }
+ for(const type of ['dragenter','dragover','drop'])window.addEventListener(type,handleDrag);
+ window.addEventListener('dragleave',e=>{if(!e.relatedTarget)highlight(null)});
+ window.addEventListener('dragend',()=>highlight(null));
  function bind(input,button,kind,apply){
   let generation=0;
-  button.onclick=()=>input.click();
-  input.onchange=async()=>{
-   const file=input.files[0];if(!file)return;input.value='';
+  register(input,button,async file=>{
    const id=++generation;
    el('sketch-error').textContent='';button.disabled=true;
    try{
@@ -101,7 +141,7 @@ export function editor(update,orient,showView){
    }catch{
     el('sketch-error').textContent=kind!=='side'?'Use a clear outline on a light background. Keep the whole car in view.':'Try a clear dark outline on white paper, cropped to the car. PNG, JPG or WebP up to 12 MB.';
    }finally{if(id===generation)button.disabled=false}
-  };
+  });
   return ()=>{generation++;button.disabled=false};
  }
  for(const kind of ['front','rear','side','top']){
@@ -140,7 +180,7 @@ export function editor(update,orient,showView){
    showView('top');change();
   };
  }
- sheetEditor(readImage,traceCrop,results=>{
+ sheetEditor(register,readImage,traceCrop,results=>{
   for(const reset of resets)reset();
   for(const {kind,result,work} of results)handlers[kind](result,work);
   orient(left);el('reset').click();draw();

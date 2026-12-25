@@ -5,6 +5,10 @@
   const dictionary = new Map();
   const add = (en, zh, ja, ko) => dictionary.set(en, [en, zh, ja, ko]);
   const rows = `
+Drop an image on a view or click to browse. Images stay on this device.|将图片拖到对应视图，或点击选择文件。图片仅在本机处理。|各ビューに画像をドロップするか、クリックして選択してください。画像は端末内で処理されます。|각 뷰에 이미지를 놓거나 클릭해서 선택하세요. 이미지는 이 기기에서만 처리됩니다.
+Drop one sheet to auto-crop|拖入一张合图，自动裁剪|図面をドロップして自動切り抜き|도면 한 장을 놓으면 자동으로 잘라요
+Drop one image at a time.|请每次拖入一张图片。|画像は1枚ずつドロップしてください。|이미지를 한 장씩 놓아 주세요.
+PNG, JPG, WebP · 12 MB max|PNG、JPG、WebP · 最大 12 MB|PNG、JPG、WebP · 最大 12 MB|PNG, JPG, WebP · 최대 12 MB
 Automatic cropping works best with space between drawings.|各视图之间留白可提高自动裁剪的准确度。|図と図の間に余白があると自動切り抜きがより正確になります。|도면 사이에 여백을 두면 자동 자르기가 더 정확해집니다.
 Four drawings found. Check the labels, especially front and rear.|已识别四幅图。请核对标签，尤其是前视图和后视图。|4つの図を検出しました。特に前後のラベルを確認してください。|도면 4개를 찾았습니다. 특히 앞뒤 표시를 확인하세요.
 Could not separate four drawings. Select each view and drag around it.|无法自动分离四幅图。请依次选择视角并拖动框选。|4つの図を分離できませんでした。各方向を選び、ドラッグして範囲を指定してください。|도면 4개를 분리하지 못했습니다. 각 방향을 선택하고 드래그해 영역을 지정하세요.
