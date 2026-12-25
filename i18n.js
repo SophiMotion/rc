@@ -148,6 +148,7 @@ Front|前视图|前面|정면
 Rear|后视图|後面|후면
 Side|侧视图|側面|측면
 Top|俯视图|上面|윗면
+Chassis|底盘|シャーシ|섀시
 Reset view|重置视角|視点をリセット|시점 초기화
 Hide bodywork|隐藏车身|ボディを非表示|차체 숨기기
 Show bodywork|显示车身|ボディを表示|차체 표시

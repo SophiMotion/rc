@@ -1,14 +1,14 @@
 import {anchoredPreview} from './design-lab-anchors.mjs?v=fit-66';
 import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=halo-56';
 import {editor} from './sketch-input.mjs?v=79';
-import {sketchPreview} from './sketch-shell.mjs?v=79';
+import {sketchPreview} from './sketch-shell.mjs?v=80';
 designs.sketch={label:'Sketch',file:designs.formula.file,prefix:'Formula_',limits:[[342,430],[194,222],[88,148]]};
 designs.m3={label:'M3 Coupe',file:designs.formula.file,prefix:'Formula_',limits:[[382,408],[200,220],[112,120]]};
 const requested=new URLSearchParams(location.search).get('car'),key=Object.hasOwn(designs,requested)?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=trace-79&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=motion-80&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
 const downloads={formula:'Formula_Exterior_Only.zip?v=halo-56',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
@@ -57,30 +57,63 @@ const printTools=document.querySelector('#print-tools');
 printTools.hidden=!(sketch||study);
 document.querySelector('#print-switch').hidden=!sketch;
 document.querySelector('#print-help').hidden=study;
-const inspect=document.querySelector('#inspect-parts');
-let worker,packageURL,buildId=0,built=false,solidData,exploded=false;
-function renderSolid(){
- const solids=solidData.parts.map((src,i)=>{
-  if(!exploded)return src;
-  const p=src.slice();let j=0;
-  for(const [length,dx,dy,dz] of solidData.offsets[i]){
-   const end=j+length;
-   for(;j<end;j+=3){p[j]+=dx;p[j+1]+=dy;p[j+2]+=dz}
-  }
-  return p;
- });
- show(sketchPreview(original,binary,null,values,mode.value,null,null,{study:true,solids},values));
- inspect.textContent=exploded?'Assemble shell':'Explode shell';
+let worker,packageURL,buildId=0,built=false,solidData;
+const motion=document.querySelector('#motion'),amount=document.querySelector('#explode-amount');
+const explode=document.querySelector('#explode'),assemble=document.querySelector('#assemble'),pause=document.querySelector('#pause-motion');
+const home=document.querySelector('#home-view');
+if(study||sketch){
+ mode.add(new Option('Chassis','chassis'));
+ home.hidden=false;viewer.setAttribute('max-field-of-view','60deg');viewer.setAttribute('interaction-prompt','none');
+ home.onclick=()=>{
+  viewer.cameraOrbit=study?'53deg 73deg 105%':(left?'180':'0')+'deg 90deg 105%';
+  viewer.cameraTarget='auto auto auto';viewer.fieldOfView='auto';
+  if(progress)frameModel(progress);
+ };
 }
-inspect.onclick=()=>{if(built){exploded=!exploded;renderSolid()}};
-
+let frame=0,progress=0;
+function frameModel(t){
+ const lift=mode.value==='full'?Math.min(1,t/.37)*50:0;
+ viewer.cameraTarget=lift?'0m '+(45+lift)+'m 0m':'auto auto auto';
+ viewer.fieldOfView=(30+17*t)+'deg';
+}
+function seek(t){
+ progress=Math.min(1,Math.max(0,t));
+ // Avoid wrapping to the first keyframe at the clip duration.
+ viewer.currentTime=Math.min(progress,.99999)*(viewer.duration||1);
+ frameModel(progress);
+ amount.value=Math.round(progress*100);
+ document.querySelector('#explode-percent').textContent=amount.value+'%';
+ explode.disabled=progress>=1;assemble.disabled=progress<=0;pause.disabled=!frame;
+}
+function stop(){cancelAnimationFrame(frame);frame=0;pause.disabled=true}
+function run(target){
+ stop();
+ const start=performance.now(),from=progress;
+ const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.max(150,2100*Math.abs(target-from));
+ function tick(now){
+  const u=Math.min(1,(now-start)/duration);
+  if(u===1)stop();else frame=requestAnimationFrame(tick);
+  seek(from+(target-from)*u*u*(3-2*u));
+ }
+ frame=requestAnimationFrame(tick);
+}
+explode.onclick=()=>run(1);assemble.onclick=()=>run(0);pause.onclick=stop;
+amount.oninput=()=>{stop();seek(Number(amount.value)/100)};
+viewer.addEventListener('load',()=>{
+ motion.hidden=!built||mode.value==='chassis'||!viewer.availableAnimations.length;
+ if(!motion.hidden){viewer.animationName='Exploded view';viewer.play();viewer.pause();seek(0)}
+});
+function renderSolid(){
+ stop();motion.hidden=true;progress=0;frameModel(0);
+ show(sketchPreview(original,binary,null,values,mode.value,null,null,{study:true,solids:solidData.parts,offsets:solidData.offsets},values));
+}
 const printing=()=>study||(sketch&&printSwitch.checked);
 function invalidate(){
  if(sketch)document.querySelector('#trace-result').hidden=true;
  ++buildId;
  worker?.terminate();worker=null;built=false;
  if(packageURL)URL.revokeObjectURL(packageURL);
- packageURL=null;download.disabled=true;inspect.disabled=true;solidData=null;
+ packageURL=null;download.disabled=true;stop();motion.hidden=true;if(progress){frameModel(0);progress=0}solidData=null;
 
 }
 function show(result){
@@ -107,7 +140,7 @@ function generate(){
    if(data.error){fail(data.error);return}
    try{
     worker.terminate();worker=null;
-    solidData=data;renderSolid();built=true;inspect.disabled=false;
+    solidData=data;renderSolid();built=true;
     packageURL=URL.createObjectURL(new Blob([data.zip],{type:'application/zip'}));
     download.disabled=false;
     if(sketch){
@@ -141,7 +174,7 @@ download.onclick=()=>{
 printSwitch.onchange=()=>{sync();update()};
 function update(){
  invalidate();
- download.hidden=inspect.hidden=!printing();note.textContent='';
+ download.hidden=!printing();note.textContent='';
  if(sketch){
   document.querySelector('#fit-note').textContent=printing()?'Two body halves, separate glass, lamp housings, lenses and open grilles. Check fit before gluing.':'Concept preview. Width and windows are estimated. The shape adapts to the wheels and posts. Print fit has not been verified.';
  }

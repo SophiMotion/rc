@@ -337,7 +337,8 @@ export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,
  const study=views?.study;
  if(!study&&views?.details)colors.push([.065,.09,.14],[.38,.46,.56]);
  if(study)colors.push([.063,.084,.12],[.02,.027,.042],[.13,.18,.25]);
- const parts=views?.solids||(study?coupe(values):surfaces(profile,values,glazing,lamps,views,base));
+ const motion=[];
+ const parts=mode==="chassis"?[]:views?.solids||(study?coupe(values):surfaces(profile,values,glazing,lamps,views,base));
  let offset=(binary.length+3)&~3;
  const bytes=new Uint8Array(offset+parts.reduce((n,p,i)=>n+p.length*((views?.body||views?.details||study)&&i<2?8:4),0));bytes.set(binary);
  parts.forEach((p,i)=>{
@@ -357,9 +358,46 @@ export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,
    attributes.NORMAL=doc.accessors.push({bufferView:view,componentType:5126,count:p.length/3,type:'VEC3'})-1;
    offset+=normals.byteLength;
   }
-  const mesh=doc.meshes.push({primitives:[{attributes,material}]})-1;
-  root.children.push(doc.nodes.push({name:'Sketch_'+i,mesh})-1);
+  const ranges=views?.offsets?.[i]||[[p.length,0,0,0]];
+  // Keep the assembled buffers intact. Each printed part has a node
+  // with its own contiguous position and normal accessors.
+  let start=0;
+  for(const [length,dx,dy,dz] of ranges){
+   const attrs={};
+   for(const [kind,id] of Object.entries(attributes)){
+    const acc={...doc.accessors[id],byteOffset:start*4,count:length/3};
+    if(kind==='POSITION'){
+     acc.min=[Infinity,Infinity,Infinity];acc.max=[-Infinity,-Infinity,-Infinity];
+     for(let j=start;j<start+length;j++){
+      const k=j%3;acc.min[k]=Math.min(acc.min[k],p[j]);acc.max[k]=Math.max(acc.max[k],p[j]);
+     }
+    }
+    attrs[kind]=doc.accessors.push(acc)-1;
+   }
+   const mesh=doc.meshes.push({primitives:[{attributes:attrs,material}]})-1;
+   const node=doc.nodes.push({name:'Sketch_'+i+'_'+start,mesh})-1;
+   root.children.push(node);start+=length;
+   if(views?.offsets)motion.push([node,dx+(dy&&i===2?22:0),dy,dz]);
+  }
  });
+ if(motion.length){
+  const animation={name:'Exploded view',samplers:[],channels:[]};
+  const out=new Uint8Array(bytes.length+12+motion.length*36);out.set(bytes);
+  let cursor=bytes.length;
+  function track(values,type){
+   const bufferView=doc.bufferViews.push({buffer:0,byteOffset:cursor,byteLength:values.length*4})-1;
+   new Float32Array(out.buffer,cursor,values.length).set(values);cursor+=values.length*4;
+   return doc.accessors.push({bufferView,type,componentType:5126,count:3,...(type==='SCALAR'?{min:[0],max:[1]}:{})})-1;
+  }
+  const lift=mode==='full'?100:0,input=track([0,lift?.37:.1,1],'SCALAR');
+  for(const [node,x,y,z] of motion){
+   const output=track([0,0,0,0,0,lift,x,y,z+lift],'VEC3');
+   const sampler=animation.samplers.push({input,output,interpolation:'LINEAR'})-1;
+   animation.channels.push({sampler,target:{node,path:'translation'}});
+  }
+  doc.animations=[animation];doc.buffers[0].byteLength=out.length;
+  return {document:doc,binary:out};
+ }
  doc.buffers[0].byteLength=bytes.length;
  return {document:doc,binary:bytes};
 }
