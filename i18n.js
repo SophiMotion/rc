@@ -5,6 +5,14 @@
   const dictionary = new Map();
   const add = (en, zh, ja, ko) => dictionary.set(en, [en, zh, ja, ko]);
   const rows = `
+Upload combined views|上传四视图合图|4面図をアップロード|통합 도면 업로드
+Combined views|四视图合图|4面図|통합 도면
+Select a view, then drag over its drawing to replace the crop. Leave a small margin around each car.|选择视角，再拖动框选对应图形。请在车身四周留少量空白。|方向を選び、図をドラッグして範囲を指定します。車の周囲に少し余白を残してください。|방향을 선택한 뒤 그림 위를 드래그해 영역을 지정하세요. 차 주위에 여백을 조금 남겨 주세요.
+Reset crops|重置选区|範囲をリセット|영역 초기화
+Cancel|取消|キャンセル|취소
+Use four views|应用四视图|4面図を適用|도면 4개 적용
+Redraw the highlighted crop around one complete car on a light background.|请重新框选高亮区域，包含浅色背景上的一辆完整车辆。|明るい背景に車全体が1台入るように、選択範囲を描き直してください。|밝은 배경에 차 한 대가 온전히 들어가도록 강조된 영역을 다시 지정하세요.
+Use a PNG, JPG or WebP up to 12 MB.|请选择不超过 12 MB 的 PNG、JPG 或 WebP 文件。|12 MB 以下の PNG、JPG、WebP を選択してください。|12 MB 이하의 PNG, JPG 또는 WebP 파일을 사용하세요.
 Length extends the nose and tail. Wheel arches stay centered on the axles and all four post holes stay in place. Check adjusted dimensions in CAD before printing.|长度调整仅延伸车头和车尾。轮拱始终对准车轴，四个车身柱孔保持原位。打印前请在 CAD 中核对调整后的尺寸。|全長を伸ばすと前後の端が延びます。ホイールアーチは車軸に揃い、4 個のポスト穴は動きません。印刷前に CAD で寸法を確認してください。|길이를 늘리면 앞뒤 끝부분이 연장됩니다. 휠 아치는 차축에 맞춰지고 포스트 구멍 4개는 고정됩니다. 출력 전에 CAD에서 변경된 치수를 확인하세요.
 Length extends the ends. Width moves the fenders outward. Height raises the upper body from 126 to 132 mm. Wheel arches and four post holes stay aligned. Check adjusted dimensions in CAD before printing.|长度调整延伸两端，宽度调整向外扩展翼子板，高度可从 126 增至 132 毫米。轮拱和四个柱孔保持对齐。打印前请在 CAD 中核对尺寸。|全長は前後に、全幅はフェンダーの外側に広がります。全高は 126～132 mm です。ホイールアーチと 4 個のポスト穴の位置は維持されます。印刷前に CAD で寸法を確認してください。|길이는 앞뒤로, 너비는 펜더 바깥쪽으로 늘어납니다. 높이는 126~132 mm입니다. 휠 아치와 포스트 구멍 4개의 정렬이 유지됩니다. 출력 전에 CAD에서 치수를 확인하세요.
 Sketch views|草图视图|スケッチの向き|스케치 보기

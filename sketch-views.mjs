@@ -91,7 +91,7 @@ export function applyViews(sections,views,length,width,height){
    const t=.5-s.x/length;
    const v=sampleAt(top.profile,top.flip?1-t:t);
    // Avoid pinching the fenders and keep the deck wide enough for post holes.
-   const axle=Math.abs(s.x-(s.x>0?102.8:-106.6));
+   const axle=Math.abs(s.x-(s.x>0?103:-106.4));
    const f=clamp((61-axle)/35,0,1);
    return Math.max(v,.66+.31*f*f*(3-2*f));
   });

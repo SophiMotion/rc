@@ -1,4 +1,4 @@
-import {applyViews,drawFace} from './sketch-views.mjs?v=62';
+import {applyViews,drawFace} from './sketch-views.mjs?v=65';
 import {detectLamps,defaults,lampGeometry,paint} from './sketch-lamps.mjs?v=62';
 // Concept surfaces in chassis coordinates (mm). X points toward the nose.
 export const sample=[.58,.69,.73,.74,.75,.75,.75,.76,.79,.84,.91,.98,1,1,.999,.99,.976,.95,.91,.86,.81,.76,.72,.68,.64];
@@ -119,10 +119,8 @@ export function trace({data,width:w,height:h}){
  const lamps=detectLamps(data,w,start,end,roof,base);
  return {profile,left,lamps,length,height:clamp(Math.round(length*ratio-10),88,148),glazing};
 }
-export function surfaces(profile,[length,width,height],glazing,lamps=[],views){
+function sectionsFor(profile,[length,width,height],glazing,lamps,views,fixed){
  length-=.5; // Reserve 0.25 mm for the light and grille faces at either end.
- const body=[],glass=[],trim=[],light=[],tail=[];
- function quad(dst,a,b,c,d){dst.push(...a,...b,...c,...a,...c,...d)}
  const xs=new Set(Array.from({length:161},(_,i)=>length*(i/160-.5)));
  const pane=glazing?.map(([u,top,bottom])=>[(u-.5)*length,top*height,bottom*height]);
  if(pane)for(const [x] of pane)xs.add(x);
@@ -134,7 +132,13 @@ export function surfaces(profile,[length,width,height],glazing,lamps=[],views){
  }
  for(const sign of [-1,1]){
   for(let i=0;i<=24;i++)xs.add(sign*159+4*Math.cos(i*Math.PI/24));
-  for(let i=0;i<=40;i++)xs.add((sign>0?102.8:-106.6)+37*Math.cos(i*Math.PI/40));
+  for(let i=0;i<=40;i++)xs.add((sign>0?103:-106.4)+37*Math.cos(i*Math.PI/40));
+ }
+ // Keep exactly the same tessellation through the arches and post bores.
+ if(fixed){
+  const locked=x=>Math.abs(x-(x>0?103:-106.4))<=39||Math.abs(Math.abs(x)-159)<=5;
+  for(const x of xs)if(locked(x))xs.delete(x);
+  for(const {x} of fixed)if(locked(x))xs.add(x);
  }
  const smoothed=profile.map((p,i)=>(2*p+(profile[i-1]??p)+(profile[i+1]??p))/4);
  // Calibrate the height to the free span between the mounting decks.
@@ -146,7 +150,7 @@ export function surfaces(profile,[length,width,height],glazing,lamps=[],views){
   const m=(b-(smoothed[j-1]??a))/2,n=((smoothed[j+2]??b)-a)/2;
   const requested=height*(a+(b-a)*u*u*(3-2*u)+u*(1-u)*(m*(1-u)-n*u))/peak;
   const end=clamp((Math.abs(x)-length/2+33)/33,0,1)**2;
-  const dx=Math.abs(x-(x>0?102.8:-106.6));
+  const dx=Math.abs(x-(x>0?103:-106.4));
   const floor=dx<=37?19+Math.sqrt(Math.max(0,37**2-dx**2)):Math.max(9*end,19-16*(dx-37));
   const low=clamp((110-height)/22,0,1);
   const cap=height-(height-82)*clamp((Math.abs(x)-115)/39,0,1)-(18-10*low)*end;
@@ -167,6 +171,28 @@ export function surfaces(profile,[length,width,height],glazing,lamps=[],views){
   return {x,y,z,roof,belt,lift,floor,gap,edge:edges(x)};
  });
  applyViews(sections,views,length,width,height);
+ return sections;
+}
+export function surfaces(profile,values,glazing,lamps=[],views,base=values){
+ const [size,width,height]=values,length=size-.5;
+ const reference=sectionsFor(profile,base,glazing,lamps,views);
+ const sections=values.some((v,i)=>v!==base[i])?sectionsFor(profile,values,glazing,lamps,views,reference):reference;
+ const body=[],glass=[],trim=[],light=[],tail=[];
+ function quad(dst,a,b,c,d){dst.push(...a,...b,...c,...a,...c,...d)}
+ // Sample the original sketch at the same chassis X, even after a length edit.
+ let j=0;
+ for(const s of sections){
+  while(j<reference.length-2&&reference[j+1].x<s.x)j++;
+  const a=reference[j],b=reference[j+1],t=clamp((s.x-a.x)/(b.x-a.x),0,1);
+  const original=fn=>fn(a)+(fn(b)-fn(a))*t;
+  const mix=(u,v,k)=>u+(v-u)*k*k*(3-2*k);
+  const mount=clamp((Math.abs(Math.abs(s.x)-159)-5)/12,0,1);
+  s.z=mix(original(p=>p.z),s.z,mount);
+  s.belt=Math.min(s.belt,s.z-8);
+  const free=clamp((Math.abs(s.x-(s.x>0?103:-106.4))-39)/20,0,1);
+  s.rim=mix(original(p=>p.y-4-(p.skirt||0)),s.y-4-(s.skirt||0),free);
+  s.floor=mix(original(p=>p.floor),s.floor,free);
+ }
  const ends=[-1,1].map((dir,i)=>{
   const marks=views?.[i?'front':'rear']?.lamps;
   // Explicit face lamps replace the estimated corner strips. Keep actual
@@ -186,14 +212,14 @@ export function surfaces(profile,[length,width,height],glazing,lamps=[],views){
   }
  }
  for(const sign of [-1,1]){
-  function section({x,y,z,roof,belt,lift,floor,gap,edge,skirt=0,shoulder=0}){
+  function section({x,y,z,roof,belt,lift,floor,gap,edge,rim,skirt=0,shoulder=0}){
    const point=(a,b)=>[x,sign*a,b];
    const upper=edge?clamp(edge[0],belt+2,z-2.2):z-5;
    const lower=edge?clamp(edge[1],belt+.5,upper-.2):belt+2;
    const side=h=>point(roof+5+(y-roof-8)*(z-2-h)/(z-2-belt),h);
    return [point(0,z),point(32.75-gap,z),point(32.75+gap,z),point(roof,z),
     point(roof+5,z-2),side(upper),side(lower),point(y-3-shoulder*.45,belt),
-    point(y,belt-Math.min(3,(belt-floor)*.22)),point(y-.7-skirt*.22,belt-Math.min(7,(belt-floor)*.5)),point(y-4-skirt,floor+Math.min(2,(belt-floor)*.25)),point(y-4-skirt,floor)];
+    point(y,belt-Math.min(3,(belt-floor)*.22)),point(y-.7-skirt*.22,belt-Math.min(7,(belt-floor)*.5)),point(rim,floor+2),point(rim,floor)];
   }
   const rows=sections.map(section);
   for(let i=1;i<rows.length;i++){
@@ -201,7 +227,7 @@ export function surfaces(profile,[length,width,height],glazing,lamps=[],views){
    for(let k=0;k<a.length-1;k++){
     if(k===1&&(s.gap||prev.gap))continue;
     let dst=body;
-    if(k===5&&(pane?s.edge&&prev.edge:s.lift>5&&Math.abs(s.x)<length*.18))dst=glass;
+    if(k===5&&(glazing?s.edge&&prev.edge:s.lift>5&&Math.abs(s.x)<length*.18))dst=glass;
     if(k<3&&panes.has(s))dst=glass;
     if(k===10)dst=trim;
     if(k>=3&&k<10&&Math.abs(s.x)>length*.27){
@@ -253,12 +279,12 @@ export function surfaces(profile,[length,width,height],glazing,lamps=[],views){
  }
  return [body,glass,trim,light,tail];
 }
-export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,views){
+export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,views,base){
  const doc=structuredClone(original);delete doc.animations;
  const root=doc.nodes[0];
  root.children=mode==='shell'?[]:root.children.filter(i=>!doc.nodes[i].name?.startsWith('Formula_'));
  const colors=[[.025,.22,.82],[.014,.032,.062],[.018,.021,.03],[.85,.96,1],[.94,.015,.025]];
- const parts=surfaces(profile,values,glazing,lamps,views);
+ const parts=surfaces(profile,values,glazing,lamps,views,base);
  let offset=(binary.length+3)&~3;
  const bytes=new Uint8Array(offset+parts.reduce((n,p)=>n+p.length*4,0));bytes.set(binary);
  parts.forEach((p,i)=>{

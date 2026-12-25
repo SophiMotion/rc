@@ -1,5 +1,6 @@
-import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=62';
-import {traceView} from './sketch-views.mjs?v=62';
+import {sheetEditor} from './sketch-sheet.mjs?v=65';
+import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=65';
+import {traceView} from './sketch-views.mjs?v=65';
 export function editor(update,orient,showView){
  const el=id=>document.getElementById(id);
  const canvas=el('outline'),ctx=canvas.getContext('2d');
@@ -60,7 +61,19 @@ export function editor(update,orient,showView){
   el('reset').click();el('sketch-error').textContent='';change();
  };
  profile.views={};
- const resets=[];
+ const resets=[],handlers={};
+ async function readImage(file){
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024)throw Error();
+  return createImageBitmap(file);
+ }
+ function traceCrop(kind,img,[x,y,w,h]){
+  const work=document.createElement('canvas'),scale=900/Math.max(w,h);
+  work.width=Math.round(w*scale);work.height=Math.round(h*scale);
+  const c=work.getContext('2d');c.fillStyle='white';c.fillRect(0,0,work.width,work.height);
+  c.drawImage(img,x,y,w,h,0,0,work.width,work.height);
+  const data=c.getImageData(0,0,work.width,work.height);
+  return {kind,result:kind==='side'?trace(data):traceView(data,kind),work};
+ }
  function bind(input,button,kind,apply){
   let generation=0;
   button.onclick=()=>input.click();
@@ -69,15 +82,12 @@ export function editor(update,orient,showView){
    const id=++generation;
    el('sketch-error').textContent='';button.disabled=true;
    try{
-    if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024)throw Error();
-    const img=await createImageBitmap(file);
-    if(id!==generation){img.close();return}
-    const work=document.createElement('canvas'),scale=900/Math.max(img.width,img.height);
-    work.width=Math.round(img.width*scale);work.height=Math.round(img.height*scale);
-    const c=work.getContext('2d');c.fillStyle='white';c.fillRect(0,0,work.width,work.height);
-    c.drawImage(img,0,0,work.width,work.height);img.close();
-    const data=c.getImageData(0,0,work.width,work.height);
-    apply(kind==='side'?trace(data):traceView(data,kind),work);
+    const img=await readImage(file);
+    try{
+     if(id!==generation)return;
+     const {result,work}=traceCrop(kind,img,[0,0,img.width,img.height]);
+     apply(result,work);
+    }finally{img.close()}
     change();
    }catch{
     el('sketch-error').textContent=kind!=='side'?'Use a clear outline on a light background. Keep the whole car in view.':'Try a clear dark outline on white paper, cropped to the car. PNG, JPG or WebP up to 12 MB.';
@@ -93,7 +103,7 @@ export function editor(update,orient,showView){
    <button class="clear" aria-label="Remove ${kind} view" hidden>×</button>`;
   el('view-grid').append(card);
   const pick=card.firstElementChild,thumb=card.querySelector('canvas'),clear=card.lastElementChild;
-  const cancel=bind(el('drawing-'+kind),pick,kind,(result,source)=>{
+  handlers[kind]=(result,source)=>{
    if(kind==='side'){
     left=result.left;orient(left,result.length,result.height);
     profile.glazing=result.glazing;profile.lamps=result.lamps;profile.splice(0,65,...result.profile);
@@ -104,7 +114,8 @@ export function editor(update,orient,showView){
    pick.classList.add('loaded');pick.querySelector('b').hidden=true;
    if(kind==='top')el('turn-plan').hidden=false;
    if(kind!=='side')showView(kind);
-  });
+  };
+  const cancel=bind(el('drawing-'+kind),pick,kind,handlers[kind]);
   function remove(){
    cancel();
    if(kind==='side')restoreSide();else delete profile.views[kind];
@@ -120,5 +131,10 @@ export function editor(update,orient,showView){
    showView('top');change();
   };
  }
+ sheetEditor(readImage,traceCrop,results=>{
+  for(const reset of resets)reset();
+  for(const {kind,result,work} of results)handlers[kind](result,work);
+  orient(left);el('reset').click();draw();
+ });
  draw();return profile;
 }
