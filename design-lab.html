@@ -41,12 +41,12 @@
 #hybrid-info{font-size:12px;margin:7px 0 0}
 </style><link rel="stylesheet" href="./i18n.css?v=downloads-1">
 <script defer src="./i18n-copy.js?v=downloads-1"></script>
-<script defer src="./i18n.js?v=coupe-72"></script>
+<script defer src="./i18n.js?v=detail-73"></script>
 </head>
 <body><main><aside><a id="back" href="./#cybertruck">← Back to car</a><h1>Cybertruck design lab</h1><div class="eyebrow">Live proportions · prototype</div><p id="intro">Adjust the exterior in millimetres. The chassis and wheels stay fixed.</p><label for="car-choice">Design</label><select id="car-choice"><option value="cybertruck">Cybertruck</option><option value="track">Track</option><option value="rally">Rally</option><option value="formula">Formula</option><option value="m3">M3 Coupe · E92</option><option value="sketch">Sketch to 3D</option></select>
 <section id="sketch" hidden inert>
 <div id="references">
-<h2>Sketch views</h2><a style="display:inline-block;margin-top:8px;font-size:14px" href="./design-lab.html?car=m3&amp;v=coupe-72">Explore M3 Coupe study</a>
+<h2>Sketch views</h2><a style="display:inline-block;margin-top:8px;font-size:14px" href="./design-lab.html?car=m3&amp;v=detail-73">Explore M3 Coupe study</a>
 <p class="hint">Drop an image on a view or click to browse. Images stay on this device.</p>
 <button id="pick-sheet"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg><span><strong>Upload all views</strong><small>Drop 4 images or 1 combined sheet</small></span></button>
 <p class="hint">PNG, JPG, WebP · 12 MB per image</p>
@@ -56,6 +56,13 @@
 <p class="hint error" role="alert" id="sketch-error"></p>
 <p class="hint">Point the nose left or up in the top view. Draw closed outlines around lamps and windows.</p>
 </div>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="detail-mode" checked> <strong>Automatic details</strong></label>
+<p class="hint">Trim, mirrors and lamp interiors are estimated from traced shapes.</p>
+<details style="margin:12px 0"><summary style="cursor:pointer">Drawing dimensions (mm)</summary>
+<p class="hint">Optional. Enter shell dimensions directly, or include the drawing wheelbase to scale them to 209.4 mm.</p>
+<div id="drawing-size" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+<button id="apply-size" style="width:100%;margin-top:10px">Apply dimensions</button></details>
+<p class="hint" id="size-source" role="status"></p>
 <div id="hybrid-tools" hidden>
 <label><input type="checkbox" id="hybrid-mode" checked> <strong>Local AI · Body and lights</strong></label>
 <p id="hybrid-info" role="status">Add sketches to estimate the body and lights.</p>
@@ -81,4 +88,4 @@
 <canvas id="sheet-canvas"></canvas>
 <p class="error" id="sheet-error" role="alert"></p>
 <footer><button id="sheet-reset">Reset crops</button><button id="sheet-close">Cancel</button><button id="sheet-apply">Use four views</button></footer>
-</dialog><script type="module" src="./design-lab.js?v=coupe-72"></script></body></html>
+</dialog><script type="module" src="./design-lab.js?v=detail-73"></script></body></html>

@@ -1,14 +1,14 @@
 import {anchoredPreview} from './design-lab-anchors.mjs?v=fit-66';
 import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=halo-56';
-import {editor} from './sketch-input.mjs?v=72';
-import {sketchPreview} from './sketch-shell.mjs?v=72';
+import {editor} from './sketch-input.mjs?v=73';
+import {sketchPreview} from './sketch-shell.mjs?v=73';
 designs.sketch={label:'Sketch',file:designs.formula.file,prefix:'Formula_',limits:[[342,430],[194,222],[88,148]]};
 designs.m3={label:'M3 Coupe',file:designs.formula.file,prefix:'Formula_',limits:[[358,408],[200,220],[104,120]]};
 const requested=new URLSearchParams(location.search).get('car'),key=Object.hasOwn(designs,requested)?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=coupe-72&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=detail-73&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
 const downloads={formula:'Formula_Exterior_Only.zip?v=halo-56',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
@@ -29,15 +29,14 @@ document.querySelector('#base-download').href='./assets/'+downloads[key];
  document.querySelector('#fit-note').textContent='Concept preview. Width and windows are estimated. The shape adapts to the wheels and posts. Print fit has not been verified.';
 }
 let profile,left=true;
-function orient(facing,length,height){
+function orient(facing,length,height,width=200){
  left=facing;
  const orbit=(left?'180':'0')+'deg 90deg 105%';
  document.querySelectorAll('[data-view]')[2].dataset.view=orbit;
  viewer.cameraOrbit=orbit;
  if(length){
-  const previous=measure.base;
-  measure.base=[length,200,height];
-  values=measure.base.map((v,i)=>values&&values[i]!==previous[i]?Math.max(v,values[i]):v);sync();
+  measure.base=[length,width,height];
+  values=[...measure.base];sync();
  }
 }
 let original,binary,measure,values,timer,currentUrl,anchors,preset;const retired=[];
@@ -57,7 +56,7 @@ function update(){
   const matched=matchesPreset();
   document.querySelector('#adjusted-download').hidden=!matched;
   document.querySelector('#export-note').textContent=sketch||study?'':key==='cybertruck'?(matched?'This size has a matching CAD STEP export.':'Adjusted STEP available for 411 x 206 x 129 mm only. Other sizes are live previews.'):'Downloads use base dimensions.';
-  const result=study?sketchPreview(original,binary,null,values,mode.value,null,null,{study:true},measure.base):sketch?sketchPreview(original,binary,left?[...profile].reverse():profile,values,mode.value,left?profile.glazing?.map(([u,t,b,id])=>[1-u,t,b,id]).reverse():profile.glazing,left?[...profile.lamps].reverse():profile.lamps,profile.views,measure.base):matched&&preset?{document:previewDocument(preset.document,preset.measure,preset.measure.base,mode.value),binary:preset.binary}:anchors?anchoredPreview(original,binary,measure,values,mode.value,anchors):{document:previewDocument(original,measure,values,mode.value),binary};
+  const result=study?sketchPreview(original,binary,null,values,mode.value,null,null,{study:true},measure.base):sketch?sketchPreview(original,binary,left?[...profile].reverse():profile,values,mode.value,left?profile.glazing?.map(([u,t,b,id])=>[1-u,t,b,id]).reverse():profile.glazing,left?[...profile.lamps].reverse():profile.lamps,{...profile.views,details:profile.details},measure.base):matched&&preset?{document:previewDocument(preset.document,preset.measure,preset.measure.base,mode.value),binary:preset.binary}:anchors?anchoredPreview(original,binary,measure,values,mode.value,anchors):{document:previewDocument(original,measure,values,mode.value),binary};
   const next=URL.createObjectURL(packGlb(result.document,result.binary));
   if(currentUrl)retired.push(currentUrl);currentUrl=next;viewer.src=next;status.textContent='Updating proportions…';
  }catch(e){status.textContent=e.message;status.classList.add('error');}

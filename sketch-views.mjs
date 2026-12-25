@@ -1,4 +1,4 @@
-import {features} from './sketch-features.mjs?v=72';
+import {features} from './sketch-features.mjs?v=73';
 import {cornerInk} from './sketch-body.mjs?v=71';
 // Orthographic references are registered to the side sketch's bounding box.
 // Keep a symmetric body by measuring the span, not the paper's center line.
@@ -59,9 +59,9 @@ export function traceView({data,width:w,height:h},kind){
  const smooth=filled.map((v,i)=>(2*v+(filled[i-1]??v)+(filled[i+1]??v))/4);
  const peak=Math.max(...smooth);
  const profile=smooth.map(n=>clamp(n/peak,plan?.61:.44,1));
- const {faces,screens}=features(data,gray,w,left,right,top,base,limit,kind);
+ const {faces,screens,vents}=features(data,gray,w,left,right,top,base,limit,kind);
  const lamps=faces.find(Boolean)||null;
- return {profile,lamps,faces,screens,corner:plan?null:cornerInk(gray,w,left,right,top,base,limit,'face')};
+ return {aspect:plan?cross/along:down/across,vents,profile,lamps,faces,screens,corner:plan?null:cornerInk(gray,w,left,right,top,base,limit,'face')};
 }
 export function applyViews(sections,views,length,width,height){
  if(!views||!Object.keys(views).length)return;

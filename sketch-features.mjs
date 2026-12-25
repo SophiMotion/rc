@@ -2,7 +2,7 @@
 // A feature needs visible evidence; a body silhouette alone is insufficient.
 export function features(data,gray,w,left,right,top,base,limit,kind){
  const W=right-left+1,H=base-top+1,size=W*H;
- const panes=[],lamps=[[],[]],screens=[];
+ const vents=[],panes=[],lamps=[[],[]],screens=[];
  const plan=kind==='top',side=kind==='side';
  const mask=new Uint8Array(size),queue=new Int32Array(size);
  for(let j=0;j<size;j++){
@@ -62,6 +62,12 @@ export function features(data,gray,w,left,right,top,base,limit,kind){
    if(!side&&X>.32&&Math.abs(cx-.5)<.13)screens.push(bounds(true));
    continue;
   }
+  // Central closed apertures and lower bumper slots are not headlamps.
+  if(!side&&type!==3&&cy>.36&&cy<.89&&X>.057&&X<.85&&Y>.025&&Y<.23&&dx>dy*.72&&x0/W>.045&&x1/W<.955&&
+    (Math.abs(cx-.5)+X/2<.235||cy>.73||Math.abs(cx-.5)<.06)){
+   vents.push({lines:bounds().map(([u,a,b])=>[2*u-1,1-b,1-a]),area:n});
+   continue;
+  }
   if(side||cy<.22||cy>.73||Y>.23||Y<.009||X<.035||X>.97)continue;
   if(type!==3&&(dx<dy*.85||X>.44||Math.abs(cx-.5)<.15||Y<.023))continue;
   for(let i=0;i<2;i++){
@@ -74,7 +80,7 @@ export function features(data,gray,w,left,right,top,base,limit,kind){
  for(const pane of panes.sort((a,b)=>a[0][0]-b[0][0])){
   if(!glass.length||pane[0][0]>glass.at(-1)[0])glass.push(...pane);
  }
- return {glass:glass.length?glass:null,screens,faces:lamps.map(group=>group.sort((a,b)=>b.score-a.score)[0]?.lines??null)};
+ return {vents:vents.sort((a,b)=>b.area-a.area).slice(0,10),glass:glass.length?glass:null,screens,faces:lamps.map(group=>group.sort((a,b)=>b.score-a.score)[0]?.lines??null)};
 }
 
 function extent(lines,u){

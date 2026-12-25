@@ -1,8 +1,10 @@
+import {wheelFraction} from './sketch-size.mjs?v=73';
+import {sideDetails,endDetails} from './sketch-detail.mjs?v=73';
 import {coupe} from './m3-study.mjs?v=72';
-import {features,fitScreens} from './sketch-features.mjs?v=72';
+import {features,fitScreens} from './sketch-features.mjs?v=73';
 import {cornerInk,fittedBody,panelNormals} from './sketch-body.mjs?v=71';
 import {cabinInk,refine} from './sketch-hybrid.mjs?v=71';
-import {applyViews,drawFace,sampleAt} from './sketch-views.mjs?v=71';
+import {applyViews,drawFace,sampleAt} from './sketch-views.mjs?v=73';
 import {detectLamps,lampGeometry,paint} from './sketch-lamps.mjs?v=71';
 // Concept surfaces in chassis coordinates (mm). X points toward the nose.
 export const sample=[.58,.69,.73,.74,.75,.75,.75,.76,.79,.84,.91,.98,1,1,.999,.99,.976,.95,.91,.86,.81,.76,.72,.68,.64];
@@ -130,7 +132,7 @@ export function trace({data,width:w,height:h}){
   const line=region.candidates.find(c=>c[0][0]<.49&&c.at(-1)[0]<.9&&c.every(([,a,b])=>a>.14&&b-a<.38));
   if(!lamps[i]&&line)lamps[i]={vertical:false,red:false,lines:line.map(([u,b,t])=>[.18*u,.30+.48*b,.30+.48*t])};
  }
- return {corners,ink:cabinInk(gray,w,start,end,roof,base,limit),profile,left,lamps,length,height:clamp(Math.round(length*ratio-10),88,148),glazing};
+ return {aspect:ratio,axles:wheelFraction(gray,w,start,end,roof,base,limit),corners,ink:cabinInk(gray,w,start,end,roof,base,limit),profile,left,lamps,length,height:clamp(Math.round(length*ratio-10),88,148),glazing};
 }
 function sectionsFor(profile,[length,width,height],glazing,lamps,views,fixed){
  length-=.5; // Reserve 0.25 mm for the light and grille faces at either end.
@@ -192,7 +194,9 @@ export function surfaces(profile,values,glazing,lamps=[],views,base=values){
  const reference=sectionsFor(profile,base,glazing,lamps,views);
  if(views?.body)({profile,lamps,views}=fittedBody(profile,lamps,views));
  const sections=views?.body||values.some((v,i)=>v!==base[i])?sectionsFor(profile,values,glazing,lamps,views,reference):reference;
- const body=[],glass=[],trim=[],light=[],tail=[];
+ const body=[],glass=[],trim=[],light=[],tail=[],accent=[],steel=[];
+ const detailed=views?.details&&(glazing||views.front||views.rear||views.top)&&glazing!==sampleGlass;
+ const palette={body,glass,trim,light,tail,accent,steel,quad};
  function quad(dst,a,b,c,d){dst.push(...a,...b,...c,...a,...c,...d)}
  // Sample the original sketch at the same chassis X, even after a length edit.
  let j=0;
@@ -219,6 +223,25 @@ export function surfaces(profile,values,glazing,lamps=[],views,base=values){
  if(views?.cabin)refine(sections,views.cabin,length,height,glazing);
  const ends=[-1,1].map((dir,i)=>lamps[i]
   ?lampGeometry(lamps[i],dir,length,height,sections,trim,light,tail,false):{patches:[]});
+ if(detailed){
+  // Smooth noisy changes in perspective above the sills. Keep the original
+  // arch lip and deck heights, including the four mounting seats.
+  const raw=sections.map(s=>({...s}));
+  for(const s of sections){
+   let sum=0,y=0,roof=0,belt=0;
+   for(let j=1;j<raw.length-1;j++){
+    const a=raw[j],dx=Math.abs(a.x-s.x);
+    if(dx>23)continue;
+    const w=(raw[j+1].x-raw[j-1].x)*(1-dx/23)**2;
+    sum+=w;y+=w*a.y;roof+=w*a.roof;belt+=w*a.belt;
+   }
+   if(!sum)continue;
+   const fade=clamp((length/2-Math.abs(s.x))/22,0,1);
+   s.y=clamp(s.y+(y/sum-s.y)*fade*.9,s.rim+1,width/2);
+   s.roof=clamp(s.roof+(roof/sum-s.roof)*fade*.9,40,s.y-12);
+   s.belt=clamp(s.belt+(belt/sum-s.belt)*fade*.9,s.floor+3,s.z-8);
+  }
+ }
  fitScreens(sections,views,length,height,width);
  for(const s of sections){
   if(s.edge)s.belt=Math.max(s.floor+3,Math.min(s.belt,s.edge[1]-1.5));
@@ -234,6 +257,7 @@ export function surfaces(profile,values,glazing,lamps=[],views,base=values){
     point(y,belt-Math.min(3,(belt-floor)*.22)),point(y-.7-skirt*.22,belt-Math.min(7,(belt-floor)*.5)),point(rim,floor+2),point(rim,floor)];
   }
   const rows=sections.map(section);
+  if(detailed&&glazing)sideDetails(rows,sections,sign,width,palette);
   for(let i=1;i<rows.length;i++){
    const a=rows[i-1],b=rows[i],s=sections[i],prev=sections[i-1];
    for(let k=0;k<a.length-1;k++){
@@ -266,10 +290,11 @@ export function surfaces(profile,values,glazing,lamps=[],views,base=values){
    for(let k=3;k<11;k++)quad(k===10?trim:body,center(row[k]),row[k],row[k+1],center(row[k+1]));
    const reference=views?.[i?'front':'rear'];
    const face=reference?.faces?reference.faces[sign===(i?1:-1)?1:0]:reference?.lamps;
-   if(face)drawFace(face,row,sign,!!i,height,i?light:tail,trim,quad);
+   if(detailed&&reference)endDetails(row,sign,!!i,height,face,reference,palette);
+   else if(face)drawFace(face,row,sign,!!i,height,i?light:tail,trim,quad);
   }
  }
- return [body,glass,trim,light,tail];
+ return detailed?[body,glass,trim,light,tail,accent,steel]:[body,glass,trim,light,tail];
 }
 export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,views,base){
  const doc=structuredClone(original);delete doc.animations;
@@ -277,10 +302,11 @@ export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,
  root.children=mode==='shell'?[]:root.children.filter(i=>!doc.nodes[i].name?.startsWith('Formula_'));
  const colors=[[.025,.22,.82],[.014,.032,.062],[.018,.021,.03],[.85,.96,1],[.68,.74,.82]];
  const study=views?.study;
+ if(!study&&views?.details)colors.push([.065,.09,.14],[.38,.46,.56]);
  if(study)colors.push([.063,.084,.12],[.02,.027,.042],[.13,.18,.25]);
  const parts=study?coupe(values):surfaces(profile,values,glazing,lamps,views,base);
  let offset=(binary.length+3)&~3;
- const bytes=new Uint8Array(offset+parts.reduce((n,p,i)=>n+p.length*((views?.body||study)&&i<2?8:4),0));bytes.set(binary);
+ const bytes=new Uint8Array(offset+parts.reduce((n,p,i)=>n+p.length*((views?.body||views?.details||study)&&i<2?8:4),0));bytes.set(binary);
  parts.forEach((p,i)=>{
   if(!p.length)return;
   const min=[Infinity,Infinity,Infinity],max=min.map(()=>-Infinity);
@@ -288,10 +314,10 @@ export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,
   const array=new Float32Array(p);bytes.set(new Uint8Array(array.buffer),offset);
   const bufferView=doc.bufferViews.push({buffer:0,byteOffset:offset,byteLength:array.byteLength,target:34962})-1;
   const POSITION=doc.accessors.push({bufferView,componentType:5126,count:p.length/3,type:'VEC3',min,max})-1;
-  const material=doc.materials.push({doubleSided:study||i<3,pbrMetallicRoughness:{baseColorFactor:[...colors[i],1],metallicFactor:.19,roughnessFactor:.35}})-1;
+  const material=doc.materials.push({doubleSided:study||!!views?.details||i<3,pbrMetallicRoughness:{baseColorFactor:[...colors[i],1],metallicFactor:.19,roughnessFactor:.35}})-1;
   const attributes={POSITION};
   offset+=array.byteLength;
-  if((views?.body||study)&&i<2){
+  if((views?.body||views?.details||study)&&i<2){
    const normals=panelNormals(p);
    bytes.set(new Uint8Array(normals.buffer),offset);
    const view=doc.bufferViews.push({buffer:0,byteOffset:offset,byteLength:normals.byteLength,target:34962})-1;

@@ -1,8 +1,9 @@
+import {drawingSize} from './sketch-size.mjs?v=73';
 import {inferBody} from './sketch-body.mjs?v=71';
 import {batchEditor} from './sketch-batch.mjs?v=68';
 import {sheetEditor} from './sketch-sheet.mjs?v=67';
-import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=72';
-import {traceView} from './sketch-views.mjs?v=72';
+import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=73';
+import {traceView} from './sketch-views.mjs?v=73';
 export function editor(update,orient,showView){
  const el=id=>document.getElementById(id);
  const canvas=el('outline'),ctx=canvas.getContext('2d');
@@ -51,8 +52,28 @@ export function editor(update,orient,showView){
  const local=location.origin==='http://127.0.0.1:8980';
  const toggle=el('hybrid-mode'),info=el('hybrid-info');
  el('hybrid-tools').hidden=!local;
+ let side;
+ const detail=el('detail-mode');
+ const fields=['Length','Width','Height','Wheelbase'].map(name=>{
+  const label=document.createElement('label');
+  label.textContent=name;
+  const input=document.createElement('input');
+  input.type='number';input.min=1;input.step='any';input.style.cssText='display:block;width:100%;margin-top:3px';
+  label.append(input);el('drawing-size').append(label);return input;
+ });
+ function resize(clear=true){
+  if(clear)fields.forEach(i=>i.value='');
+  const mm=fields.map(i=>i.valueAsNumber>0?i.valueAsNumber:0);
+  const [l,w,h]=drawingSize(side,profile.views,mm);
+  orient(left,l,h,w);
+  el('size-source').textContent=mm.some(Boolean)?'Entered sizes fitted to slider limits.':side?.axles?'Estimated from wheel spacing and outlines.':'Estimated from view proportions and chassis limits.';
+ }
+ el('apply-size').onclick=()=>{resize(false);change()};
+ detail.onchange=()=>{profile.details=detail.checked&&!!(side||profile.views.top||profile.views.front||profile.views.rear);change()};
+ profile.details=false;
  let ink,corners,version=0,analysisTimer;
  function analyze(){
+  profile.details=detail.checked&&!!(side||profile.views.top||profile.views.front||profile.views.rear);
   if(!ink)profile.glazing=['front','rear','top'].some(k=>profile.views[k])?null:sampleGlass;
   if(!local)return;
   const id=++version;
@@ -88,7 +109,7 @@ export function editor(update,orient,showView){
  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))edit(e)};
  el('flip').onclick=()=>{left=!left;orient(left);analyze();change()};
  function restoreSide(){
-  left=true;orient(left,352,88);profile.glazing=sampleGlass;profile.lamps=[];
+  left=true;side=null;profile.glazing=sampleGlass;profile.lamps=[];
   profile.splice(0,65,...initial);ink=null;analyze();
  }
  el('example').onclick=()=>{
@@ -198,9 +219,10 @@ export function editor(update,orient,showView){
   const pick=card.firstElementChild,thumb=card.querySelector('canvas'),clear=card.lastElementChild;
   handlers[kind]=(result,source)=>{
    if(kind==='side'){
-    left=result.left;orient(left,result.length,result.height);
+    left=result.left;side=result;
     profile.glazing=result.glazing;profile.lamps=result.lamps;profile.splice(0,65,...result.profile);ink=result.ink;corners=result.corners;
    }else profile.views[kind]=result;
+   resize();
    analyze();
    thumb.width=source.width;thumb.height=source.height;
    thumb.getContext('2d').drawImage(source,0,0);
@@ -213,6 +235,7 @@ export function editor(update,orient,showView){
   function remove(){
    cancel();
    if(kind==='side')restoreSide();else{delete profile.views[kind];analyze()}
+   resize();
    thumb.width=1;thumb.hidden=clear.hidden=true;
    pick.classList.remove('loaded');pick.querySelector('b').hidden=false;
    if(kind==='top')el('turn-plan').hidden=true;
@@ -228,7 +251,7 @@ export function editor(update,orient,showView){
  function commit(results){
   for(const reset of resets)reset();
   for(const {kind,result,work} of results)handlers[kind](result,work);
-  orient(left);el('reset').click();draw();
+  resize();el('reset').click();draw();
  }
  const loadBatch=batchEditor(readImage,traceCrop,commit);
  sheetEditor(register,readImage,traceCrop,commit);
