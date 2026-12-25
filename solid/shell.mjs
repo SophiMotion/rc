@@ -31,6 +31,10 @@ export async function build({values,profile,plan,flip,ref,sections,audit=true}){
  const [L,W,H]=values;
  if(![L,W,H].every(Number.isFinite)||L<354||L>430||W<194||W>222||H<88||H>148)throw Error('Outside shell envelope');
  const end=L/2-2;
+ // Keep the construction sections and original sketch profiles for CAD.
+ const cad={end,W,H,sketch:!!ref,skins:{},windows:[],inserts:[]};
+ const outline=path=>path.toPolygons()[0];
+ const offsets=(path,...ds)=>ds.map(d=>outline(d?path.offset(d):path));
  const box=(x,y,z,a,b,c)=>M.cube([a,b,c]).translate([x,y,z]);
  const cyl=(x,y,z,r,h)=>M.cylinder(h,r,r,64).translate([x,y,z]);
  const poly=(points,r=1.5)=>new C([points],'EvenOdd').offset(-r,'Round',2,32).offset(r,'Round',2,32);
@@ -120,6 +124,7 @@ export async function build({values,profile,plan,flip,ref,sections,audit=true}){
   const e=end-inset;
   const xs=[-e,...stations.filter(x=>Math.abs(x)<e-.1),e];
   const v=[],tri=[];
+  const skin=cad.skins[inset]=[];
   let N;
   for(const x of xs){
    const rise=crown(x),y=outerWidth(x),cab=ease((rise-68)/31);
@@ -134,6 +139,7 @@ export async function build({values,profile,plan,flip,ref,sections,audit=true}){
    const half=[[edge-3,inset?-8:0],[edge-2,6],[edge-1.9,belt*.55],[edge,belt-3],[edge-1,belt-1],
     [edge-4,belt],[edge-7,belt+1],[rail+3,z-5],[rail+1,z-3],[rail-3,z-1.8],[rail*.55,z-.5]];
    const row=[[...half].reverse().map(([a,b])=>[-a,b]),half,[[0,z]]].flat();
+   skin.push({x,half});
    N=row.length;
    for(const [a,b] of row)v.push(x,a,b);
   }
@@ -164,6 +170,7 @@ export async function build({values,profile,plan,flip,ref,sections,audit=true}){
  const lining=loft(3.32).subtract(loft(5.4));
  const windowStock=outer.subtract(loft(4.1));
  function pane(name,path,side=false){
+  cad.windows.push({name,side,paths:offsets(path,0,-.26,2.5)});
   const extrude=c=>side?c.extrude(57).rotate([-90,0,0]).mirror([0,0,1]).translate([0,60,0]):c.extrude(115).translate([0,0,51]);
   const cut=extrude(path),glass=windowStock.intersect(extrude(path.offset(-.26)));
   const ledge=lining.intersect(extrude(path.offset(2.5)));
@@ -187,6 +194,7 @@ export async function build({values,profile,plan,flip,ref,sections,audit=true}){
  const at=(s,dir)=>s.rotate([90,0,90]).translate([end,0,0]).scale([dir,1,1]);
  const slab=(path,a,b)=>path.extrude(b-a).translate([0,0,a]);
  function insert(path,dir,both=true){
+  cad.inserts.push({dir,both,paths:offsets(path,.25,0,2.65)});
   const opening=at(slab(path.offset(.25),-9,5),dir);
   shell=shell.subtract(opening);
   if(both)shell=shell.subtract(mirror(opening));
@@ -195,6 +203,7 @@ export async function build({values,profile,plan,flip,ref,sections,audit=true}){
  function vent(name,path,dir,vertical,both=true){
   const hole=path.offset(-2.15);
   const surround=insert(path,dir,both).subtract(slab(hole,-6,3));
+  Object.assign(cad.inserts.at(-1),{name,vertical,hole:outline(hole),limit:outline(path.offset(-1.1)),bounds:hole.bounds()});
   const bars=[];
   const bounds=hole.bounds();
   const k=vertical?0:1;
@@ -215,6 +224,7 @@ export async function build({values,profile,plan,flip,ref,sections,audit=true}){
  function tracedLamp(name,outline,dir){
   const path=poly(outline,2.1),lens=path.offset(-2.2,'Round');
   const rim=insert(path,dir).subtract(slab(lens.offset(.25),-6,3));
+  Object.assign(cad.inserts.at(-1),{name:'Lights/'+name,lens:offsets(lens,.25,0,1.65)});
   const glass=slab(lens,-5.85,.8).add(slab(lens.offset(1.65),-7.6,-5.68));
   pair('Lights/'+name,at(rim,dir),2);
   pair('Lights/'+(dir>0?'Front':'Rear')+' lens',at(glass,dir),dir>0?3:4);
@@ -223,6 +233,7 @@ export async function build({values,profile,plan,flip,ref,sections,audit=true}){
  else{
  const light=poly([[35,44],[39,31],[59,31],[72,34],[78,45],[75,49],[50,48]],2.6);
  let cup=insert(light,1).subtract(slab(light.offset(-1.8),-1.65,3));
+ Object.assign(cad.inserts.at(-1),{name:"Lights/Headlight",inner:outline(light.offset(-1.8))});
  for(const y of [46,61.5]){
   cup=cup.add(cyl(y,39.9,-2,6.85,3)).subtract(cyl(y,39.9,-7,5.05,10));
   const disk=cyl(y,39.9,-7.4,6.45,1.8).add(cyl(y,39.9,-5.8,4.8,7.8))
@@ -237,19 +248,24 @@ export async function build({values,profile,plan,flip,ref,sections,audit=true}){
  const rear=poly([[29,49],[30,38],[44,33],[71,33],[77,39],[76,50],[54,51]],2.7);
  const blade=poly([[34,46],[72,46],[70,38],[47,38],[43,41],[67,41],[68,43],[34,43]],1);
  const housing=insert(rear,-1).subtract(slab(rear.offset(-2),-.95,3)).subtract(slab(blade.offset(.25),-6,2));
+ Object.assign(cad.inserts.at(-1),{name:"Lights/Taillight",inner:outline(rear.offset(-2)),lens:offsets(blade,.25,0,1.8)});
  const tail=slab(blade,-5.8,1.1).add(slab(blade.offset(1.8),-7.4,-5.6));
  pair('Lights/Taillight',at(housing,-1),2);
  pair('Lights/Rear lens',at(tail,-1),4);
  }
  const plate=poly([[-24,39],[-20,25],[20,25],[24,39]],2.8);
  add('Bumpers/Plate pocket',at(insert(plate,-1,false).subtract(slab(plate.offset(-2.4),-2,3)),-1),5);
+ Object.assign(cad.inserts.at(-1),{name:"Bumpers/Plate pocket",inner:outline(plate.offset(-2.4))});
  const apron=poly([[-71,5],[-68,14],[-39,18],[39,18],[68,14],[71,5]],2);
  let diffuser=insert(apron,-1,false).subtract(slab(apron.offset(-2),-1.7,3));
+ Object.assign(cad.inserts.at(-1),{name:"Bumpers/Diffuser",inner:outline(apron.offset(-2))});
  for(const y of [-15,0,15])diffuser=diffuser.add(box(y-1,6,-2,2,11,4));
  for(const y of [-36,-26,26,36])diffuser=diffuser.add(cyl(y,11,-2,4.55,4)).subtract(cyl(y,11,-3.35,2.8,6));
  add('Bumpers/Diffuser',at(diffuser,-1),2);
  const sideTool=path=>path.extrude(50).rotate([-90,0,0]).mirror([0,0,1]).translate([0,68,0]);
  const door=poly([[-34,8],[54,8],[52,56],[-30,57]],4);
+ cad.door=offsets(door,0,-1.05);
+ cad.handle=outline(poly([[-23,48],[-9,48],[-9,51.5],[-23,51.5]],1.65));
  const seam=sideTool(door.subtract(door.offset(-1.05))).subtract(outer.translate([0,-.75,0]));
  shell=shell.subtract(seam).subtract(mirror(seam));
  const handle=sideTool(poly([[-23,48],[-9,48],[-9,51.5],[-23,51.5]],1.65)).intersect(outer.translate([0,1.6,0]).subtract(outer.translate([0,-.6,0])));
@@ -280,7 +296,8 @@ export async function build({values,profile,plan,flip,ref,sections,audit=true}){
   'Prototype. Check clearances, material shrinkage and steering before use.'].join('\n'));
  const rack=box(20,-34,2,30,60,72);
  if(parts.some(p=>p.solid.intersect(rack).volume()>.001))throw Error('Camera clearance');
- return {matched:Object.keys(traces).filter(k=>traces[k]&&(k!=='split'||!traces.upper)),zip:zipSync(files,{level:1}),offsets:groups.map(list=>list.map(({points,delta})=>[points.length,...delta])),parts:groups.map(list=>{
+ cad.notes=files['Assembly.txt'];
+ return {cad,matched:Object.keys(traces).filter(k=>traces[k]&&(k!=='split'||!traces.upper)),zip:zipSync(files,{level:1}),offsets:groups.map(list=>list.map(({points,delta})=>[points.length,...delta])),parts:groups.map(list=>{
   const out=new Float32Array(list.reduce((n,p)=>n+p.points.length,0));
   let start=0;for(const {points:p} of list){out.set(p,start);start+=p.length}
   return out;

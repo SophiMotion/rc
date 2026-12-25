@@ -2,3 +2,11 @@ Third-party dependencies for browser-side geometry generation
 manifold-3d 3.2.1 (Apache-2.0) https://www.npmjs.com/package/manifold-3d/v/3.2.1
 fflate 0.8.2 (MIT) https://www.npmjs.com/package/fflate/v/0.8.2
 See accompanying license files.
+
+replicad-opencascadejs 1.2.1, Steve Genoud, LGPL-2.1-only
+https://www.npmjs.com/package/replicad-opencascadejs/v/1.2.1
+Source and build configuration: https://github.com/sgenoud/replicad/tree/5e4ad9bb5a35bb9ae0571e91c25fa1897ba0570c
+Includes Open CASCADE Technology, Copyright Open CASCADE SAS, LGPL 2.1 with OCCT exception
+https://github.com/Open-Cascade-SAS/OCCT
+The unmodified single-thread JS loader (renamed .mjs) and WASM library
+are loaded separately for STEP export. See replicad-LICENSE.txt.

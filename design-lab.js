@@ -8,7 +8,7 @@ const requested=new URLSearchParams(location.search).get('car'),key=Object.hasOw
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=glass-82&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=smooth-83&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
 const downloads={formula:'Formula_Exterior_Only.zip?v=halo-56',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
@@ -118,7 +118,7 @@ function renderSolid(){
 }
 const printing=()=>study||(sketch&&printSwitch.checked);
 const stepButton=document.querySelector('#step-zip'),stepNote=document.querySelector('#step-note');
-const stepHelp='STEP includes the complete shell and separate parts as faceted solids.';
+const stepHelp='Smooth STEP includes the assembled shell and separate CAD parts. Allow a few minutes.';
 let stepWorker,stepURL;
 function saveFile(url,suffix){
  const a=document.createElement('a');
@@ -127,17 +127,17 @@ function saveFile(url,suffix){
 }
 stepButton.onclick=()=>{
  if(!built||stepWorker)return;
- if(stepURL){saveFile(stepURL,' STEP');return}
+ if(stepURL){saveFile(stepURL,' Smooth STEP');return}
  const token=buildId;
  stepButton.disabled=true;
  stepNote.textContent='Preparing STEP…';
  function fail(){
   if(token!==buildId)return;
   stepWorker?.terminate();stepWorker=null;stepButton.disabled=false;
-  stepNote.textContent='STEP export failed. Try again.';
+  stepNote.textContent='Smooth STEP failed. Try a different profile or use the STL ZIP.';
  }
  try{
-  stepWorker=new Worker(new URL('./solid/step-worker.mjs?v=81',import.meta.url),{type:'module'});
+  stepWorker=new Worker(new URL('./solid/step-worker.mjs?v=83',import.meta.url),{type:'module'});
   stepWorker.onerror=fail;
   stepWorker.onmessage=({data})=>{
    if(token!==buildId)return;
@@ -146,9 +146,9 @@ stepButton.onclick=()=>{
    stepWorker.terminate();stepWorker=null;
    stepURL=URL.createObjectURL(new Blob([data.zip],{type:'application/zip'}));
    stepButton.disabled=false;stepNote.textContent=stepHelp;
-   saveFile(stepURL,' STEP');
+   saveFile(stepURL,' Smooth STEP');
   };
-  stepWorker.postMessage(solidData.zip);
+  stepWorker.postMessage(solidData.cad);
  }catch{fail()}
 };
 function invalidate(){
@@ -179,7 +179,7 @@ function generate(){
   status.textContent='Previous preview retained.';
  };
  try{
-  worker=new Worker(new URL('./solid/worker.mjs?v=82',import.meta.url),{type:'module'});
+  worker=new Worker(new URL('./solid/worker.mjs?v=83',import.meta.url),{type:'module'});
   worker.onerror=fail;
   worker.onmessage=({data})=>{
    if(token!==buildId)return;
