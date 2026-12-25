@@ -15,19 +15,6 @@ export function cabinInk(gray,w,start,end,roof,base,limit){
  }
  return cells;
 }
-export async function inferCabin(profile,ink,left){
- const line=Array.from(profile),grid=ink.slice();
- if(!left){
-  line.reverse();
-  for(let i=0;i<576;i+=48)grid.splice(i,48,...grid.slice(i,i+48).reverse());
- }
- const response=await fetch('/api/sketch/cabin',{method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({features:[...line,...grid]}),signal:AbortSignal.timeout(6000)});
- if(!response.ok)throw Error('Local inference unavailable');
- const {landmarks:p,model}=await response.json();
- if(model!=='cabin-1'||p?.length!==5||!p.every(n=>Number.isFinite(n)&&n>0&&n<1))throw Error('Invalid landmarks');
- return p;
-}
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 export function cabinPane([l,a,b,r,sill]){
  return Array.from({length:49},(_,i)=>{

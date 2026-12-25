@@ -1,8 +1,9 @@
-import {inferCabin,cabinPane} from './sketch-hybrid.mjs?v=69';
+import {inferBody} from './sketch-body.mjs?v=70';
+import {cabinPane} from './sketch-hybrid.mjs?v=70';
 import {batchEditor} from './sketch-batch.mjs?v=68';
 import {sheetEditor} from './sketch-sheet.mjs?v=67';
-import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=69';
-import {traceView} from './sketch-views.mjs?v=65';
+import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=70';
+import {traceView} from './sketch-views.mjs?v=70';
 export function editor(update,orient,showView){
  const el=id=>document.getElementById(id);
  const canvas=el('outline'),ctx=canvas.getContext('2d');
@@ -47,21 +48,23 @@ export function editor(update,orient,showView){
  const local=location.origin==='http://127.0.0.1:8980';
  const toggle=el('hybrid-mode'),info=el('hybrid-info');
  el('hybrid-tools').hidden=!local;
- let ink,version=0,analysisTimer;
+ let ink,corners,version=0,analysisTimer;
  function analyze(){
   if(!local)return;
   const id=++version;
   clearTimeout(analysisTimer);
-  delete profile.views.cabin;
+  delete profile.views.cabin;delete profile.views.body;
   if(!toggle.checked){info.textContent='Original outline tracing';return}
-  if(!ink){info.textContent='Add a side sketch to estimate the cabin and windows.';return}
-  info.textContent='Analyzing the side sketch…';
+  if(!ink&&!Object.keys(profile.views).length){info.textContent='Add sketches to estimate the body and lights.';return}
+  info.textContent='Analyzing body contours and lights…';
   analysisTimer=setTimeout(async()=>{
    try{
-    const landmarks=await inferCabin(profile,ink,left);
+    const result=await inferBody(profile,ink,left,corners);
     if(id!==version)return;
-    profile.views.cabin=landmarks;
-    info.textContent='Local model applied. Check the estimated windows.';
+    profile.views.body=result;
+    if(result.landmarks)profile.views.cabin=result.landmarks;
+    const found=Object.values(result.lights).some(Boolean)||profile.lamps.some(Boolean)||profile.views.front?.lamps||profile.views.rear?.lamps;
+    info.textContent=found?'Local model applied. Check the estimated body and lights.':'Local model applied. No clear lamp outlines found. Using sample lights.';
     draw();update();
    }catch{
     if(id===version)info.textContent='Local model unavailable. Using outline tracing.';
@@ -192,8 +195,9 @@ export function editor(update,orient,showView){
   handlers[kind]=(result,source)=>{
    if(kind==='side'){
     left=result.left;orient(left,result.length,result.height);
-    profile.glazing=result.glazing;profile.lamps=result.lamps;profile.splice(0,65,...result.profile);ink=result.ink;analyze();
+    profile.glazing=result.glazing;profile.lamps=result.lamps;profile.splice(0,65,...result.profile);ink=result.ink;corners=result.corners;
    }else profile.views[kind]=result;
+   analyze();
    thumb.width=source.width;thumb.height=source.height;
    thumb.getContext('2d').drawImage(source,0,0);
    thumb.style.transform='';thumb.hidden=clear.hidden=false;
@@ -204,7 +208,7 @@ export function editor(update,orient,showView){
   const cancel=bind(el('drawing-'+kind),pick,kind,handlers[kind]);
   function remove(){
    cancel();
-   if(kind==='side')restoreSide();else delete profile.views[kind];
+   if(kind==='side')restoreSide();else{delete profile.views[kind];analyze()}
    thumb.width=1;thumb.hidden=clear.hidden=true;
    pick.classList.remove('loaded');pick.querySelector('b').hidden=false;
    if(kind==='top')el('turn-plan').hidden=true;

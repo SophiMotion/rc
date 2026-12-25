@@ -1,3 +1,4 @@
+import {cornerInk} from './sketch-body.mjs?v=70';
 // Orthographic references are registered to the side sketch's bounding box.
 // Keep a symmetric body by measuring the span, not the paper's center line.
 const clamp=(x,a,b)=>Math.min(b,Math.max(x,a));
@@ -58,7 +59,7 @@ export function traceView({data,width:w,height:h},kind){
  const peak=Math.max(...smooth);
  const profile=smooth.map(n=>clamp(n/peak,plan?.61:.44,1));
  const lamps=plan?null:faceLights(data,w,left,right,top,base);
- return {profile,lamps};
+ return {profile,lamps,corner:plan?null:cornerInk(gray,w,left,right,top,base,limit,'face')};
 }
 
 // Fold the markings from both halves onto a single lamp outline.

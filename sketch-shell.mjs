@@ -1,5 +1,6 @@
-import {cabinInk,refine} from './sketch-hybrid.mjs?v=69';
-import {applyViews,drawFace} from './sketch-views.mjs?v=65';
+import {cornerInk,fittedBody,panelNormals} from './sketch-body.mjs?v=70';
+import {cabinInk,refine} from './sketch-hybrid.mjs?v=70';
+import {applyViews,drawFace,sampleAt} from './sketch-views.mjs?v=70';
 import {detectLamps,defaults,lampGeometry,paint} from './sketch-lamps.mjs?v=62';
 // Concept surfaces in chassis coordinates (mm). X points toward the nose.
 export const sample=[.58,.69,.73,.74,.75,.75,.75,.76,.79,.84,.91,.98,1,1,.999,.99,.976,.95,.91,.86,.81,.76,.72,.68,.64];
@@ -118,7 +119,8 @@ export function trace({data,width:w,height:h}){
  const length=ratio<.27?352:380;
  const glazing=traceGlass(gray,w,start,end,roof,base,ink,paper);
  const lamps=detectLamps(data,w,start,end,roof,base);
- return {ink:cabinInk(gray,w,start,end,roof,base,limit),profile,left,lamps,length,height:clamp(Math.round(length*ratio-10),88,148),glazing};
+ const corners=['left','right'].map(k=>cornerInk(gray,w,start,end,roof,base,limit,k));
+ return {corners,ink:cabinInk(gray,w,start,end,roof,base,limit),profile,left,lamps,length,height:clamp(Math.round(length*ratio-10),88,148),glazing};
 }
 function sectionsFor(profile,[length,width,height],glazing,lamps,views,fixed){
  length-=.5; // Reserve 0.25 mm for the light and grille faces at either end.
@@ -177,7 +179,8 @@ function sectionsFor(profile,[length,width,height],glazing,lamps,views,fixed){
 export function surfaces(profile,values,glazing,lamps=[],views,base=values){
  const [size,width,height]=values,length=size-.5;
  const reference=sectionsFor(profile,base,glazing,lamps,views);
- const sections=values.some((v,i)=>v!==base[i])?sectionsFor(profile,values,glazing,lamps,views,reference):reference;
+ if(views?.body)({profile,lamps,views}=fittedBody(profile,lamps,views));
+ const sections=views?.body||values.some((v,i)=>v!==base[i])?sectionsFor(profile,values,glazing,lamps,views,reference):reference;
  const body=[],glass=[],trim=[],light=[],tail=[];
  function quad(dst,a,b,c,d){dst.push(...a,...b,...c,...a,...c,...d)}
  // Sample the original sketch at the same chassis X, even after a length edit.
@@ -194,13 +197,22 @@ export function surfaces(profile,values,glazing,lamps=[],views,base=values){
   s.rim=mix(original(p=>p.y-4-(p.skirt||0)),s.y-4-(s.skirt||0),free);
   s.floor=mix(original(p=>p.floor),s.floor,free);
  }
+ // Fit the plan above the original lip, leaving room for the fixed wheel opening.
+ if(views?.body&&views.top){
+  for(const s of sections){
+   const u=.5-s.x/length,span=sampleAt(views.top.profile,views.top.flip?1-u:u);
+   const y=Math.max(s.rim+2,span*width/2);
+   s.roof=clamp(s.roof+y-s.y,40,y-10);s.y=y;
+  }
+ }
  const hybrid=views?.cabin?refine(sections,views.cabin,length,height,glazing):null;
  const ends=[-1,1].map((dir,i)=>{
   const marks=views?.[i?'front':'rear']?.lamps;
   // Explicit face lamps replace the estimated corner strips. Keep actual
   // side markings, even if the drawing shows separate side indicators.
   if(marks&&!lamps[i])return {patches:[]};
-  return lampGeometry(lamps[i]??defaults[1-i],dir,length,height,sections,trim,light,tail,!marks||marks.at(-1)[0]>=.96);
+  const fallback=views?.body&&i?{...defaults[0],red:false}:defaults[1-i];
+  return lampGeometry(lamps[i]??fallback,dir,length,height,sections,trim,light,tail,!marks||marks.at(-1)[0]>=.96);
  });
  // Keep glazing continuous even when the pencil line has small ripples.
  const panes=hybrid??new Set();
@@ -288,7 +300,7 @@ export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,
  const colors=[[.025,.22,.82],[.014,.032,.062],[.018,.021,.03],[.85,.96,1],[.94,.015,.025]];
  const parts=surfaces(profile,values,glazing,lamps,views,base);
  let offset=(binary.length+3)&~3;
- const bytes=new Uint8Array(offset+parts.reduce((n,p)=>n+p.length*4,0));bytes.set(binary);
+ const bytes=new Uint8Array(offset+parts.reduce((n,p,i)=>n+p.length*(views?.body&&i<2?8:4),0));bytes.set(binary);
  parts.forEach((p,i)=>{
   if(!p.length)return;
   const min=[Infinity,Infinity,Infinity],max=min.map(()=>-Infinity);
@@ -297,9 +309,17 @@ export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,
   const bufferView=doc.bufferViews.push({buffer:0,byteOffset:offset,byteLength:array.byteLength,target:34962})-1;
   const POSITION=doc.accessors.push({bufferView,componentType:5126,count:p.length/3,type:'VEC3',min,max})-1;
   const material=doc.materials.push({doubleSided:i<3,pbrMetallicRoughness:{baseColorFactor:[...colors[i],1],metallicFactor:.19,roughnessFactor:.35}})-1;
-  const mesh=doc.meshes.push({primitives:[{attributes:{POSITION},material}]})-1;
-  root.children.push(doc.nodes.push({name:'Sketch_'+i,mesh})-1);
+  const attributes={POSITION};
   offset+=array.byteLength;
+  if(views?.body&&i<2){
+   const normals=panelNormals(p);
+   bytes.set(new Uint8Array(normals.buffer),offset);
+   const view=doc.bufferViews.push({buffer:0,byteOffset:offset,byteLength:normals.byteLength,target:34962})-1;
+   attributes.NORMAL=doc.accessors.push({bufferView:view,componentType:5126,count:p.length/3,type:'VEC3'})-1;
+   offset+=normals.byteLength;
+  }
+  const mesh=doc.meshes.push({primitives:[{attributes,material}]})-1;
+  root.children.push(doc.nodes.push({name:'Sketch_'+i,mesh})-1);
  });
  doc.buffers[0].byteLength=bytes.length;
  return {document:doc,binary:bytes};

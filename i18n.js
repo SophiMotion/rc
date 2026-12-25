@@ -5,6 +5,11 @@
   const dictionary = new Map();
   const add = (en, zh, ja, ko) => dictionary.set(en, [en, zh, ja, ko]);
   const rows = `
+Local AI · Body and lights|本地 AI · 车身与车灯|ローカル AI · 車体とライト|로컬 AI · 차체와 조명
+Add sketches to estimate the body and lights.|添加草图来估算车身与车灯。|スケッチを追加すると車体とライトを推定します。|스케치를 추가하면 차체와 조명을 추정합니다.
+Analyzing body contours and lights…|正在分析车身轮廓与车灯…|車体の輪郭とライトを解析中…|차체 윤곽과 조명 분석 중…
+Local model applied. Check the estimated body and lights.|已应用本地模型，请检查车身与车灯。|ローカルモデルを適用しました。車体とライトを確認してください。|로컬 모델을 적용했습니다. 차체와 조명을 확인하세요.
+Local model applied. No clear lamp outlines found. Using sample lights.|已应用本地模型。未检测到清晰的车灯轮廓，使用示例车灯。|ローカルモデルを適用しました。輪郭が不明瞭なためサンプルのライトを使用します。|로컬 모델을 적용했습니다. 조명 윤곽이 불분명해 예시 조명을 사용합니다.
 Local AI · Cabin|本地 AI · 座舱|ローカル AI · キャビン|로컬 AI · 캐빈
 Add a side sketch to estimate the cabin and windows.|添加侧视图来估算座舱和车窗。|側面図を追加するとキャビンと窓を推定します。|측면도를 추가하면 캐빈과 창문을 추정합니다.
 Original outline tracing|原始轮廓描摹|元の輪郭をトレース|원본 윤곽 추적
