@@ -5,6 +5,8 @@
   const dictionary = new Map();
   const add = (en, zh, ja, ko) => dictionary.set(en, [en, zh, ja, ko]);
   const rows = `
+Length extends the nose and tail. Wheel arches stay centered on the axles and all four post holes stay in place. Check adjusted dimensions in CAD before printing.|长度调整仅延伸车头和车尾。轮拱始终对准车轴，四个车身柱孔保持原位。打印前请在 CAD 中核对调整后的尺寸。|全長を伸ばすと前後の端が延びます。ホイールアーチは車軸に揃い、4 個のポスト穴は動きません。印刷前に CAD で寸法を確認してください。|길이를 늘리면 앞뒤 끝부분이 연장됩니다. 휠 아치는 차축에 맞춰지고 포스트 구멍 4개는 고정됩니다. 출력 전에 CAD에서 변경된 치수를 확인하세요.
+Length extends the ends. Width moves the fenders outward. Height raises the upper body from 126 to 132 mm. Wheel arches and four post holes stay aligned. Check adjusted dimensions in CAD before printing.|长度调整延伸两端，宽度调整向外扩展翼子板，高度可从 126 增至 132 毫米。轮拱和四个柱孔保持对齐。打印前请在 CAD 中核对尺寸。|全長は前後に、全幅はフェンダーの外側に広がります。全高は 126～132 mm です。ホイールアーチと 4 個のポスト穴の位置は維持されます。印刷前に CAD で寸法を確認してください。|길이는 앞뒤로, 너비는 펜더 바깥쪽으로 늘어납니다. 높이는 126~132 mm입니다. 휠 아치와 포스트 구멍 4개의 정렬이 유지됩니다. 출력 전에 CAD에서 치수를 확인하세요.
 Sketch views|草图视图|スケッチの向き|스케치 보기
 Start with any view. Your sketches stay on this device.|可从任一视图开始。草图仅在本机处理。|どの向きからでも始められます。画像は端末内で処理されます。|어느 방향부터 시작해도 됩니다. 스케치는 이 기기에서만 처리됩니다.
 Point the nose left or up in the top view. Mark lamps in red or yellow.|俯视图的车头朝左或朝上。用红色或黄色标记车灯。|上面図は車の前を左か上に向け、ライトは赤か黄色で描いてください。|평면도는 앞이 왼쪽이나 위쪽을 향하게 하세요. 조명은 빨간색이나 노란색으로 표시하세요.

@@ -1,4 +1,4 @@
-import {anchoredPreview} from './design-lab-anchors.mjs?v=halo-56';
+import {anchoredPreview} from './design-lab-anchors.mjs?v=fit-64';
 import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=halo-56';
 import {editor} from './sketch-input.mjs?v=63';
 import {sketchPreview} from './sketch-shell.mjs?v=62';
@@ -7,7 +7,7 @@ const requested=new URLSearchParams(location.search).get('car'),key=Object.hasOw
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=sketch-63&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=fit-64&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
 const downloads={formula:'Formula_Exterior_Only.zip?v=halo-56',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
@@ -31,13 +31,17 @@ function orient(facing,length,height){
  if(length){
   const previous=measure.base;
   measure.base=[length,200,height];
-  values=measure.base.map((v,i)=>values&&values[i]!==previous[i]?values[i]:v);sync();
+  values=measure.base.map((v,i)=>values&&values[i]!==previous[i]?Math.max(v,values[i]):v);sync();
  }
 }
 let original,binary,measure,values,timer,currentUrl,anchors,preset;const retired=[];
 const axes=['Length','Width','Height'];let controls=[];
 function sync(){
- controls.forEach((row,i)=>row.querySelectorAll('input').forEach(el=>el.value=values[i].toFixed(0)));
+ controls.forEach((row,i)=>{
+  const min=Math.round(measure.base[i]);
+  row.querySelector('.bounds span').textContent=min+' mm';
+  row.querySelectorAll('input').forEach(el=>{el.min=min;el.value=values[i].toFixed(0);});
+ });
  document.querySelector('#dimension-summary').textContent=values.map(n=>n.toFixed(0)).join(' × ')+' mm';
 }
 const presetSize=[411,206,129];
@@ -71,14 +75,18 @@ try{
  }
  values=[...measure.base];
  if(key==='cybertruck'){const r=await fetch('./assets/cybertruck-anchors.json');if(!r.ok)throw Error('Chassis anchors unavailable');anchors=await r.json();
- document.querySelector('#fit-note').textContent='Wheel openings keep their original front-to-back position, height and profile; wider fenders extend outward over the fixed wheels. All four 8 mm post holes stay fixed in all directions. Pole tips remain at least 7 mm above the body. The rear deck is lowered continuously, without recessed mounting seats. Length adjusts the overhangs; height adjusts the upper body within 118-132 mm (126 mm recommended). Width starts at the base width; wheel-opening depth follows the wider fenders. Preview only: surrounding wall thickness, print fit and clearances still need CAD validation. The 411 x 206 x 129 mm preset has a matching CAD preview and STEP download; other adjusted sizes remain previews.';}
+ document.querySelector('#fit-note').textContent='Length extends the ends. Width moves the fenders outward. Height raises the upper body from 126 to 132 mm. Wheel arches and four post holes stay aligned. Check adjusted dimensions in CAD before printing.';}
+ if(key==='rally'||key==='track'){
+  anchors={model:key};
+  document.querySelector('#fit-note').textContent='Length extends the nose and tail. Wheel arches stay centered on the axles and all four post holes stay in place. Check adjusted dimensions in CAD before printing.';
+ }
  if(key==='formula'){
   anchors={model:key,limits:design.limits};
   document.querySelector('#fit-note').textContent='Length moves the nose forward or back. Width changes the wing spans. Height raises the rear wing. The chassis, cockpit, electronics cover, four post holes and four side fasteners stay in place. Adjusted sizes are previews only.';
  }
  axes.forEach((name,i)=>{
-  const minimum=anchors?(i===0?measure.base[0]-10:i===1?measure.base[1]:118):measure.base[i]*.85;
-  const [min,max]=design.limits?.[i] ?? [Math.ceil(minimum-1e-5),anchors&&i===2?132:Math.floor(measure.base[i]*1.15)];
+  const min=Math.round(measure.base[i]);
+  const max=design.limits?.[i][1] ?? (key==='cybertruck'&&i===2?132:Math.floor(measure.base[i]*1.15));
   const row=document.createElement('div');row.className='control';
   row.innerHTML=`<div class="control-head"><label for="dimension-${i}">${name}</label><div class="number"><input id="dimension-${i}" type="number" step="1" min="${min}" max="${max}" aria-label="${name} in millimetres"><span>mm</span></div></div><input aria-label="${name} slider" type="range" step="1" min="${min}" max="${max}"><div class="bounds"><span>${min} mm</span><span>${max} mm</span></div>`;
   document.querySelector('#controls').append(row);controls.push(row);
@@ -86,7 +94,8 @@ try{
   function set(input,commit=false){
    const n=input.valueAsNumber;
    if(!Number.isFinite(n)){if(commit)sync();return;}
-   values[i]=Math.max(min,Math.min(max,Math.round(n)));
+   // The first whole-mm tick represents the exact original CAD dimension.
+   values[i]=Math.round(n)<=Number(slider.min)?measure.base[i]:Math.min(max,Math.round(n));
    (input===number?slider:number).value=values[i].toFixed(0);
    if(commit)input.value=values[i].toFixed(0);
    document.querySelector('#dimension-summary').textContent=values.map(v=>v.toFixed(0)).join(' × ')+' mm';

@@ -7,6 +7,15 @@ export function lockedRegion([x,y,z],anchors){
 }
 export function deformPoint(p,measure,values,anchors){
  let [x,y,z]=p;
+ if(anchors.model==='rally'||anchors.model==='track'){
+  // Both axles, arch lips and post bores lie inside the fixed 332 mm span.
+  const end=x<0?-measure.low[0]:measure.high[0];
+  return [
+   x+Math.sign(x)*(values[0]-measure.base[0])*.5*smooth(166,end,Math.abs(x)),
+   y*(1+(values[1]-measure.base[1])/measure.base[1]*smooth(45,80,Math.abs(y))),
+   z+(values[2]-measure.base[2])*Math.max(0,(z-88)/(measure.high[2]-88))
+  ];
+ }
  if(anchors.model==='formula'){
   // Keep the central seam, post seats and electronics bay rigid. Move the
   // endplates as units and vary the wing spans and rear stay lengths.
@@ -31,7 +40,9 @@ export function anchoredPreview(source,binary,measure,values,mode,anchors){
  if(anchors.model==='formula'){
   if(values.some((v,i)=>v!==measure.base[i]&&(!Number.isInteger(v)||v<anchors.limits[i][0]||v>anchors.limits[i][1])))throw Error('Dimensions outside Formula preview range');
  }else if(values[0]<measure.base[0]-10-1e-5||values[1]<measure.base[1]-1e-5)throw Error('These dimensions would shrink into the fixed chassis features');
- const d=previewDocument(source,measure,measure.base,mode),bytes=binary.slice(),original=new DataView(binary.buffer,binary.byteOffset,binary.byteLength),out=new DataView(bytes.buffer);
+ const d=previewDocument(source,measure,measure.base,mode);
+ if(values.every((v,i)=>v===measure.base[i]))return {document:d,binary};
+ const bytes=binary.slice(),original=new DataView(binary.buffer,binary.byteOffset,binary.byteLength),out=new DataView(bytes.buffer);
  const done=new Set(),normalDone=new Set();
  function accessor(id){const a=d.accessors[id],v=d.bufferViews[a.bufferView];if(a.componentType!==5126||a.type!=='VEC3')throw Error('Unsupported mesh format');return {a,offset:(v.byteOffset||0)+(a.byteOffset||0),stride:v.byteStride||12};}
  function read(v,i){return [0,1,2].map(k=>original.getFloat32(v.offset+i*v.stride+k*4,true));}
