@@ -1,0 +1,4 @@
+Third-party dependencies for browser-side geometry generation
+manifold-3d 3.2.1 (Apache-2.0) https://www.npmjs.com/package/manifold-3d/v/3.2.1
+fflate 0.8.2 (MIT) https://www.npmjs.com/package/fflate/v/0.8.2
+See accompanying license files.

@@ -337,7 +337,7 @@ export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,
  const study=views?.study;
  if(!study&&views?.details)colors.push([.065,.09,.14],[.38,.46,.56]);
  if(study)colors.push([.063,.084,.12],[.02,.027,.042],[.13,.18,.25]);
- const parts=study?coupe(values):surfaces(profile,values,glazing,lamps,views,base);
+ const parts=views?.solids||(study?coupe(values):surfaces(profile,values,glazing,lamps,views,base));
  let offset=(binary.length+3)&~3;
  const bytes=new Uint8Array(offset+parts.reduce((n,p,i)=>n+p.length*((views?.body||views?.details||study)&&i<2?8:4),0));bytes.set(binary);
  parts.forEach((p,i)=>{
@@ -347,7 +347,7 @@ export function sketchPreview(original,binary,profile,values,mode,glazing,lamps,
   const array=new Float32Array(p);bytes.set(new Uint8Array(array.buffer),offset);
   const bufferView=doc.bufferViews.push({buffer:0,byteOffset:offset,byteLength:array.byteLength,target:34962})-1;
   const POSITION=doc.accessors.push({bufferView,componentType:5126,count:p.length/3,type:'VEC3',min,max})-1;
-  const material=doc.materials.push({doubleSided:study||!!views?.details||i<3,pbrMetallicRoughness:{baseColorFactor:[...colors[i],1],metallicFactor:.19,roughnessFactor:.35}})-1;
+  const material=doc.materials.push({doubleSided:study||!!views?.details||i<3,pbrMetallicRoughness:{baseColorFactor:[...colors[i],1],metallicFactor:.19,roughnessFactor:views?.solids&&i===1?.65:.35}})-1;
   const attributes={POSITION};
   offset+=array.byteLength;
   if((views?.body||views?.details||study)&&i<2){

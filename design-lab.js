@@ -1,14 +1,14 @@
 import {anchoredPreview} from './design-lab-anchors.mjs?v=fit-66';
 import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=halo-56';
 import {editor} from './sketch-input.mjs?v=76';
-import {sketchPreview} from './sketch-shell.mjs?v=76';
+import {sketchPreview} from './sketch-shell.mjs?v=77';
 designs.sketch={label:'Sketch',file:designs.formula.file,prefix:'Formula_',limits:[[342,430],[194,222],[88,148]]};
 designs.m3={label:'M3 Coupe',file:designs.formula.file,prefix:'Formula_',limits:[[358,408],[200,220],[104,120]]};
 const requested=new URLSearchParams(location.search).get('car'),key=Object.hasOwn(designs,requested)?requested:'cybertruck',design=designs[key];
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=fit-76&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=solid-77&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
 const downloads={formula:'Formula_Exterior_Only.zip?v=halo-56',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
@@ -18,7 +18,7 @@ document.querySelector('#sketch').hidden=!sketch;
 document.querySelector('#base-download').hidden=sketch||study;
 if(study){
  document.querySelector('#back').href='./design-lab.html?car=sketch';
- document.querySelector('#fit-note').textContent='Hand-shaped E92 coupe study for the RC chassis. Preview only.';
+ document.querySelector('#fit-note').textContent='Two body halves, separate glass, lamp housings, lenses and open grilles. Check fit before gluing.';
  document.querySelector('#intro').textContent='E92 coupe study · Fixed wheel arches and four mounting holes';
  viewer.cameraOrbit='53deg 73deg 105%';
 }else if(!sketch){
@@ -43,7 +43,8 @@ let original,binary,measure,values,timer,currentUrl,anchors,preset;const retired
 const axes=['Length','Width','Height'];let controls=[];
 function sync(){
  controls.forEach((row,i)=>{
-  const min=Math.round(measure.base[i]);
+  const min=Math.max(i===0&&sketch&&printSwitch.checked?354:0,Math.round(measure.base[i]));
+  if(values[i]<min&&sketch)values[i]=min;
   row.querySelector('.bounds span').textContent=min+' mm';
   row.querySelectorAll('input').forEach(el=>{el.min=min;el.value=values[i].toFixed(0);});
  });
@@ -51,17 +52,94 @@ function sync(){
 }
 const presetSize=[411,206,129];
 function matchesPreset(){return key==='cybertruck'&&values.every((v,i)=>Math.abs(v-presetSize[i])<.01);}
+const printSwitch=document.querySelector('#print-mode'),download=document.querySelector('#print-zip'),note=document.querySelector('#print-note');
+const printTools=document.querySelector('#print-tools');
+printTools.hidden=!(sketch||study);
+document.querySelector('#print-switch').hidden=!sketch;
+document.querySelector('#print-help').hidden=study;
+const inspect=document.querySelector('#inspect-parts');
+let worker,packageURL,buildId=0,built=false,solidData,exploded=false;
+function renderSolid(){
+ const solids=solidData.parts.map((src,i)=>{
+  if(!exploded)return src;
+  const p=src.slice();let j=0;
+  for(const [length,dx,dy,dz] of solidData.offsets[i]){
+   const end=j+length;
+   for(;j<end;j+=3){p[j]+=dx;p[j+1]+=dy;p[j+2]+=dz}
+  }
+  return p;
+ });
+ show(sketchPreview(original,binary,null,values,mode.value,null,null,{study:true,solids},values));
+ inspect.textContent=exploded?'Assemble shell':'Explode shell';
+}
+inspect.onclick=()=>{if(built){exploded=!exploded;renderSolid()}};
+
+const printing=()=>study||(sketch&&printSwitch.checked);
+function invalidate(){
+ ++buildId;
+ worker?.terminate();worker=null;built=false;
+ if(packageURL)URL.revokeObjectURL(packageURL);
+ packageURL=null;download.disabled=true;inspect.disabled=true;solidData=null;
+
+}
+function show(result){
+ const next=URL.createObjectURL(packGlb(result.document,result.binary));
+ if(currentUrl)retired.push(currentUrl);
+ currentUrl=next;viewer.src=next;status.textContent='Updating proportions…';
+}
+function generate(){
+ const token=buildId;
+ const dims=[...values];
+ note.textContent='Building solid parts…';
+ status.textContent='';
+ const fail=e=>{
+  if(token!==buildId)return;
+  console.error(e);
+  invalidate();note.textContent='Could not build this shell. Adjust the profile or dimensions.';
+  status.textContent='Previous preview retained.';
+ };
+ try{
+  worker=new Worker(new URL('./solid/worker.mjs?v=77',import.meta.url),{type:'module'});
+  worker.onerror=fail;
+  worker.onmessage=({data})=>{
+   if(token!==buildId)return;
+   if(data.error){fail(data.error);return}
+   try{
+    worker.terminate();worker=null;
+    solidData=data;renderSolid();built=true;inspect.disabled=false;
+    packageURL=URL.createObjectURL(new Blob([data.zip],{type:'application/zip'}));
+    download.disabled=false;
+    note.textContent='Prototype · Verify clearances and supports in your slicer.';
+   }catch(e){fail(e)}
+  };
+  const top=profile?.views?.top;
+  worker.postMessage({values:dims,profile:sketch?(left?[...profile].reverse():[...profile]):null,plan:top?.profile,flip:top?.flip});
+ }catch(e){fail(e)}
+}
+download.onclick=()=>{
+ if(!packageURL||!built)return;
+ const a=document.createElement('a');a.href=packageURL;a.download=(study?'M3':'Sketch')+' Shell '+values.join('x')+'.zip';a.click();
+};
+printSwitch.onchange=()=>{sync();update()};
 function update(){
+ invalidate();
+ download.hidden=inspect.hidden=!printing();note.textContent='';
+ if(sketch){
+  document.querySelector('#fit-note').textContent=printing()?'Two body halves, separate glass, lamp housings, lenses and open grilles. Check fit before gluing.':'Concept preview. Width and windows are estimated. The shape adapts to the wheels and posts. Print fit has not been verified.';
+ }
+ if(printing()){
+  if(values[0]<354){values[0]=354;sync()}
+  generate();return;
+ }
  try{
   const matched=matchesPreset();
   document.querySelector('#adjusted-download').hidden=!matched;
   document.querySelector('#export-note').textContent=sketch||study?'':key==='cybertruck'?(matched?'This size has a matching CAD STEP export.':'Adjusted STEP available for 411 x 206 x 129 mm only. Other sizes are live previews.'):'Downloads use base dimensions.';
   const result=study?sketchPreview(original,binary,null,values,mode.value,null,null,{study:true},measure.base):sketch?sketchPreview(original,binary,left?[...profile].reverse():profile,values,mode.value,left?profile.glazing?.map(([u,t,b,id])=>[1-u,t,b,id]).reverse():profile.glazing,left?[...profile.lamps].reverse():profile.lamps,{...profile.views,details:profile.details},measure.base):matched&&preset?{document:previewDocument(preset.document,preset.measure,preset.measure.base,mode.value),binary:preset.binary}:anchors?anchoredPreview(original,binary,measure,values,mode.value,anchors):{document:previewDocument(original,measure,values,mode.value),binary};
-  const next=URL.createObjectURL(packGlb(result.document,result.binary));
-  if(currentUrl)retired.push(currentUrl);currentUrl=next;viewer.src=next;status.textContent='Updating proportions…';
+  show(result);
  }catch(e){status.textContent=e.message;status.classList.add('error');}
 }
-viewer.addEventListener('load',()=>{retired.splice(0).forEach(u=>URL.revokeObjectURL(u));status.classList.remove('error');status.textContent=study?'M3 Coupe · Live preview':sketch?'Sketch to 3D · Live preview':key==='formula'?'Preview ready · Four post holes and side fasteners fixed':anchors?'Preview ready - wheel-opening position/profile and four post holes preserved':'Preview ready - chassis unchanged - downloads use base dimensions';});
+viewer.addEventListener('load',()=>{retired.splice(0).forEach(u=>URL.revokeObjectURL(u));status.classList.remove('error');status.textContent=built?'Solid shell preview':study?'M3 Coupe · Live preview':sketch?'Sketch to 3D · Live preview':key==='formula'?'Preview ready · Four post holes and side fasteners fixed':anchors?'Preview ready - wheel-opening position/profile and four post holes preserved':'Preview ready - chassis unchanged - downloads use base dimensions';});
 viewer.addEventListener('error',()=>{status.textContent='The preview could not load. Reload to retry.';status.classList.add('error');});
 document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>viewer.cameraOrbit=button.dataset.view);
 try{
@@ -90,7 +168,7 @@ try{
   document.querySelector('#fit-note').textContent='Length moves the nose forward or back. Width changes the wing spans. Height raises the rear wing. The chassis, cockpit, electronics cover, four post holes and four side fasteners stay in place. Adjusted sizes are previews only.';
  }
  axes.forEach((name,i)=>{
-  const min=Math.round(measure.base[i]);
+  const min=Math.max(i===0&&sketch&&printSwitch.checked?354:0,Math.round(measure.base[i]));
   const max=design.limits?.[i][1] ?? (key==='cybertruck'&&i===2?132:Math.floor(measure.base[i]*1.15));
   const row=document.createElement('div');row.className='control';
   row.innerHTML=`<div class="control-head"><label for="dimension-${i}">${name}</label><div class="number"><input id="dimension-${i}" type="number" step="1" min="${min}" max="${max}" aria-label="${name} in millimetres"><span>mm</span></div></div><input aria-label="${name} slider" type="range" step="1" min="${min}" max="${max}"><div class="bounds"><span>${min} mm</span><span>${max} mm</span></div>`;
@@ -100,7 +178,7 @@ try{
    const n=input.valueAsNumber;
    if(!Number.isFinite(n)){if(commit)sync();return;}
    // The first whole-mm tick represents the exact original CAD dimension.
-   values[i]=Math.round(n)<=Number(slider.min)?measure.base[i]:Math.min(max,Math.round(n));
+   invalidate();values[i]=Math.round(n)<=Number(slider.min)?(sketch?Number(slider.min):measure.base[i]):Math.min(max,Math.round(n));
    (input===number?slider:number).value=values[i].toFixed(0);
    if(commit)input.value=values[i].toFixed(0);
    document.querySelector('#dimension-summary').textContent=values.map(v=>v.toFixed(0)).join(' × ')+' mm';
@@ -113,6 +191,6 @@ try{
  document.querySelector('#reset').onclick=()=>{clearTimeout(timer);values=[...measure.base];sync();update();};
  document.querySelector('#load-preset').hidden=key!=='cybertruck';
  document.querySelector('#load-preset').onclick=()=>{clearTimeout(timer);values=[...presetSize];sync();update();};
- mode.onchange=()=>{clearTimeout(timer);update();};sync();update();
+ mode.onchange=()=>{clearTimeout(timer);if(built)renderSolid();else update();};sync();update();
 }catch(e){status.textContent='Unable to load '+design.label+': '+e.message;status.classList.add('error');}
-window.addEventListener('pagehide',()=>{clearTimeout(timer);if(currentUrl)URL.revokeObjectURL(currentUrl);retired.forEach(u=>URL.revokeObjectURL(u));});
+window.addEventListener('pagehide',()=>{invalidate();clearTimeout(timer);if(currentUrl)URL.revokeObjectURL(currentUrl);retired.forEach(u=>URL.revokeObjectURL(u));});

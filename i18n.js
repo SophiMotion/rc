@@ -10,6 +10,17 @@ E92 coupe study · Fixed wheel arches and four mounting holes|E92 双门跑车 �
 Window outlines incomplete. Glass estimated from the roof and sill.|车窗轮廓不完整，已根据车顶和窗台估算。|窓の輪郭が不完全なため、屋根と窓下端から推定しました。|창문 윤곽이 불완전해 지붕과 창 하단을 기준으로 추정했습니다.
 Scaled to the 209.4 mm chassis wheelbase.|已按底盘 209.4 mm 轴距缩放。|シャーシのホイールベース209.4 mmに合わせました。|섀시 휠베이스 209.4 mm에 맞게 조정했습니다.
 Chassis fit estimated from the silhouette.|已按轮廓估算底盘适配尺寸。|輪郭からシャーシに合うサイズを推定しました。|윤곽에서 섀시에 맞는 크기를 추정했습니다.
+Explode shell|分解车壳|シェルを分解|셸 분해
+Assemble shell|组装车壳|シェルを組み立て|셸 조립
+Build shell for printing|生成打印车壳|印刷用シェルを生成|출력용 셸 만들기
+Fits the silhouette to a two-piece coupe with standard windows, lights and grilles. Minimum length 354 mm.|根据轮廓生成两段式跑车，配标准车窗、灯和格栅。最短 354 mm。|輪郭に合わせて標準の窓、ライト、グリル付きの2分割クーペを生成します。最短354 mm。|윤곽을 표준 창문, 램프, 그릴이 있는 분할 쿠페에 맞춥니다. 최소 길이 354 mm.
+Download shell STL ZIP|下载车壳 STL ZIP|シェル STL ZIP をダウンロード|셸 STL ZIP 다운로드
+Building solid parts…|正在生成实体零件…|ソリッド部品を生成中…|솔리드 부품 생성 중…
+Could not build this shell. Adjust the profile or dimensions.|无法生成车壳，请调整轮廓或尺寸。|シェルを生成できません。輪郭か寸法を調整してください。|셸을 생성할 수 없습니다. 윤곽이나 치수를 조정하세요.
+Previous preview retained.|保留上次预览。|前のプレビューを保持しました。|이전 미리보기를 유지했습니다.
+Prototype · Verify clearances and supports in your slicer.|原型 · 请在切片软件中检查间隙和支撑。|試作版 · スライサーで隙間とサポートを確認してください。|시제품 · 슬라이서에서 간격과 서포트를 확인하세요.
+Solid shell preview|实体车壳预览|ソリッドシェルのプレビュー|솔리드 셸 미리보기
+Two body halves, separate glass, lamp housings, lenses and open grilles. Check fit before gluing.|两段车身，独立车窗、灯壳、灯片和镂空格栅。粘接前请试装。|前後ボディと独立した窓、灯体、レンズ、開口グリル。接着前に仮組みしてください。|분할 차체와 별도 창문, 램프 하우징, 렌즈, 개방형 그릴. 접착 전에 가조립하세요.
 Automatic details|自动细节|自動ディテール|자동 디테일
 Trim, mirrors and lamp interiors are estimated from traced shapes.|根据轮廓估算饰条、后视镜和车灯内部结构。|輪郭からトリム、ミラー、ライト内部を推定します。|윤곽에서 트림, 미러, 램프 내부를 추정합니다.
 Explore M3 Coupe study|查看 M3 双门跑车|M3クーペを見る|M3 쿠페 보기
