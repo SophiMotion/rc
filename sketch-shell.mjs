@@ -1,3 +1,4 @@
+import {cabinInk,refine} from './sketch-hybrid.mjs?v=69';
 import {applyViews,drawFace} from './sketch-views.mjs?v=65';
 import {detectLamps,defaults,lampGeometry,paint} from './sketch-lamps.mjs?v=62';
 // Concept surfaces in chassis coordinates (mm). X points toward the nose.
@@ -117,7 +118,7 @@ export function trace({data,width:w,height:h}){
  const length=ratio<.27?352:380;
  const glazing=traceGlass(gray,w,start,end,roof,base,ink,paper);
  const lamps=detectLamps(data,w,start,end,roof,base);
- return {profile,left,lamps,length,height:clamp(Math.round(length*ratio-10),88,148),glazing};
+ return {ink:cabinInk(gray,w,start,end,roof,base,limit),profile,left,lamps,length,height:clamp(Math.round(length*ratio-10),88,148),glazing};
 }
 function sectionsFor(profile,[length,width,height],glazing,lamps,views,fixed){
  length-=.5; // Reserve 0.25 mm for the light and grille faces at either end.
@@ -193,6 +194,7 @@ export function surfaces(profile,values,glazing,lamps=[],views,base=values){
   s.rim=mix(original(p=>p.y-4-(p.skirt||0)),s.y-4-(s.skirt||0),free);
   s.floor=mix(original(p=>p.floor),s.floor,free);
  }
+ const hybrid=views?.cabin?refine(sections,views.cabin,length,height,glazing):null;
  const ends=[-1,1].map((dir,i)=>{
   const marks=views?.[i?'front':'rear']?.lamps;
   // Explicit face lamps replace the estimated corner strips. Keep actual
@@ -201,8 +203,8 @@ export function surfaces(profile,values,glazing,lamps=[],views,base=values){
   return lampGeometry(lamps[i]??defaults[1-i],dir,length,height,sections,trim,light,tail,!marks||marks.at(-1)[0]>=.96);
  });
  // Keep glazing continuous even when the pencil line has small ripples.
- const panes=new Set();
- for(const direction of [-1,1]){
+ const panes=hybrid??new Set();
+ if(!hybrid)for(const direction of [-1,1]){
   const span=sections.filter(s=>s.x*direction>0&&s.lift>6&&Math.abs(s.x)<(height<101?105:151));
   if(span.length<3)continue;
   const edge=direction>0?span.at(-1):span[0];
@@ -227,7 +229,7 @@ export function surfaces(profile,values,glazing,lamps=[],views,base=values){
    for(let k=0;k<a.length-1;k++){
     if(k===1&&(s.gap||prev.gap))continue;
     let dst=body;
-    if(k===5&&(glazing?s.edge&&prev.edge:s.lift>5&&Math.abs(s.x)<length*.18))dst=glass;
+    if(k===5&&((hybrid||glazing)?s.edge&&prev.edge:s.lift>5&&Math.abs(s.x)<length*.18))dst=glass;
     if(k<3&&panes.has(s))dst=glass;
     if(k===10)dst=trim;
     if(k>=3&&k<10&&Math.abs(s.x)>length*.27){

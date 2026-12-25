@@ -5,6 +5,12 @@
   const dictionary = new Map();
   const add = (en, zh, ja, ko) => dictionary.set(en, [en, zh, ja, ko]);
   const rows = `
+Local AI · Cabin|本地 AI · 座舱|ローカル AI · キャビン|로컬 AI · 캐빈
+Add a side sketch to estimate the cabin and windows.|添加侧视图来估算座舱和车窗。|側面図を追加するとキャビンと窓を推定します。|측면도를 추가하면 캐빈과 창문을 추정합니다.
+Original outline tracing|原始轮廓描摹|元の輪郭をトレース|원본 윤곽 추적
+Analyzing the side sketch…|正在分析侧视图…|側面図を解析中…|측면도 분석 중…
+Local model applied. Check the estimated windows.|已应用本地模型，请检查车窗。|ローカルモデルを適用しました。窓の形状を確認してください。|로컬 모델을 적용했습니다. 창문을 확인하세요.
+Local model unavailable. Using outline tracing.|本地模型不可用，使用轮廓描摹。|ローカルモデルが使えないため輪郭をトレースします。|로컬 모델을 사용할 수 없어 윤곽을 추적합니다.
 Upload all views|上传四视图|4面図をアップロード|전체 도면 업로드
 Drop 4 images or 1 combined sheet|拖入 4 张图片或 1 张合图|画像4枚または図面1枚をドロップ|이미지 4장 또는 통합 도면 1장
 PNG, JPG, WebP · 12 MB per image|PNG、JPG、WebP · 每张 12 MB|PNG、JPG、WebP · 1枚 12 MBまで|PNG, JPG, WebP · 장당 12 MB

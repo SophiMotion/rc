@@ -1,6 +1,7 @@
+import {inferCabin,cabinPane} from './sketch-hybrid.mjs?v=69';
 import {batchEditor} from './sketch-batch.mjs?v=68';
 import {sheetEditor} from './sketch-sheet.mjs?v=67';
-import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=65';
+import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=69';
 import {traceView} from './sketch-views.mjs?v=65';
 export function editor(update,orient,showView){
  const el=id=>document.getElementById(id);
@@ -17,10 +18,11 @@ export function editor(update,orient,showView){
   ctx.strokeStyle='#99ccff';ctx.lineWidth=5;ctx.lineJoin='round';ctx.stroke();
   ctx.lineTo(580,183);ctx.lineTo(20,183);
   ctx.fillStyle='#3679ee55';ctx.fill();
-  if(profile.glazing){
+  const glass=!profile.glazing&&profile.views.cabin?cabinPane(profile.views.cabin).map(([x,t,b])=>[left?x:1-x,t,b]):profile.glazing;
+  if(glass){
    ctx.save();ctx.clip();ctx.beginPath();
-   for(const [u,top] of profile.glazing)ctx.lineTo(20+560*u,183-160*top);
-   for(const [u,,bottom] of [...profile.glazing].reverse())ctx.lineTo(20+560*u,183-160*bottom);
+   for(const [u,top] of glass)ctx.lineTo(20+560*u,183-160*top);
+   for(const [u,,bottom] of [...glass].reverse())ctx.lineTo(20+560*u,183-160*bottom);
    ctx.closePath();ctx.fillStyle='#101c2f';ctx.fill();
    ctx.lineWidth=1.5;ctx.strokeStyle='#84b9f2';ctx.stroke();ctx.restore();
   }
@@ -42,20 +44,45 @@ export function editor(update,orient,showView){
   }
  }
  let timer,last,left=true;
+ const local=location.origin==='http://127.0.0.1:8980';
+ const toggle=el('hybrid-mode'),info=el('hybrid-info');
+ el('hybrid-tools').hidden=!local;
+ let ink,version=0,analysisTimer;
+ function analyze(){
+  if(!local)return;
+  const id=++version;
+  clearTimeout(analysisTimer);
+  delete profile.views.cabin;
+  if(!toggle.checked){info.textContent='Original outline tracing';return}
+  if(!ink){info.textContent='Add a side sketch to estimate the cabin and windows.';return}
+  info.textContent='Analyzing the side sketch…';
+  analysisTimer=setTimeout(async()=>{
+   try{
+    const landmarks=await inferCabin(profile,ink,left);
+    if(id!==version)return;
+    profile.views.cabin=landmarks;
+    info.textContent='Local model applied. Check the estimated windows.';
+    draw();update();
+   }catch{
+    if(id===version)info.textContent='Local model unavailable. Using outline tracing.';
+   }
+  },220);
+ }
+ toggle.onchange=()=>{analyze();change()};
  function change(){draw();clearTimeout(timer);timer=setTimeout(update,200)}
  function edit(e){
   const r=canvas.getBoundingClientRect(),x=Math.max(0,Math.min(64,Math.round(((e.clientX-r.left)/r.width*600-20)*64/560)));
   const y=Math.max(.16,Math.min(1,(183-(e.clientY-r.top)/r.height*204)/160));
   const [a,b]=last??[x,y];
   for(let j=Math.min(a,x);j<=Math.max(a,x);j++)profile[j]=x===a?y:b+(y-b)*(j-a)/(x-a);
-  last=[x,y];change();
+  last=[x,y];analyze();change();
  }
  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=null;edit(e)};
  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))edit(e)};
- el('flip').onclick=()=>{left=!left;orient(left);change()};
+ el('flip').onclick=()=>{left=!left;orient(left);analyze();change()};
  function restoreSide(){
   left=true;orient(left,352,88);profile.glazing=sampleGlass;profile.lamps=[];
-  profile.splice(0,65,...initial);
+  profile.splice(0,65,...initial);ink=null;analyze();
  }
  el('example').onclick=()=>{
   for(const reset of resets)reset();
@@ -165,7 +192,7 @@ export function editor(update,orient,showView){
   handlers[kind]=(result,source)=>{
    if(kind==='side'){
     left=result.left;orient(left,result.length,result.height);
-    profile.glazing=result.glazing;profile.lamps=result.lamps;profile.splice(0,65,...result.profile);
+    profile.glazing=result.glazing;profile.lamps=result.lamps;profile.splice(0,65,...result.profile);ink=result.ink;analyze();
    }else profile.views[kind]=result;
    thumb.width=source.width;thumb.height=source.height;
    thumb.getContext('2d').drawImage(source,0,0);
