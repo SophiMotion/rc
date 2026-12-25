@@ -1,3 +1,4 @@
+import {batchEditor} from './sketch-batch.mjs?v=68';
 import {sheetEditor} from './sketch-sheet.mjs?v=67';
 import {sample,trace,sampleGlass} from './sketch-shell.mjs?v=65';
 import {traceView} from './sketch-views.mjs?v=65';
@@ -84,19 +85,26 @@ export function editor(update,orient,showView){
  }
  // Share the picker and drop path so validation, cancellation and tracing agree.
  const uploads=new Map();
+ let busy=false;
  function register(input,button,load){
-  function accept(files){
-   if(button.disabled||!files.length)return;
-   const file=files[0];
-   if(files.length!==1){
-    el('sketch-error').textContent='Drop one image at a time.';
+  input.multiple=true;
+  async function accept(list){
+   if(busy||button.disabled||!list.length)return;
+   const files=Array.from(list),error=el('sketch-error');
+   if(files.length!==1&&files.length!==4){
+    error.textContent='Choose one image or four separate views.';
     return;
    }
-   if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024){
-    el('sketch-error').textContent='Use a PNG, JPG or WebP up to 12 MB.';
+   if(files.some(file=>!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>12*1024*1024)){
+    error.textContent='Use a PNG, JPG or WebP up to 12 MB.';
     return;
    }
-   load(file);
+   if(files.length===1){load(files[0]);return}
+   error.textContent='';busy=true;
+   el('references').setAttribute('inert','');
+   try{await loadBatch(files)}
+   catch{error.textContent='Could not read all four drawings. Check for blank or damaged files.'}
+   finally{busy=false;el('references').removeAttribute('inert')}
   }
   uploads.set(button,accept);
   button.onclick=()=>input.click();
@@ -112,8 +120,10 @@ export function editor(update,orient,showView){
  function handleDrag(e){
   if(!e.dataTransfer?.types.includes('Files'))return;
   e.preventDefault();
-  const button=e.target.closest?.('button');
-  const valid=uploads.has(button)&&!button.disabled&&!el('sheet').open;
+  const target=e.target.closest?.('button');
+  const batch=e.dataTransfer.items.length===4&&e.target.closest?.('#references');
+  const button=batch?el('pick-sheet'):target;
+  const valid=uploads.has(button)&&!button.disabled&&!busy&&!document.querySelector('dialog[open]');
   if(e.type==='drop'){
    highlight(null);
    if(valid)uploads.get(button)(e.dataTransfer.files);
@@ -180,10 +190,12 @@ export function editor(update,orient,showView){
    showView('top');change();
   };
  }
- sheetEditor(register,readImage,traceCrop,results=>{
+ function commit(results){
   for(const reset of resets)reset();
   for(const {kind,result,work} of results)handlers[kind](result,work);
   orient(left);el('reset').click();draw();
- });
+ }
+ const loadBatch=batchEditor(readImage,traceCrop,commit);
+ sheetEditor(register,readImage,traceCrop,commit);
  draw();return profile;
 }

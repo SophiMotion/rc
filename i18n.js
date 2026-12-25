@@ -5,6 +5,14 @@
   const dictionary = new Map();
   const add = (en, zh, ja, ko) => dictionary.set(en, [en, zh, ja, ko]);
   const rows = `
+Upload all views|上传四视图|4面図をアップロード|전체 도면 업로드
+Drop 4 images or 1 combined sheet|拖入 4 张图片或 1 张合图|画像4枚または図面1枚をドロップ|이미지 4장 또는 통합 도면 1장
+PNG, JPG, WebP · 12 MB per image|PNG、JPG、WebP · 每张 12 MB|PNG、JPG、WebP · 1枚 12 MBまで|PNG, JPG, WebP · 장당 12 MB
+Check detected views|核对视图|検出した方向を確認|감지한 방향 확인
+Check front and rear. Changing a view swaps the two labels.|请核对前后视图。更改视角会自动互换两个标签。|前後を確認してください。方向を変更するとラベルが入れ替わります。|앞뒤를 확인하세요. 방향을 변경하면 두 표시가 서로 바뀝니다.
+Choose one image or four separate views.|请选择一张图片或四张独立视图。|画像1枚または各方向の画像4枚を選択してください。|이미지 한 장 또는 각 방향의 이미지 네 장을 선택하세요.
+Could not read all four drawings. Check for blank or damaged files.|无法读取全部四张图。请检查是否有空白或损坏的文件。|4枚すべてを読み込めませんでした。空白または破損した画像がないか確認してください。|네 장을 모두 읽지 못했습니다. 비어 있거나 손상된 파일을 확인하세요.
+Check the highlighted view or try a clearer drawing.|请核对高亮视图或换用更清晰的图。|強調された方向を確認するか、より鮮明な図をお試しください。|강조된 방향을 확인하거나 더 선명한 그림을 사용하세요.
 Drop an image on a view or click to browse. Images stay on this device.|将图片拖到对应视图，或点击选择文件。图片仅在本机处理。|各ビューに画像をドロップするか、クリックして選択してください。画像は端末内で処理されます。|각 뷰에 이미지를 놓거나 클릭해서 선택하세요. 이미지는 이 기기에서만 처리됩니다.
 Drop one sheet to auto-crop|拖入一张合图，自动裁剪|図面をドロップして自動切り抜き|도면 한 장을 놓으면 자동으로 잘라요
 Drop one image at a time.|请每次拖入一张图片。|画像は1枚ずつドロップしてください。|이미지를 한 장씩 놓아 주세요.
