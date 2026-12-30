@@ -9,7 +9,7 @@ const designDownloads={
 };
 window.setDownloadModel=function(name){
  if(!designDownloads[name])return;
- document.querySelector('#model-shell-download').href='./assets/'+designDownloads[name].shell+'?v=formula-six-84';
- document.querySelector('#model-full-download').href='./assets/'+designDownloads[name].full+'?v=formula-six-84';
+ document.querySelector('#model-shell-download').href='./assets/'+designDownloads[name].shell+'?v=formula-flow-85';
+ document.querySelector('#model-full-download').href='./assets/'+designDownloads[name].full+'?v=formula-flow-85';
 };
 window.setDownloadModel(document.body.dataset.design||'track');
