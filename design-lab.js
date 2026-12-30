@@ -1,5 +1,5 @@
 import {anchoredPreview} from './design-lab-anchors.mjs?v=fit-66';
-import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=formula-flow-85';
+import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=formula-86';
 import {editor} from './sketch-input.mjs?v=79';
 import {sketchPreview} from './sketch-shell.mjs?v=80';
 designs.sketch={label:'Sketch',file:designs.formula.file,prefix:'Formula_',limits:[[342,430],[194,222],[88,148]]};
@@ -8,10 +8,10 @@ const requested=new URLSearchParams(location.search).get('car'),key=Object.hasOw
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=formula-flow-85&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=formula-86&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
-const downloads={formula:'Formula_Exterior_Only.zip?v=formula-flow-85',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
+const downloads={formula:'Formula_Exterior_Only.zip?v=formula-86',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
 const sketch=key==='sketch',study=key==='m3';
 document.body.classList.toggle('drawing',sketch);
 document.querySelector('#sketch').hidden=!sketch;
