@@ -1,5 +1,5 @@
 import {anchoredPreview} from './design-lab-anchors.mjs?v=fit-66';
-import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=body-87';
+import {designs,readGlb,measureExterior,previewDocument,packGlb} from './design-lab-model.mjs?v=joint-88';
 import {editor} from './sketch-input.mjs?v=79';
 import {sketchPreview} from './sketch-shell.mjs?v=80';
 designs.sketch={label:'Sketch',file:designs.formula.file,prefix:'Formula_',limits:[[342,430],[194,222],[88,148]]};
@@ -8,10 +8,10 @@ const requested=new URLSearchParams(location.search).get('car'),key=Object.hasOw
 const viewer=document.querySelector('#preview'),status=document.querySelector('#status'),mode=document.querySelector('#mode');
 document.querySelector('h1').textContent=design.label+' design lab';document.title='SophiRC — '+design.label+' design lab';
 document.querySelector('#car-choice').value=key;
-document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=body-87&car='+e.target.value;
+document.querySelector('#car-choice').onchange=e=>location.href='./design-lab.html?v=joint-88&car='+e.target.value;
 document.querySelector('#back').href='./#'+(key==='track'?'model':key);
 viewer.alt=design.label+' live exterior dimension preview';
-const downloads={formula:'Formula_Exterior_Only.zip?v=body-87',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
+const downloads={formula:'Formula_Exterior_Only.zip?v=joint-88',cybertruck:'Cybertruck_Exterior_Only.zip?v=cabin-49',track:'Track_Exterior_Only.zip?v=cabin-49',rally:'Rally_Exterior_Only.zip?v=cabin-49'};
 const sketch=key==='sketch',study=key==='m3';
 document.body.classList.toggle('drawing',sketch);
 document.querySelector('#sketch').hidden=!sketch;
@@ -236,7 +236,7 @@ function update(){
   show(result);
  }catch(e){status.textContent=e.message;status.classList.add('error');}
 }
-viewer.addEventListener('load',()=>{retired.splice(0).forEach(u=>URL.revokeObjectURL(u));status.classList.remove('error');status.textContent=built?'Solid shell preview':study?'M3 Coupe · Live preview':sketch?'Sketch to 3D · Live preview':key==='formula'?'Preview ready · Four post holes and side fasteners fixed':anchors?'Preview ready - wheel-opening position/profile and four post holes preserved':'Preview ready - chassis unchanged - downloads use base dimensions';});
+viewer.addEventListener('load',()=>{retired.splice(0).forEach(u=>URL.revokeObjectURL(u));status.classList.remove('error');status.textContent=built?'Solid shell preview':study?'M3 Coupe · Live preview':sketch?'Sketch to 3D · Live preview':key==='formula'?'Preview ready · Four post holes and ten fasteners fixed':anchors?'Preview ready - wheel-opening position/profile and four post holes preserved':'Preview ready - chassis unchanged - downloads use base dimensions';});
 viewer.addEventListener('error',()=>{status.textContent='The preview could not load. Reload to retry.';status.classList.add('error');});
 document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>viewer.cameraOrbit=button.dataset.view);
 try{
@@ -262,7 +262,7 @@ try{
  }
  if(key==='formula'){
   anchors={model:key,limits:design.limits};
-  document.querySelector('#fit-note').textContent='Length moves the nose forward or back. Width changes the wing spans. Height raises the rear wing. The chassis, cockpit, electronics cover, four post holes and four side fasteners stay in place. Adjusted sizes are previews only.';
+  document.querySelector('#fit-note').textContent='Length moves the nose forward or back. Width changes the wing spans. Height raises the rear wing. The chassis, cockpit, electronics cover, four post holes and ten shell fasteners stay in place. Adjusted sizes are previews only.';
  }
  axes.forEach((name,i)=>{
   const min=Math.max(i===0&&sketch&&printSwitch.checked?354:0,Math.round(measure.base[i]));
