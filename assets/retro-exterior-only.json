@@ -4,50 +4,25 @@
   "units": "mm",
   "exterior_only": true,
   "mounting_features_included": true,
-  "external_mount_root_cleanup": {
-    "Rear_Module": {
-      "removed_excess_mm3": 4717.957077865328,
-      "remaining_excess_mm3": 0.0
-    },
-    "Middle_Module": {
-      "removed_excess_mm3": 0.0,
-      "remaining_excess_mm3": 0.0
-    },
-    "Front_Module": {
-      "removed_excess_mm3": 0.0,
-      "remaining_excess_mm3": 0.0
-    }
-  },
   "parts": [
     {
       "name": "Retro_Rear_Module",
       "role": "shell",
       "size_mm": [
-        127.85,
+        179.85,
         198.326,
-        97.285
+        103.944
       ],
       "step": "Retro_Rear_Module.step",
       "stl": "Retro_Rear_Module.stl"
     },
     {
-      "name": "Retro_Middle_Module",
-      "role": "shell",
-      "size_mm": [
-        119.7,
-        193.172,
-        103.944
-      ],
-      "step": "Retro_Middle_Module.step",
-      "stl": "Retro_Middle_Module.stl"
-    },
-    {
       "name": "Retro_Front_Module",
       "role": "shell",
       "size_mm": [
-        126.85,
-        199.849,
-        75.597
+        194.85,
+        199.85,
+        106.314
       ],
       "step": "Retro_Front_Module.step",
       "stl": "Retro_Front_Module.stl"
